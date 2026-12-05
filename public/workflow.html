@@ -1,292 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="./assets/images/favicon.webp?v=4">
-    <link rel="shortcut icon" href="./assets/images/favicon.webp?v=4">
-    <link rel="apple-touch-icon" href="./assets/images/favicon.webp?v=4">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workflow | SISTECHWORK - Precision Delivery Framework</title>
-    <meta name="description" content="Explore the Sistechwork delivery framework: from discovery and architecture blueprints to agile sprints, hardened zero-downtime launches, and evolution.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6.0">
+<script>(function(d){var c=d.documentElement.classList;c.add('js');try{if(sessionStorage.getItem('sw-visited'))c.add('is-return');}catch(e){}})(document);</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How we work | Sistechwork</title>
+<meta name="description" content="Five phases and two-week sprints that end in a demo on live staging. How Sistechwork plans, builds, launches and runs software.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sistechwork">
+<meta property="og:title" content="How we work | Sistechwork">
+<meta property="og:description" content="Five phases and two-week sprints that end in a demo on live staging. How Sistechwork plans, builds, launches and runs software.">
+<link rel="icon" type="image/png" href="./assets/images/favicon.webp?v=4">
+<link rel="apple-touch-icon" href="./assets/images/favicon.webp?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..600&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/sw.css?v=9.2">
 </head>
 <body>
-
-<header class="site-header" id="site-header">
-    <nav class="nav-container" id="nav-container" aria-label="Main Navigation">
-        <a href="./index.html" class="logo-link" aria-label="Sistechwork Home">
-            <img src="./assets/images/logo.webp" alt="Sistechwork">
-        </a>
-        <div class="primary-menu" role="navigation">
-            <ul class="nav-list">
-                <li><a href="products.html"        class="nav-link">Products</a></li>
-                <li><a href="index.html#services"  class="nav-link">Services</a></li>
-                <li><a href="index.html#techstack" class="nav-link">Tech Stack</a></li>
-                <li><a href="workflow.html"        class="nav-link active">Workflow</a></li>
-                <li><a href="careers.html"         class="nav-link">Careers</a></li>
-                <li><a href="contact.html"         class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-        <div class="header-actions">
-            <a href="contact.html" class="btn btn-primary btn-sm" id="nav-cta">Get Started</a>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-</header>
-
-<!-- Mobile Menu Overlay -->
-<div class="mobile-menu" id="mobile-menu" style="display:none;" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <ul>
-        <li><a href="products.html"        onclick="closeMobileMenu()">Products</a></li>
-        <li><a href="index.html#services"  onclick="closeMobileMenu()">Services</a></li>
-        <li><a href="index.html#techstack" onclick="closeMobileMenu()">Tech Stack</a></li>
-        <li><a href="workflow.html"        onclick="closeMobileMenu()">Workflow</a></li>
-        <li><a href="careers.html"         onclick="closeMobileMenu()">Careers</a></li>
-        <li><a href="contact.html"         onclick="closeMobileMenu()">Contact</a></li>
-        <li><a href="apply.html" class="mobile-cta" onclick="closeMobileMenu()">Apply Now</a></li>
-    </ul>
+<div class="ldr" id="ldr" aria-hidden="true">
+    <div class="ldr-in">
+        <span class="glyph"><i></i><i></i><i></i></span>
+        <div class="ldr-word"><img src="./assets/images/logo.webp" alt="" width="806" height="118"></div>
+        <div class="ldr-bar"><b></b></div>
+        <div class="ldr-meta"><span>Loading</span><span><b class="ldr-count">000</b>%</span></div>
+    </div>
 </div>
-<script>
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    function closeMobileMenu() {
-        hamburger.classList.remove('open');
-        mobileMenu.style.display = 'none';
-        hamburger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-    }
-    hamburger.addEventListener('click', () => {
-        const isOpen = hamburger.classList.toggle('open');
-        mobileMenu.style.display = isOpen ? 'flex' : 'none';
-        hamburger.setAttribute('aria-expanded', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-    mobileMenu.addEventListener('click', (e) => { if (e.target === mobileMenu) closeMobileMenu(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
-</script>
-
-<main id="main-content">
-
-<section id="workflow" class="workflow-section section-pad" style="padding-top: calc(var(--nav-h) + 4rem); min-height: calc(100vh - 380px);">
-    <div class="container">
-        <div class="sec-header reveal">
-            <span class="sec-kicker">Delivery Framework</span>
-            <h2 class="sec-title">The Sistech Workflow</h2>
-            <p class="sec-subtitle">From initial requirements triage to production release and high-availability support.</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">
+    <span class="tag-new">NEW</span>
+    <span><b>Nimmi AI</b><span class="hide-sm"> answers website chat, WhatsApp and phone calls</span> in 11 Indian languages.</span>
+    <a href="nimmi.html">See Nimmi <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a>
+</div>
+<header class="hdr">
+    <div class="wrap hdr-in">
+        <a class="brand" href="./index.html" aria-label="Sistechwork home"><img src="./assets/images/logo.webp" alt="Sistechwork" width="806" height="118"></a>
+        <nav aria-label="Main">
+            <ul class="nav">
+                <li class="has-mega">
+                    <button class="nav-a" type="button" data-mega aria-expanded="false" aria-controls="m-products">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="mega mega--products" id="m-products">
+                        <div class="mega-list"><a class="mega-item" href="nimmi.html"><span class="plogo plogo--light"><img src="./assets/images/products/nimmi-mark.webp" alt="" width="64" height="64"></span><div><b>Nimmi AI</b><span>Answers website chat, WhatsApp and phone calls in 11 Indian languages.</span></div></a><a class="mega-item" href="thulir.html"><span class="plogo plogo--light"><img src="./assets/images/products/thulir-mark.webp" alt="" width="64" height="64"></span><div><b>Thulir HRM</b><span>Leads, people and accounts in one real-time workspace.</span></div></a><a class="mega-item" href="testorbit.html"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span><div><b>TestOrbit</b><span>Server-timed, proctored assessments for campus recruitment.</span></div></a><a class="mega-item" href="genzhire.html"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span><div><b>GenZHire</b><span>Self-serve hiring and managed recruitment for freshers.</span></div></a><a class="mega-item" href="attendify.html"><span class="plogo" style="--pc:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span><div><b>Attendify</b><span>Daily attendance, automatic absence emails, colour-coded exports.</span></div></a><a class="mega-item" href="trainhub.html"><span class="plogo" style="--pc:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><div><b>TrainHub</b><span>Attendance, marks and reports for students and faculty.</span></div></a><a class="mega-item" href="replyiq.html"><span class="plogo" style="--pc:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="m21 7-9 6-9-6"/><path d="M18 14.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span><div><b>Reply IQ</b><span>Triages the inbox and drafts grounded replies with AI.</span></div></a></div>
+                        <a class="mega-feature" href="nimmi.html">
+                            <img class="shot" src="./assets/images/products/nimmi/livechat.webp" alt="" width="1200" height="750" loading="lazy">
+                            <b>Meet Nimmi AI</b><span>An assistant trained on your business that picks up the phone.</span>
+                        </a>
+                        <div class="mega-foot"><span>Seven products, built and run by Sistechwork</span><a class="link-arrow" href="products.html">All products <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <button class="nav-a" type="button" data-mega aria-expanded="false" aria-controls="m-services">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="mega mega--sm" id="m-services">
+                        <div class="mega-list"><a class="mega-item" href="engineering.html#web"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><div><b>Web platforms</b><span>Next.js, React and TypeScript products built to convert and to last.</span></div></a><a class="mega-item" href="engineering.html#mobile"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><b>Mobile apps</b><span>React Native and Kotlin apps with offline sync and biometrics.</span></div></a><a class="mega-item" href="engineering.html#cloud"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/></svg></span><div><b>Cloud &amp; DevOps</b><span>CI/CD, containers, Kubernetes and observability on AWS and GCP.</span></div></a><a class="mega-item" href="engineering.html#ai"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span><div><b>AI agents &amp; RAG</b><span>Assistants grounded in your own knowledge base.</span></div></a></div>
+                        <div class="mega-foot"><span>Engineering for your team</span><a class="link-arrow" href="engineering.html">Overview <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <button class="nav-a is-current" type="button" data-mega aria-expanded="false" aria-controls="m-company">Company <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="mega mega--sm" id="m-company">
+                        <div class="mega-list"><a class="mega-item" href="workflow.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><div><b>How we work</b><span>Five phases, two-week sprints, live staging.</span></div></a><a class="mega-item" href="tech-stack.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><div><b>Tech stack</b><span>The languages, frameworks and cloud we ship with.</span></div></a><a class="mega-item" href="careers.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Careers</b><span>Engineering roles and internships in Chennai.</span></div></a><a class="mega-item" href="contact.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.54 21.69a.5.5 0 0 0 .94-.02l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></svg></span><div><b>Contact</b><span>Start a project or ask a question.</span></div></a></div>
+                    </div>
+                </li>
+                <li><a class="nav-a" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hdr-cta">
+            <a class="hdr-hiring" href="careers.html"><i></i>We&rsquo;re hiring</a>
+            <a class="btn btn-primary" href="contact.html">Start a project</a>
+            <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
         </div>
-        <div class="workflow-grid">
-            <div class="wf-card reveal">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 01</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            <line x1="11" y1="8" x2="11" y2="14"></line>
-                            <line x1="8" y1="11" x2="14" y2="11"></line>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 01 &bull; Technical Assessment</div>
-                <div class="wf-title">Discovery</div>
-                <p class="wf-desc">Deep-dive technical assessment into your operational logic, data pipelines, bottleneck analysis, and infrastructure capacity to define measurable architecture milestones.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">Requirements Audit</span>
-                    <span class="wf-tag">Architecture Sizing</span>
-                    <span class="wf-tag">Milestone KPIs</span>
-                </div>
+    </div>
+</header>
+<div class="drawer" id="drawer">
+    <div class="drawer-group"><button type="button" aria-expanded="false">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer-sub"><a href="nimmi.html"><span class="plogo plogo--light"><img src="./assets/images/products/nimmi-mark.webp" alt="" width="64" height="64"></span>Nimmi AI</a><a href="thulir.html"><span class="plogo plogo--light"><img src="./assets/images/products/thulir-mark.webp" alt="" width="64" height="64"></span>Thulir HRM</a><a href="testorbit.html"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span>TestOrbit</a><a href="genzhire.html"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span>GenZHire</a><a href="attendify.html"><span class="plogo" style="--pc:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span>Attendify</a><a href="trainhub.html"><span class="plogo" style="--pc:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>TrainHub</a><a href="replyiq.html"><span class="plogo" style="--pc:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="m21 7-9 6-9-6"/><path d="M18 14.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span>Reply IQ</a><a href="products.html">All products</a></div></div>
+    <div class="drawer-group"><button type="button" aria-expanded="false">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer-sub"><a href="engineering.html#web">Web platforms</a><a href="engineering.html#mobile">Mobile apps</a><a href="engineering.html#cloud">Cloud &amp; DevOps</a><a href="engineering.html#ai">AI agents &amp; RAG</a><a href="engineering.html">Services overview</a></div></div>
+    <div class="drawer-group"><button type="button" aria-expanded="false">Company <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer-sub"><a href="workflow.html">How we work</a><a href="tech-stack.html">Tech stack</a><a href="careers.html">Careers</a><a href="apply.html">Apply</a></div></div>
+    <div class="drawer-group"><a href="contact.html">Contact</a></div>
+    <div class="drawer-cta"><a class="btn btn-primary" href="contact.html">Start a project</a><a class="btn btn-ghost" href="careers.html">We&rsquo;re hiring</a></div>
+</div>
+<main id="main">
+<section class="phero phero--center">
+    <div class="grid-fade bg-grid" aria-hidden="true"></div>
+    <span class="glow" aria-hidden="true"></span>
+    <div class="wrap">
+        <p class="eyebrow" data-reveal style="margin-bottom:1.4rem">How we work</p>
+        <h1 class="display lines" data-inview><span class="ln" style="--li:0"><span>Shipped in small,</span></span><span class="ln" style="--li:1"><span><span class="grad-text">visible steps.</span></span></span></h1>
+        <p class="lede" data-reveal style="--d:200">Five phases, the same on every project. Two-week sprints end in a demo on live staging, so you always know what was built, what is next and why.</p>
+        <div class="phero-cta" data-reveal style="--d:300"><a class="btn btn-primary btn-lg" href="contact.html">Start a project <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a><a class="btn btn-ghost btn-lg" href="tech-stack.html">See our stack</a></div>
+        
+    </div>
+</section>
+<section class="sec" style="padding-top:clamp(2.5rem,5vw,4rem)">
+    <div class="wrap">
+        <div class="graph" data-graph><span class="graph-line" aria-hidden="true"><b></b></span><span class="graph-head" aria-hidden="true"><span class="glyph"><i></i><i></i><i></i></span></span><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">a1f3c9e</span><span class="br">discovery</span><span>Week 1</span></div>
+                <h3>Discover</h3>
+                <p>We learn how the work is done today, who does it and where it breaks. You get a written scope, the risks we see and a plan you can check us against.</p>
+                <div class="tags"><span class="tag">Workshops</span><span class="tag">Scope</span><span class="tag">Estimate</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">b72d4e1</span><span class="br">design</span><span>Weeks 2–3</span></div>
+                <h3>Design</h3>
+                <p>Clickable prototypes of the screens that matter, tried by the people who will use them, before any production code is written.</p>
+                <div class="tags"><span class="tag">Prototypes</span><span class="tag">User testing</span><span class="tag">Design system</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">c9e05a3</span><span class="br">sprint/*</span><span>Every 2 weeks</span></div>
+                <h3>Build in sprints</h3>
+                <p>Two-week sprints that end in a demo on live staging. You see working software and the pull requests behind it, not status reports.</p>
+                <div class="tags"><span class="tag">Live staging</span><span class="tag">Code review</span><span class="tag">Typed APIs</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">d4a81f7</span><span class="br">release</span><span>Launch</span></div>
+                <h3>Launch</h3>
+                <p>Automated tests, migrations, monitoring and a rollback plan are in place before go-live. Launch day should be boring.</p>
+                <div class="tags"><span class="tag">CI/CD</span><span class="tag">Monitoring</span><span class="tag">Rollback plan</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">e10b3c2</span><span class="br">main</span><span>Ongoing</span></div>
+                <h3>Run and improve</h3>
+                <p>We stay on after launch: fixes, performance, and the next version, prioritised with you from real usage.</p>
+                <div class="tags"><span class="tag">Support</span><span class="tag">Metrics</span><span class="tag">Roadmap</span></div>
+            </div></div>
+    </div>
+</section>
+<section class="sec sec--alt">
+    <div class="wrap">
+        <div class="sh sh--split"><div><p class="eyebrow" data-reveal>Every sprint</p><h2 class="h2" data-split>What you get every two weeks.</h2></div><p class="lede" data-reveal>No status theatre. Working software, the code behind it and a clear next step.</p></div>
+        <div class="features" data-stagger="70"><article class="card feature" data-spotlight><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span><h3>A demo on live staging</h3><p>Every sprint ends with working software on a staging environment you can click through yourself.</p></article><article class="card feature" data-spotlight><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><h3>Peer-reviewed code</h3><p>Every change goes through review, linting and automated tests before it is merged.</p></article><article class="card feature" data-spotlight><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><h3>A short written update</h3><p>What shipped, what is next and any decision we need from you. One page, not a slide deck.</p></article><article class="card feature" data-spotlight><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>A plan you can check</h3><p>Scope, estimate and risks, written down at the start and updated when something changes.</p></article><article class="card feature" data-spotlight><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><h3>Priorities from real usage</h3><p>After launch, the next version is planned from how people actually use the product.</p></article><article class="card feature" data-spotlight><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>No lock-in</h3><p>Repositories, cloud accounts and documentation are yours from day one.</p></article></div>
+    </div>
+</section>
+<section class="sec sec--line">
+    <div class="wrap">
+        <div class="split split--top">
+            <div>
+                <p class="eyebrow" data-reveal>Principles</p>
+                <h2 class="h2" data-split style="margin-top:1.2rem">Small batches. Boring launches.</h2>
+                <p class="lede" data-reveal style="margin-top:1.1rem">The same habits we use on our own products, because we are the ones on call for them.</p>
             </div>
-            <div class="wf-card reveal delay-1">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 02</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="3" y1="9" x2="21" y2="9"></line>
-                            <line x1="9" y1="21" x2="9" y2="9"></line>
-                        </svg>
-                    </div>
+            <div class="notes" data-stagger="60"><div class="card note"><code>01</code><div><b>Small batches</b><p>Small, frequent releases are easier to review, test and roll back than big ones.</p></div></div><div class="card note"><code>02</code><div><b>Boring launches</b><p>Tests, migrations, monitoring and a rollback plan are ready before go-live.</p></div></div><div class="card note"><code>03</code><div><b>Typed contracts</b><p>Shared schemas between the API and the UI catch mistakes before users do.</p></div></div><div class="card note"><code>04</code><div><b>Honest estimates</b><p>We say what we don&rsquo;t know yet, and we update the plan when we learn it.</p></div></div></div>
+        </div>
+    </div>
+</section>
+<section class="sec" style="padding-top:0">
+    <div class="wrap">
+        <div class="band" data-reveal>
+            <span class="bg-grid" aria-hidden="true"></span>
+            <span class="px-float" aria-hidden="true" style="width:16px;height:16px;right:5%;top:12%" data-speed="0.12"></span>
+            <span class="px-float o" aria-hidden="true" style="width:30px;height:30px;right:31%;top:7%" data-speed="0.06"></span>
+            <span class="px-float c" aria-hidden="true" style="width:10px;height:10px;right:7%;bottom:13%" data-speed="0.16"></span>
+            <div class="band-in">
+                <div>
+                    <p class="eyebrow">Start a project</p>
+                    <h2 class="h2" style="margin-top:1.1rem">Let&rsquo;s plan your first sprint.</h2>
+                    <p class="lede" style="margin-top:1rem;max-width:560px">Tell us about the problem. We&rsquo;ll come back with questions, a first take on the approach and a time to talk.</p>
                 </div>
-                <div class="wf-kicker">Phase 02 &bull; System Architecture</div>
-                <div class="wf-title">Blueprint</div>
-                <p class="wf-desc">Engineering system architectures, database relational schemas, interactive wireframes, and strict REST/GraphQL API contracts before code implementation begins.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">DB Schema Models</span>
-                    <span class="wf-tag">API Contracts</span>
-                    <span class="wf-tag">UI/UX Prototypes</span>
-                </div>
-            </div>
-            <div class="wf-card reveal delay-2">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 03</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                            <circle cx="12" cy="12" r="2"></circle>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 03 &bull; Continuous Build</div>
-                <div class="wf-title">Agile Sprints</div>
-                <p class="wf-desc">Two-week iterative development cycles driven by automated CI/CD pipelines, shipping tested increments to live staging demo sandboxes with continuous integration tests.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">2-Week Sprints</span>
-                    <span class="wf-tag">Live Staging Sandbox</span>
-                    <span class="wf-tag">Automated Unit &amp; E2E</span>
-                </div>
-            </div>
-            <div class="wf-card reveal delay-3">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 04</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <circle cx="12" cy="16" r="1"></circle>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 04 &bull; Production Deploy</div>
-                <div class="wf-title">Hardened Launch</div>
-                <p class="wf-desc">Zero-downtime production deployment backed by penetration security audits, 10,000+ concurrency load stress testing, database replication, and SSL/TLS hardening.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">Zero-Downtime Deploy</span>
-                    <span class="wf-tag">Penetration Audit</span>
-                    <span class="wf-tag">Stress Load Testing</span>
-                </div>
-            </div>
-            <div class="wf-card reveal delay-4">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 05</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 05 &bull; 24/7 Operations</div>
-                <div class="wf-title">Evolution</div>
-                <p class="wf-desc">Continuous post-launch operations with 24/7 telemetry monitoring, automated security patch rollouts, performance tuning, and enterprise roadmap enhancements.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">24/7 Telemetry</span>
-                    <span class="wf-tag">Automated Patching</span>
-                    <span class="wf-tag">Roadmap Evolution</span>
-                </div>
+                <div class="band-cta"><a class="btn btn-primary btn-lg" href="contact.html">Start a project <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a><a class="btn btn-ghost btn-lg" href="engineering.html">See services</a></div>
             </div>
         </div>
     </div>
 </section>
-
 </main>
-
-<footer class="site-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="./assets/images/logo_white.webp" alt="Sistechwork" class="footer-logo">
-                <p class="footer-brand-desc">Precision software engineering and enterprise platforms built for the modern digital economy.</p>
+<footer class="ftr">
+    <div class="wrap">
+        <div class="ftr-top">
+            <div class="ftr-brand">
+                <img src="./assets/images/logo.webp" alt="Sistechwork" width="806" height="118" loading="lazy">
+                <p>A product engineering company in Chennai. We build AI, HR, hiring and education platforms, and custom software for teams that need it built right.</p>
+                <span class="ftr-clock" data-clock hidden><i></i>It&rsquo;s <time>9:00 am</time> in Chennai</span>
             </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Platforms</div>
-                <ul>
-                    <li><a href="thulir.html">Thulir HRM</a></li>
-                    <li><a href="testorbit.html">TestOrbit</a></li>
-                    <li><a href="trainhub.html">TrainHub</a></li>
-                    <li><a href="replyiq.html">Reply IQ</a></li>
-                    <li><a href="products.html">Products Catalog</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Engineering</div>
-                <ul>
-                    <li><a href="engineering.html">Custom Web Systems</a></li>
-                    <li><a href="engineering.html">Mobile Applications</a></li>
-                    <li><a href="engineering.html">Cloud &amp; DevOps</a></li>
-                    <li><a href="engineering.html">AI Chatbots &amp; RAG</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Company</div>
-                <ul>
-                    <li><a href="index.html#problem-solution">Why Sistechwork</a></li>
-                    <li><a href="workflow.html">Our Workflow</a></li>
-                    <li><a href="index.html#careers">Careers</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Connect</div>
-                <ul>
-                    <li><a href="contact.html">LinkedIn</a></li>
-                    <li><a href="contact.html">GitHub</a></li>
-                    <li><a href="contact.html">Twitter</a></li>
-                    <li><a href="contact.html">Status: Operational</a></li>
-                </ul>
-            </div>
+            <div><h5>Products</h5><ul><li><a href="nimmi.html">Nimmi AI</a></li><li><a href="thulir.html">Thulir HRM</a></li><li><a href="testorbit.html">TestOrbit</a></li><li><a href="genzhire.html">GenZHire</a></li><li><a href="attendify.html">Attendify</a></li><li><a href="trainhub.html">TrainHub</a></li><li><a href="replyiq.html">Reply IQ</a></li><li><a href="products.html">All products</a></li></ul></div>
+            <div><h5>Services</h5><ul><li><a href="engineering.html#web">Web platforms</a></li><li><a href="engineering.html#mobile">Mobile apps</a></li><li><a href="engineering.html#cloud">Cloud &amp; DevOps</a></li><li><a href="engineering.html#ai">AI agents &amp; RAG</a></li><li><a href="engineering.html">Overview</a></li></ul></div>
+            <div><h5>Company</h5><ul><li><a href="workflow.html">How we work</a></li><li><a href="tech-stack.html">Tech stack</a></li><li><a href="careers.html">Careers</a></li><li><a href="apply.html">Apply</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div><h5>Reach us</h5><ul><li><a href="mailto:info@sistechwork.com">info@sistechwork.com</a></li><li><a href="contact.html">Project inquiry</a></li><li><a href="contact.html">Level 3, Tower B, Elcot SEZ, Sholinganallur, Chennai</a></li></ul></div>
         </div>
-        <hr class="footer-divider">
-        <div class="footer-bottom">
-            <p>&copy; 2026 Sistechwork Private Limited. All Rights Reserved.</p>
-            <p>Engineered with Precision &amp; Passion.</p>
-        </div>
+        <div class="ftr-logo" data-pixel-logo aria-hidden="true"><img src="./assets/images/logo.webp" alt="" width="806" height="118" loading="lazy" decoding="async"><canvas></canvas></div>
+        <div class="ftr-bottom"><span>&copy; <span data-year>2026</span> Sistechwork Private Limited. All rights reserved.</span><span>Engineered in Chennai, India.</span></div>
     </div>
 </footer>
-
-<script>
-(function () {
-    window.scrollTo(0, 0);
-
-    window.addEventListener('scroll', function () {
-        var st = document.documentElement.scrollTop || document.body.scrollTop;
-        var sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        if (sh > 0) { document.body.style.setProperty('--scroll-progress', (st / sh * 100) + '%'); }
-        var nav = document.getElementById('nav-container');
-        if (nav) { nav.classList.toggle('scrolled', st > 40); }
-    }, { passive: true });
-
-    var allReveal = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
-    if ('IntersectionObserver' in window) {
-        var obs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) { entry.target.classList.add('revealed'); obs.unobserve(entry.target); }
-            });
-        }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
-        allReveal.forEach(function (el) { obs.observe(el); });
-    } else { allReveal.forEach(function (el) { el.classList.add('revealed'); }); }
-}());
-</script>
-
-<!-- ===== LOADING OVERLAY ===== -->
-<div id="stw-page-loader" style="display:none;position:fixed;inset:0;z-index:999999;background:linear-gradient(180deg,#E8F2FE 0%,#EFF6FF 40%,#F4F8FE 100%);flex-direction:column;align-items:center;justify-content:center;gap:2.25rem;">
-    <img src="./assets/images/logo.webp" alt="Sistechwork" style="height:40px;width:auto;display:block;">
-    <div style="width:54px;height:54px;border:3.5px solid rgba(0,102,255,0.12);border-top-color:#0066FF;border-radius:50%;animation:stwSpin 0.85s linear infinite;"></div>
-</div>
-<style>@keyframes stwSpin{to{transform:rotate(360deg);}}</style>
-<script>
-(function(){
-    var nav5=['products.html','workflow.html','careers.html','contact.html','apply.html'];
-    document.addEventListener('DOMContentLoaded',function(){
-        var ov=document.getElementById('stw-page-loader');
-        document.querySelectorAll('a[href]').forEach(function(a){
-            var h=a.getAttribute('href')||'';
-            if(nav5.some(function(p){return h===p||h.endsWith('/'+p);})){
-                a.addEventListener('click',function(e){
-                    e.preventDefault();
-                    ov.style.display='flex';
-                    var dest=a.getAttribute('href');
-                    setTimeout(function(){window.location.href=dest;},2000);
-                });
-            }
-        });
-    });
-}());
-</script>
-
+<script src="assets/js/sw.js?v=9.2" defer></script>
 </body>
 </html>

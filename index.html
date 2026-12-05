@@ -1,539 +1,381 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="./assets/images/favicon.webp?v=4">
-    <link rel="shortcut icon" href="./assets/images/favicon.webp?v=4">
-    <link rel="apple-touch-icon" href="./assets/images/favicon.webp?v=4">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SISTECHWORK | Precision Engineering & Enterprise Platforms</title>
-    <meta name="description" content="Sistechwork delivers high-performance enterprise platforms and bespoke digital engineering. From CRM and HRM suites to live assessment portals and AI mail copilot engines.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6.0">
+<script>(function(d){var c=d.documentElement.classList;c.add('js');try{if(sessionStorage.getItem('sw-visited'))c.add('is-return');}catch(e){}})(document);</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistechwork | Products and engineering from Chennai</title>
+<meta name="description" content="Sistechwork builds and runs Nimmi AI, Thulir HRM, TestOrbit, GenZHire and Attendify, and engineers custom web, mobile, cloud and AI software.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sistechwork">
+<meta property="og:title" content="Sistechwork | Products and engineering from Chennai">
+<meta property="og:description" content="Sistechwork builds and runs Nimmi AI, Thulir HRM, TestOrbit, GenZHire and Attendify, and engineers custom web, mobile, cloud and AI software.">
+<link rel="icon" type="image/png" href="./assets/images/favicon.webp?v=4">
+<link rel="apple-touch-icon" href="./assets/images/favicon.webp?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..600&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/sw.css?v=9.2">
 </head>
 <body>
-
-<header class="site-header" id="site-header">
-    <nav class="nav-container" id="nav-container" aria-label="Main Navigation">
-        <a href="./index.html" class="logo-link" aria-label="Sistechwork Home">
-            <img src="./assets/images/logo.webp" alt="Sistechwork">
-        </a>
-        <div class="primary-menu" role="navigation">
-            <ul class="nav-list">
-                <li><a href="products.html"    class="nav-link">Products</a></li>
-                <li><a href="#services"        class="nav-link">Services</a></li>
-                <li><a href="#techstack"       class="nav-link">Tech Stack</a></li>
-                <li><a href="workflow.html"    class="nav-link">Workflow</a></li>
-                <li><a href="careers.html"     class="nav-link">Careers</a></li>
-                <li><a href="contact.html"     class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-        <div class="header-actions">
-            <a href="contact.html" class="btn btn-primary btn-sm" id="nav-cta">Get Started</a>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-</header>
-
-<!-- Mobile Menu Overlay -->
-<div class="mobile-menu" id="mobile-menu" style="display:none;" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <ul>
-        <li><a href="products.html"    onclick="closeMobileMenu()">Products</a></li>
-        <li><a href="#services"        onclick="closeMobileMenu()">Services</a></li>
-        <li><a href="#techstack"       onclick="closeMobileMenu()">Tech Stack</a></li>
-        <li><a href="workflow.html"    onclick="closeMobileMenu()">Workflow</a></li>
-        <li><a href="careers.html"     onclick="closeMobileMenu()">Careers</a></li>
-        <li><a href="contact.html"     onclick="closeMobileMenu()">Contact</a></li>
-        <li><a href="apply.html" class="mobile-cta" onclick="closeMobileMenu()">Apply Now</a></li>
-    </ul>
+<div class="ldr" id="ldr" aria-hidden="true">
+    <div class="ldr-in">
+        <span class="glyph"><i></i><i></i><i></i></span>
+        <div class="ldr-word"><img src="./assets/images/logo.webp" alt="" width="806" height="118"></div>
+        <div class="ldr-bar"><b></b></div>
+        <div class="ldr-meta"><span>Loading</span><span><b class="ldr-count">000</b>%</span></div>
+    </div>
 </div>
-<script>
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    function closeMobileMenu() {
-        hamburger.classList.remove('open');
-        mobileMenu.style.display = 'none';
-        hamburger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-    }
-    hamburger.addEventListener('click', () => {
-        const isOpen = hamburger.classList.toggle('open');
-        mobileMenu.style.display = isOpen ? 'flex' : 'none';
-        hamburger.setAttribute('aria-expanded', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-    mobileMenu.addEventListener('click', (e) => { if (e.target === mobileMenu) closeMobileMenu(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
-</script>
-
-
-<main id="main-content">
-
-<section class="hero" id="hero">
-    <!-- Drifting cloud strip -->
-    <div class="hero-clouds" aria-hidden="true"></div>
-
-    <!-- Ambient colour blobs -->
-    <div class="liquid-blob-container" aria-hidden="true">
-        <div class="liquid-blob blob-1"></div>
-        <div class="liquid-blob blob-2"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">
+    <span class="tag-new">NEW</span>
+    <span><b>Nimmi AI</b><span class="hide-sm"> answers website chat, WhatsApp and phone calls</span> in 11 Indian languages.</span>
+    <a href="nimmi.html">See Nimmi <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a>
+</div>
+<header class="hdr">
+    <div class="wrap hdr-in">
+        <a class="brand" href="./index.html" aria-label="Sistechwork home"><img src="./assets/images/logo.webp" alt="Sistechwork" width="806" height="118"></a>
+        <nav aria-label="Main">
+            <ul class="nav">
+                <li class="has-mega">
+                    <button class="nav-a" type="button" data-mega aria-expanded="false" aria-controls="m-products">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="mega mega--products" id="m-products">
+                        <div class="mega-list"><a class="mega-item" href="nimmi.html"><span class="plogo plogo--light"><img src="./assets/images/products/nimmi-mark.webp" alt="" width="64" height="64"></span><div><b>Nimmi AI</b><span>Answers website chat, WhatsApp and phone calls in 11 Indian languages.</span></div></a><a class="mega-item" href="thulir.html"><span class="plogo plogo--light"><img src="./assets/images/products/thulir-mark.webp" alt="" width="64" height="64"></span><div><b>Thulir HRM</b><span>Leads, people and accounts in one real-time workspace.</span></div></a><a class="mega-item" href="testorbit.html"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span><div><b>TestOrbit</b><span>Server-timed, proctored assessments for campus recruitment.</span></div></a><a class="mega-item" href="genzhire.html"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span><div><b>GenZHire</b><span>Self-serve hiring and managed recruitment for freshers.</span></div></a><a class="mega-item" href="attendify.html"><span class="plogo" style="--pc:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span><div><b>Attendify</b><span>Daily attendance, automatic absence emails, colour-coded exports.</span></div></a><a class="mega-item" href="trainhub.html"><span class="plogo" style="--pc:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><div><b>TrainHub</b><span>Attendance, marks and reports for students and faculty.</span></div></a><a class="mega-item" href="replyiq.html"><span class="plogo" style="--pc:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="m21 7-9 6-9-6"/><path d="M18 14.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span><div><b>Reply IQ</b><span>Triages the inbox and drafts grounded replies with AI.</span></div></a></div>
+                        <a class="mega-feature" href="nimmi.html">
+                            <img class="shot" src="./assets/images/products/nimmi/livechat.webp" alt="" width="1200" height="750" loading="lazy">
+                            <b>Meet Nimmi AI</b><span>An assistant trained on your business that picks up the phone.</span>
+                        </a>
+                        <div class="mega-foot"><span>Seven products, built and run by Sistechwork</span><a class="link-arrow" href="products.html">All products <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <button class="nav-a" type="button" data-mega aria-expanded="false" aria-controls="m-services">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="mega mega--sm" id="m-services">
+                        <div class="mega-list"><a class="mega-item" href="engineering.html#web"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><div><b>Web platforms</b><span>Next.js, React and TypeScript products built to convert and to last.</span></div></a><a class="mega-item" href="engineering.html#mobile"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><b>Mobile apps</b><span>React Native and Kotlin apps with offline sync and biometrics.</span></div></a><a class="mega-item" href="engineering.html#cloud"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/></svg></span><div><b>Cloud &amp; DevOps</b><span>CI/CD, containers, Kubernetes and observability on AWS and GCP.</span></div></a><a class="mega-item" href="engineering.html#ai"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span><div><b>AI agents &amp; RAG</b><span>Assistants grounded in your own knowledge base.</span></div></a></div>
+                        <div class="mega-foot"><span>Engineering for your team</span><a class="link-arrow" href="engineering.html">Overview <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <button class="nav-a" type="button" data-mega aria-expanded="false" aria-controls="m-company">Company <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="mega mega--sm" id="m-company">
+                        <div class="mega-list"><a class="mega-item" href="workflow.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><div><b>How we work</b><span>Five phases, two-week sprints, live staging.</span></div></a><a class="mega-item" href="tech-stack.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><div><b>Tech stack</b><span>The languages, frameworks and cloud we ship with.</span></div></a><a class="mega-item" href="careers.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Careers</b><span>Engineering roles and internships in Chennai.</span></div></a><a class="mega-item" href="contact.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.54 21.69a.5.5 0 0 0 .94-.02l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></svg></span><div><b>Contact</b><span>Start a project or ask a question.</span></div></a></div>
+                    </div>
+                </li>
+                <li><a class="nav-a" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hdr-cta">
+            <a class="hdr-hiring" href="careers.html"><i></i>We&rsquo;re hiring</a>
+            <a class="btn btn-primary" href="contact.html">Start a project</a>
+            <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+        </div>
     </div>
+</header>
+<div class="drawer" id="drawer">
+    <div class="drawer-group"><button type="button" aria-expanded="false">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer-sub"><a href="nimmi.html"><span class="plogo plogo--light"><img src="./assets/images/products/nimmi-mark.webp" alt="" width="64" height="64"></span>Nimmi AI</a><a href="thulir.html"><span class="plogo plogo--light"><img src="./assets/images/products/thulir-mark.webp" alt="" width="64" height="64"></span>Thulir HRM</a><a href="testorbit.html"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span>TestOrbit</a><a href="genzhire.html"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span>GenZHire</a><a href="attendify.html"><span class="plogo" style="--pc:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span>Attendify</a><a href="trainhub.html"><span class="plogo" style="--pc:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>TrainHub</a><a href="replyiq.html"><span class="plogo" style="--pc:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="m21 7-9 6-9-6"/><path d="M18 14.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span>Reply IQ</a><a href="products.html">All products</a></div></div>
+    <div class="drawer-group"><button type="button" aria-expanded="false">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer-sub"><a href="engineering.html#web">Web platforms</a><a href="engineering.html#mobile">Mobile apps</a><a href="engineering.html#cloud">Cloud &amp; DevOps</a><a href="engineering.html#ai">AI agents &amp; RAG</a><a href="engineering.html">Services overview</a></div></div>
+    <div class="drawer-group"><button type="button" aria-expanded="false">Company <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer-sub"><a href="workflow.html">How we work</a><a href="tech-stack.html">Tech stack</a><a href="careers.html">Careers</a><a href="apply.html">Apply</a></div></div>
+    <div class="drawer-group"><a href="contact.html">Contact</a></div>
+    <div class="drawer-cta"><a class="btn btn-primary" href="contact.html">Start a project</a><a class="btn btn-ghost" href="careers.html">We&rsquo;re hiring</a></div>
+</div>
+<main id="main">
 
-    <div class="hero-grid"  aria-hidden="true"></div>
-    <div class="hero-aura"  aria-hidden="true"></div>
-    <div class="container">
-        <div class="hero-inner">
-            <h1 class="hero-title reveal delay-1">
-                Precision Engineering for a
-                <span class="hero-title-grad">Seamless Future</span>
+<section class="hero" id="top">
+    <div class="hero-sky" aria-hidden="true">
+        <span class="sky-layer sky-layer--far"><span class="sky-clouds sky-clouds--far"></span></span>
+        <span class="sky-layer sky-layer--mid"><span class="sky-flip"><span class="sky-clouds sky-clouds--mid"></span></span></span>
+    </div>
+    <div class="wrap">
+        <div class="hero-in">
+            <a class="pill" href="products.html" data-reveal style="--d:0"><b>7 products</b>AI, HR, hiring and education software <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a>
+            <h1 class="display lines" data-inview>
+                <span class="ln" style="--li:0"><span>Products that do <em class="mark">real work<svg class="mark-u" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 21C58 14 122 10 190 11.4c43 .9 77 4 104-1.6"/></svg></em>.</span></span>
+                <span class="ln" style="--li:1"><span class="grad-text">Engineering that lasts.</span></span>
             </h1>
-            <p class="hero-sub reveal delay-2">
-                We build high-performance software systems that eliminate operational fragmentation.
-                Symbiotic integration of enterprise platforms and custom cloud engineering.
-            </p>
-            <div class="hero-actions reveal delay-3">
-                <a href="#products" class="btn btn-primary btn-lg" id="hero-cta-primary">
-                    Explore Platforms
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-                <a href="#services" class="btn btn-secondary btn-lg" id="hero-cta-secondary">Core Services</a>
+            <p class="lede" data-reveal style="--d:260">Sistechwork is a product engineering company in Chennai. We build and run AI assistants, HR, hiring and education platforms, and we build custom software for teams that need it done right.</p>
+            <div class="hero-cta" data-reveal style="--d:360">
+                <a class="btn btn-primary btn-lg" href="products.html">Explore products <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a>
+                <a class="btn btn-ghost btn-lg" href="contact.html">Start a project</a>
             </div>
-            <div class="hero-metrics reveal delay-4">
-                <div class="metric-card">
-                    <div class="metric-val">99.98<span>%</span></div>
-                    <div class="metric-label">System Reliability SLA</div>
+            <div class="hero-proof" data-reveal style="--d:460"><span>Nimmi AI · Thulir · TestOrbit · GenZHire · Attendify</span><span>Web · Mobile · Cloud · AI</span><span>Chennai, India</span></div>
+        </div>
+    </div>
+    <div class="showcase">
+        <div class="deck-fog" aria-hidden="true"><span class="sky-flip"><span class="sky-clouds sky-clouds--b"></span></span><span class="sky-clouds sky-clouds--a"></span></div>
+        <div class="wrap">
+            <div class="stack" data-stack="5600">
+                <div class="hand-note" aria-hidden="true" data-reveal style="--d:700"><span>real screens<br>from our products</span><svg viewBox="0 0 90 72" fill="none"><path pathLength="1" d="M8 4c1 21 11 40 30 49 11 5 24 7 38 5"/><path pathLength="1" d="M66 49l11 9-10 9"/></svg></div>
+                <div class="stack-cards" data-tilt-in><div class="stack-card pos-0" id="stack-nimmi" role="tabpanel" aria-label="Nimmi AI"><figure class="frame "><div class="frame-bar"><i></i><i></i><i></i><span>nimmi · calls</span></div><div class="frame-view" style="--ar:1.7"><img src="./assets/images/products/nimmi/call@2x.webp" alt="Nimmi AI call log with a recording, transcript and summary for each call" width="2400" height="1500" decoding="async"></div></figure></div><div class="stack-card pos-r" id="stack-thulir" role="tabpanel" aria-label="Thulir HRM" aria-hidden="true"><figure class="frame "><div class="frame-bar"><i></i><i></i><i></i><span>thulir · manager dashboard</span></div><div class="frame-view" style="--ar:1.7"><img src="./assets/images/thulir_demo_3.webp" alt="Thulir HRM manager dashboard with lead status and performance trends" width="1024" height="506" decoding="async"></div></figure></div><div class="stack-card" id="stack-testorbit" role="tabpanel" aria-label="TestOrbit" aria-hidden="true"><figure class="frame "><div class="frame-bar"><i></i><i></i><i></i><span>testorbit · admin dashboard</span></div><div class="frame-view" style="--ar:1.7"><img src="./assets/images/testorbit_demo_4.webp" alt="TestOrbit admin dashboard with a live assessment, proctoring flags and the score distribution" width="1024" height="640" decoding="async"></div></figure></div><div class="stack-card pos-l" id="stack-replyiq" role="tabpanel" aria-label="Reply IQ" aria-hidden="true"><figure class="frame "><div class="frame-bar"><i></i><i></i><i></i><span>reply iq · smart inbox</span></div><div class="frame-view" style="--ar:1.7"><img src="./assets/images/replyiq_demo_4.webp" alt="Reply IQ smart inbox with mail sorted into categories and replies drafted" width="1024" height="528" decoding="async"></div></figure></div></div>
+                <div class="stack-bar">
+                    <div class="stack-nav" role="tablist" aria-label="Product screens"><button class="stack-tab is-active" type="button" role="tab" id="stack-tab-nimmi" aria-controls="stack-nimmi" aria-selected="true" tabindex="0" data-cap="Every call with its recording, transcript, summary and the details it collected." data-href="nimmi.html" data-name="Nimmi AI" style="--pc:#A855F7"><span class="plogo plogo--light"><img src="./assets/images/products/nimmi-mark.webp" alt="" width="64" height="64"></span><span class="stack-name">Nimmi AI</span><i class="stack-prog" aria-hidden="true"></i></button><button class="stack-tab" type="button" role="tab" id="stack-tab-thulir" aria-controls="stack-thulir" aria-selected="false" tabindex="-1" data-cap="Lead status, performance trends and team notifications on one screen." data-href="thulir.html" data-name="Thulir HRM" style="--pc:#22C55E"><span class="plogo plogo--light"><img src="./assets/images/products/thulir-mark.webp" alt="" width="64" height="64"></span><span class="stack-name">Thulir HRM</span><i class="stack-prog" aria-hidden="true"></i></button><button class="stack-tab" type="button" role="tab" id="stack-tab-testorbit" aria-controls="stack-testorbit" aria-selected="false" tabindex="-1" data-cap="A live assessment, its proctoring flags and the score distribution on one screen." data-href="testorbit.html" data-name="TestOrbit" style="--pc:#3B82F6"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span><span class="stack-name">TestOrbit</span><i class="stack-prog" aria-hidden="true"></i></button><button class="stack-tab" type="button" role="tab" id="stack-tab-replyiq" aria-controls="stack-replyiq" aria-selected="false" tabindex="-1" data-cap="Mail sorted into categories, with a reply already drafted where one helps." data-href="replyiq.html" data-name="Reply IQ" style="--pc:#F97316"><span class="plogo" style="--pc:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="m21 7-9 6-9-6"/><path d="M18 14.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span><span class="stack-name">Reply IQ</span><i class="stack-prog" aria-hidden="true"></i></button></div>
+                    <button class="stack-toggle" type="button" aria-label="Pause the slideshow" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-pause"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></g><path class="i-play" d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg></button>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-val">4<span>+</span></div>
-                    <div class="metric-label">Flagship Platforms</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-val">10K<span>+</span></div>
-                    <div class="metric-label">Assessment Concurrency</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-val">40<span>%</span></div>
-                    <div class="metric-label">Admin Overhead Reduction</div>
-                </div>
+                <p class="stack-cap"><span class="stack-cap-text">Every call with its recording, transcript, summary and the details it collected.</span> <a class="link-arrow stack-link" href="nimmi.html"><span>Explore Nimmi AI</span> <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></p>
             </div>
         </div>
     </div>
 </section>
 
-<section id="problem-solution" class="ps-section section-pad">
-    <div class="container">
-        <div class="sec-header reveal">
-            <span class="sec-kicker">Architectural Insight</span>
-            <h2 class="sec-title">Why Sistechwork?</h2>
-            <p class="sec-subtitle">The modern enterprise suffers from tool fragmentation. We bridge the intelligence gap through unified architecture.</p>
+<section class="strip" aria-label="Our products">
+    <div class="wrap">
+        <p class="strip-label">Our product family</p>
+        <div class="strip-row" data-stagger="60"><a class="strip-item" href="nimmi.html" aria-label="Nimmi AI"><img class="wordmark" src="./assets/images/products/nimmi-lockup.webp" alt="Nimmi AI" width="302" height="96" loading="lazy" decoding="async"></a><a class="strip-item" href="thulir.html" aria-label="Thulir HRM"><img class="wordmark" src="./assets/images/products/thulir-lockup.webp" alt="Thulir HRM" width="224" height="96" loading="lazy" decoding="async"></a><a class="strip-item" href="testorbit.html"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span>TestOrbit</a><a class="strip-item" href="genzhire.html"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span>GenZHire</a><a class="strip-item" href="attendify.html"><span class="plogo" style="--pc:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span>Attendify</a><a class="strip-item" href="trainhub.html"><span class="plogo" style="--pc:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>TrainHub</a><a class="strip-item" href="replyiq.html"><span class="plogo" style="--pc:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="m21 7-9 6-9-6"/><path d="M18 14.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span>Reply IQ</a></div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap narrow">
+        <p class="eyebrow" data-reveal>How we think</p>
+        <p class="statement" data-words style="margin-top:1.6rem">A demo is easy. We build for the moment it matters: <em>a hall of students starting an exam together, a customer calling at midnight, a recruiter closing a hire.</em> Every product here is built for that moment, and so is every project we take on.</p>
+    </div>
+</section>
+
+<section class="sec sec--line" id="products">
+    <div class="wrap">
+        <div class="sh sh--split">
+            <div><p class="eyebrow" data-reveal>Products</p><h2 class="h2" data-split>Five flagship products. One engineering standard.</h2></div>
+            <p class="lede" data-reveal>Each one solves a specific job for a specific team, and each one runs on the same principles: typed end to end, audited, and honest about what it does.</p>
         </div>
-        <div class="ps-grid">
-            <div class="ps-card ps-card-problem reveal-left">
-                <span class="ps-badge ps-badge-problem">The Status Quo Challenge</span>
-                <h3>The Chaos of Fragmented Silos</h3>
-                <p class="ps-card-desc">Businesses run disparate platforms: HR on one tool, CRM on another, testing on standalone portals, inboxes overloaded with untracked tickets. This produces severe data loss, high vendor costs, and operational friction at every layer.</p>
-                <div class="ps-points">
-                    <div class="ps-point"><span class="ps-icon bad" aria-hidden="true">x</span><span>Disconnected employee records and missed lead handoffs</span></div>
-                    <div class="ps-point"><span class="ps-icon bad" aria-hidden="true">x</span><span>Multi-vendor integration overhead and security vulnerabilities</span></div>
-                    <div class="ps-point"><span class="ps-icon bad" aria-hidden="true">x</span><span>Manual triage consuming hundreds of hours weekly</span></div>
-                </div>
+        <div class="zz" data-zigzag>
+            <svg class="zz-line" aria-hidden="true" focusable="false"><defs><linearGradient id="zz-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0066FF"/></linearGradient></defs><path class="zz-track" d="M0 0"/><path class="zz-ink" d="M0 0" stroke="url(#zz-grad)"/></svg>
+            <span class="zz-head" aria-hidden="true"></span>
+            <article class="zz-row" id="story-nimmi" style="--pc:#A855F7">
+            <div class="zz-text" data-reveal>
+                <div class="ps-head"><span class="plogo plogo--light plogo--lg"><img src="./assets/images/products/nimmi-mark.webp" alt="" width="64" height="64"></span><div><b>Nimmi AI</b><span>AI voice agent &amp; chatbot</span></div></div>
+                <h3>A receptionist that never misses a call.</h3>
+                <p>Nimmi answers website chat, WhatsApp and phone calls from your own information, in English, Hindi, Tamil and eight more Indian languages. It books what needs booking, writes everything down, and brings in your team when a customer asks for a person.</p>
+                <ul class="ticks" style="--pc:#A855F7"><li>Replies in about a second, and keeps up when callers switch to English mid-sentence</li><li>Calls back new leads within a minute, or a whole list as a campaign</li><li>Remembers returning callers from earlier calls and WhatsApp chats</li></ul>
+                <div class="story-links"><a class="link-arrow" href="nimmi.html">Explore Nimmi AI <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
             </div>
-            <div class="ps-divider" aria-hidden="true">
-                <div class="ps-divider-line"></div>
-                <div class="ps-divider-node">to</div>
-                <div class="ps-divider-line"></div>
+            <div class="zz-media" data-reveal style="--d:120"><span class="glow" aria-hidden="true"></span><figure class="frame "><div class="frame-bar"><i></i><i></i><i></i><span>nimmi · live chat</span></div><img src="./assets/images/products/nimmi/livechat.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></figure></div>
+        </article><article class="zz-row zz-row--rev" id="story-thulir" style="--pc:#22C55E">
+            <div class="zz-text" data-reveal>
+                <div class="ps-head"><span class="plogo plogo--light plogo--lg"><img src="./assets/images/products/thulir-mark.webp" alt="" width="64" height="64"></span><div><b>Thulir HRM</b><span>HR &amp; CRM platform</span></div></div>
+                <h3>Every lead, person and payment in one live workspace.</h3>
+                <p>Thulir carries a lead from bulk upload to the first class. HR claims and calls, accounts verifies the fee, mentors allocate the student, and every change is pushed live to every screen and kept in the audit trail.</p>
+                <ul class="ticks" style="--pc:#22C55E"><li>Workspaces for managers, HR, accounts and mentors</li><li>OCR turns candidate profile screenshots into structured leads</li><li>AI assistant, attendance, grading and Excel exports built in</li></ul>
+                <div class="story-links"><a class="link-arrow" href="thulir.html">Explore Thulir HRM <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
             </div>
-            <div class="ps-card ps-card-solution reveal-right">
-                <span class="ps-badge ps-badge-solution">The Sistech Architecture</span>
-                <h3>The Unified Digital Engine</h3>
-                <p class="ps-card-desc">We unify enterprise operations with a symbiotic model: turnkey flagship platforms for immediate scale combined with custom-coded engineering services tailored to your exact specifications and integration requirements.</p>
-                <div class="ps-points">
-                    <div class="ps-point"><span class="ps-icon good" aria-hidden="true">v</span><span>Single pane of glass across CRM, Workforce, and Academics</span></div>
-                    <div class="ps-point"><span class="ps-icon good" aria-hidden="true">v</span><span>AI Mail copilot and automated assessment pipelines</span></div>
-                    <div class="ps-point"><span class="ps-icon good" aria-hidden="true">v</span><span>Zero-lockin modular architecture built on open standards</span></div>
-                </div>
+            <div class="zz-media" data-reveal style="--d:120"><span class="glow" aria-hidden="true"></span><figure class="frame "><div class="frame-bar"><i></i><i></i><i></i><span>thulir · dashboard overview</span></div><img src="./assets/images/thulir_demo_5.webp" alt="" width="1024" height="504" loading="lazy" decoding="async"></figure></div>
+        </article><article class="zz-row" id="story-testorbit" style="--pc:#3B82F6">
+            <div class="zz-text" data-reveal>
+                <div class="ps-head"><span class="plogo plogo--lg" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span><div><b>TestOrbit</b><span>Assessment portal</span></div></div>
+                <h3>Campus assessments where the server keeps time.</h3>
+                <p>Students register, pass a camera and microphone check, and take a timed, section-wise paper with MCQ and coding questions. The deadline lives on the server, every answer autosaves, and proctoring events are logged for review.</p>
+                <ul class="ticks" style="--pc:#3B82F6"><li>Each session gets a fixed paper; refreshing or reconnecting never redraws it</li><li>Interrupted sessions resume only with a single-use code from an admin</li><li>Coding evaluation, audited mark corrections and CSV export</li></ul>
+                <div class="story-links"><a class="link-arrow" href="testorbit.html">Explore TestOrbit <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
             </div>
+            <div class="zz-media" data-reveal style="--d:120"><span class="glow" aria-hidden="true"></span><figure class="frame "><div class="frame-bar"><i></i><i></i><i></i><span>testorbit · live proctoring</span></div><img src="./assets/images/testorbit_demo_1.webp" alt="" width="1024" height="640" loading="lazy" decoding="async"></figure></div>
+        </article><article class="zz-row zz-row--rev" id="story-genzhire" style="--pc:#F59E0B">
+            <div class="zz-text" data-reveal>
+                <div class="ps-head"><span class="plogo plogo--lg" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span><div><b>GenZHire</b><span>Fresher hiring platform</span></div></div>
+                <h3>Hire freshers yourself, or let us hire for you.</h3>
+                <p>Employers post jobs, review applicants and unlock profiles from a candidate database. Or they raise a requirement, and a GenZHire recruiter sources, screens and submits candidates. That fee is due only after the hire stays 90 days.</p>
+                <ul class="ticks" style="--pc:#F59E0B"><li>Separate apps for jobseekers, employers, recruiters and admins</li><li>Every request checked for app, permission and data scope</li><li>Append-only audit log with a verifiable hash chain</li></ul>
+                <div class="story-links"><a class="link-arrow" href="genzhire.html">Explore GenZHire <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
+            </div>
+            <div class="zz-media" data-reveal style="--d:120"><span class="glow" aria-hidden="true"></span><div class="mock gz" role="img" aria-label="GenZHire recruiter case board with sample candidates"><div class="gz-top"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span><b>Graduate Engineer Trainee</b><span>Recruiter · Case board</span></div><div class="gz-kpis"><div class="gz-kpi"><small>Open cases</small><b>6</b></div><div class="gz-kpi"><small>Active candidates</small><b>38</b></div><div class="gz-kpi"><small>Awaiting feedback</small><b>5</b></div><div class="gz-kpi"><small>In 90-day tracking</small><b>4</b></div></div><div class="gz-board"><div class="gz-col"><h6>Screening<span>3</span></h6><div class="gz-card is-moving"><b><i style="--ic:#6366F1">AK</i>Anika K.</b><span>B.E. CSE · 2025</span><em>React · SQL</em></div><div class="gz-card"><b><i style="--ic:#0EA5E9">RS</i>Rahul S.</b><span>B.Tech IT · 2025</span><em>Java · Spring</em></div><div class="gz-card"><b><i style="--ic:#EC4899">MP</i>Meera P.</b><span>BCA · 2024</span><em>Python</em></div></div><div class="gz-col"><h6>Shortlisted<span>2</span></h6><div class="gz-card"><b><i style="--ic:#10B981">VN</i>Vikram N.</b><span>B.E. ECE · 2025</span><em>Embedded C</em></div><div class="gz-card"><b><i style="--ic:#F97316">DL</i>Divya L.</b><span>MCA · 2025</span><em>Node.js</em></div></div><div class="gz-col"><h6>Submitted<span>2</span></h6><div class="gz-card"><b><i style="--ic:#8B5CF6">SR</i>Sanjay R.</b><span>B.E. CSE · 2024</span><em>Awaiting employer</em></div><div class="gz-card"><b><i style="--ic:#14B8A6">PK</i>Priya K.</b><span>B.Sc CS · 2025</span><em>Awaiting employer</em></div></div><div class="gz-col"><h6>Interview<span>1</span></h6><div class="gz-card"><b><i style="--ic:#F59E0B">AJ</i>Arjun J.</b><span>B.Tech CSE · 2025</span><em>Round 2 · Thu</em></div></div></div><span class="mock-note">Sample data</span></div></div>
+        </article><article class="zz-row" id="story-attendify" style="--pc:#14B8A6">
+            <div class="zz-text" data-reveal>
+                <div class="ps-head"><span class="plogo plogo--lg" style="--pc:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span><div><b>Attendify</b><span>Attendance management</span></div></div>
+                <h3>Attendance in a minute. Reports without the spreadsheet work.</h3>
+                <p>Teachers set up classes, add students and mark the day. An absence sends an email automatically, and the export lays students against dates, colour-coded, with totals and attendance percentage.</p>
+                <ul class="ticks" style="--pc:#14B8A6"><li>Each teacher sends notices from their own email account</li><li>Green for present, red for absent, yellow for late</li><li>Date-range filters with per-student statistics</li></ul>
+                <div class="story-links"><a class="link-arrow" href="attendify.html">Explore Attendify <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
+            </div>
+            <div class="zz-media" data-reveal style="--d:120"><span class="glow" aria-hidden="true"></span><div class="mock at" role="img" aria-label="Attendify weekly attendance sheet with sample students"><div class="at-top"><b>Attendify</b><span>CSE · Section A · Week 49</span><span class="at-btn">Export Excel</span></div><table class="at-table"><thead><tr><th>Student</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>%</th></tr></thead><tbody><tr><td>Aarav S.</td><td><span class="at-c at-p" style="--i:0">P</span></td><td><span class="at-c at-p" style="--i:1">P</span></td><td><span class="at-c at-p" style="--i:2">P</span></td><td><span class="at-c at-p" style="--i:3">P</span></td><td><span class="at-c at-p" style="--i:4">P</span></td><td class="at-pct">100%</td></tr><tr><td>Bhavya R.</td><td><span class="at-c at-p" style="--i:5">P</span></td><td><span class="at-c at-p" style="--i:6">P</span></td><td><span class="at-c at-l" style="--i:7">L</span></td><td><span class="at-c at-p" style="--i:8">P</span></td><td><span class="at-c at-p" style="--i:9">P</span></td><td class="at-pct">100%</td></tr><tr><td>Charan M.</td><td><span class="at-c at-p" style="--i:10">P</span></td><td><span class="at-c at-a" style="--i:11">A</span></td><td><span class="at-c at-p" style="--i:12">P</span></td><td><span class="at-c at-p" style="--i:13">P</span></td><td><span class="at-c at-p" style="--i:14">P</span></td><td class="at-pct">80%</td></tr><tr><td>Deepika V.</td><td><span class="at-c at-p" style="--i:15">P</span></td><td><span class="at-c at-p" style="--i:16">P</span></td><td><span class="at-c at-p" style="--i:17">P</span></td><td><span class="at-c at-a" style="--i:18">A</span></td><td><span class="at-c at-p" style="--i:19">P</span></td><td class="at-pct">80%</td></tr><tr><td>Farhan K.</td><td><span class="at-c at-l" style="--i:20">L</span></td><td><span class="at-c at-p" style="--i:21">P</span></td><td><span class="at-c at-p" style="--i:22">P</span></td><td><span class="at-c at-p" style="--i:23">P</span></td><td><span class="at-c at-p" style="--i:24">P</span></td><td class="at-pct">100%</td></tr><tr><td>Gayathri N.</td><td><span class="at-c at-p" style="--i:25">P</span></td><td><span class="at-c at-p" style="--i:26">P</span></td><td><span class="at-c at-p" style="--i:27">P</span></td><td><span class="at-c at-p" style="--i:28">P</span></td><td><span class="at-c at-a" style="--i:29">A</span></td><td class="at-pct">80%</td></tr></tbody></table><div class="at-toast"><i></i>Absence emails sent for 3 students</div><span class="mock-note" style="color:#94A3B8">Sample data</span></div></div>
+        </article>
         </div>
     </div>
 </section>
 
-<section id="products" class="products-section section-pad">
-    <div class="container">
-        <div class="sec-header reveal">
-            <span class="sec-kicker">Platform Ecosystem</span>
-            <h2 class="sec-title">Our Flagship Platforms</h2>
-            <p class="sec-subtitle">Four intelligent platforms built for growth, enterprise security, and automated workflows.</p>
-        </div>
-        <div class="products-grid">
-            <div class="product-card reveal" id="product-thulir">
-                <div class="product-card-head">
-                    <div class="product-icon"><img src="./assets/images/icon_vhomifi.webp" alt="Thulir HRM"></div>
-                    <span class="product-badge">CRM + Workforce</span>
-                </div>
-                <div class="product-name">Thulir HRM</div>
-                <div class="product-tagline">Intelligent Workforce &amp; Lead Engine</div>
-                <p class="product-desc">Brings CRM lead prioritization, automated payroll, leave tracking, and team performance analytics into one high-performance command center.</p>
-                <div class="product-features">
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>Automated multi-currency payroll &amp; predictive retention analytics</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><span>AI-powered lead scoring and deal velocity pipeline</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><span>Enterprise role-based access control (RBAC) and audit logging</span></div>
-                </div>
-                <div class="product-card-footer">
-                    <a href="thulir.html" class="btn btn-primary btn-sm" id="thulir-demo">Explore Live Demo &#8594;</a>
-                    <a href="products.html#thulirhrm" class="btn btn-secondary btn-sm">Full Specs</a>
-                </div>
-            </div>
-            <div class="product-card reveal delay-1" id="product-testorbit">
-                <div class="product-card-head">
-                    <div class="product-icon"><img src="./assets/images/icon_testorbit.webp" alt="TestOrbit"></div>
-                    <span class="product-badge">Assessment Engine</span>
-                </div>
-                <div class="product-name">TestOrbit</div>
-                <div class="product-tagline">Secure, Scalable Examination Portal</div>
-                <p class="product-desc">High-concurrency digital assessment fortress built for universities, certification bodies, and enterprise recruiting with AI anti-cheat proctoring.</p>
-                <div class="product-features">
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span>AI eye-tracking, screen lock, and real-time proctor flags</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>Instant automated grading with detailed score breakdowns</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span><span>10,000+ simultaneous test-takers with zero latency</span></div>
-                </div>
-                <div class="product-card-footer">
-                    <a href="testorbit.html" class="btn btn-primary btn-sm" id="testorbit-demo">Explore Live Demo &#8594;</a>
-                    <a href="products.html#testorbit" class="btn btn-secondary btn-sm">Full Specs</a>
-                </div>
-            </div>
-            <div class="product-card reveal" id="product-trainhub">
-                <div class="product-card-head">
-                    <div class="product-icon"><img src="./assets/images/icon_trainhub.webp" alt="TrainHub"></div>
-                    <span class="product-badge">Academic Management</span>
-                </div>
-                <div class="product-name">TrainHub</div>
-                <div class="product-tagline">The Pulse of Academic Success</div>
-                <p class="product-desc">A student-centric academic system managing attendance, grades, faculty workflows, and parent notification broadcasts in real time.</p>
-                <div class="product-features">
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><span>Automated real-time attendance alerts to guardians</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span><span>Visual teacher dashboards &amp; curriculum milestone tracking</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span><span>End-to-end student transcript and achievement tracking</span></div>
-                </div>
-                <div class="product-card-footer">
-                    <a href="trainhub.html" class="btn btn-primary btn-sm" id="trainhub-demo">Explore Live Demo &#8594;</a>
-                    <a href="products.html#trainhub" class="btn btn-secondary btn-sm">Full Specs</a>
-                </div>
-            </div>
-            <div class="product-card reveal delay-1" id="product-replyiq">
-                <div class="product-card-head">
-                    <div class="product-icon"><img src="./assets/images/icon_replyiq.webp" alt="Reply IQ"></div>
-                    <span class="product-badge">AI Mail Assistant</span>
-                </div>
-                <div class="product-name">Reply IQ</div>
-                <div class="product-tagline">AI-Powered Inbox Intelligence</div>
-                <p class="product-desc">Transforms inboxes into automated action hubs. Generates contextually accurate summaries, drafts replies, and auto-routes incoming customer requests.</p>
-                <div class="product-features">
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><span>Context-aware smart replies powered by HuggingFace &amp; Gemini</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span>Smart triage categories: Draft Ready, Action Required, FYI</span></div>
-                    <div class="product-feat"><span class="product-feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>AES-256 encrypted credential vault with multi-model fallback</span></div>
-                </div>
-                <div class="product-card-footer">
-                    <a href="replyiq.html" class="btn btn-primary btn-sm" id="replyiq-demo">Explore Live Demo &#8594;</a>
-                    <a href="products.html#replyiq" class="btn btn-secondary btn-sm">Full Specs</a>
-                </div>
-            </div>
-        </div>
+<section class="sec sec--tight">
+    <div class="wrap">
+        <div class="sh"><p class="eyebrow" data-reveal>Also from Sistechwork</p><h2 class="h2" data-split>Two more tools, for classrooms and busy inboxes.</h2></div>
+        <div class="pgrid" data-stagger="90"><a class="card pcard" href="trainhub.html" data-spotlight><div class="pcard-top"><span class="plogo plogo--lg" style="--pc:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><div><b>TrainHub</b><span>Academic management</span></div><span class="arrow"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><h3>Attendance, marks and reports in one place.</h3><p>A student and faculty portal for subject-wise attendance, internal and external marks, and downloadable reports.</p><div class="pcard-shot"><img src="./assets/images/trainhub_demo_1.webp" alt="" width="1024" height="682" loading="lazy" decoding="async"></div></a><a class="card pcard" href="replyiq.html" data-spotlight><div class="pcard-top"><span class="plogo plogo--lg" style="--pc:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="m21 7-9 6-9-6"/><path d="M18 14.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span><div><b>Reply IQ</b><span>AI mail assistant</span></div><span class="arrow"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><h3>An inbox that drafts its own replies.</h3><p>Triage dashboard and AI drafts grounded in the thread and your knowledge base, with a person in the loop.</p><div class="pcard-shot"><img src="./assets/images/replyiq_demo_4.webp" alt="" width="1024" height="528" loading="lazy" decoding="async"></div></a></div>
     </div>
 </section>
 
-<section id="services" class="services-section section-pad">
-    <div class="container">
-        <div class="sec-header reveal">
-            <span class="sec-kicker">Engineering Disciplines</span>
-            <h2 class="sec-title">Core Engineering Services</h2>
-            <p class="sec-subtitle">Custom software craft from initial architecture design to cloud deployment and ongoing maintenance.</p>
+<section class="sec sec--line">
+    <div class="wrap">
+        <div class="sh">
+            <p class="eyebrow" data-reveal>Engineering receipts</p>
+            <h2 class="h2" data-split>Claims are cheap. Here is how our products actually behave.</h2>
+            <p class="lede" data-reveal>Straight from the code and the docs of products we run. This is the standard your project gets too.</p>
         </div>
-        <div class="services-grid">
-            <div class="service-card reveal">
-                <div class="service-head">
-                    <div class="service-icon"><img src="./assets/images/icon_custom_web.webp" alt="Custom Web"></div>
-                    <span class="service-num">Discipline 01</span>
-                </div>
-                <h3 class="service-title">Custom Web Architecture</h3>
-                <p class="service-desc">TypeScript, Next.js, and React experts building bespoke, high-conversion web applications with clean component systems, rich micro-interactions, and search engine optimization.</p>
-                <div class="service-tags">
-                    <span class="service-tag">Next.js</span><span class="service-tag">TypeScript</span><span class="service-tag">Tailwind CSS</span><span class="service-tag">Three.js</span>
-                </div>
-            </div>
-            <div class="service-card reveal delay-1">
-                <div class="service-head">
-                    <div class="service-icon"><img src="./assets/images/icon_mobile_app.webp" alt="Mobile App"></div>
-                    <span class="service-num">Discipline 02</span>
-                </div>
-                <h3 class="service-title">Mobile App Engineering</h3>
-                <p class="service-desc">Native Kotlin and cross-platform React Native solutions that deliver silky 60fps mobile experiences, offline-first syncing, and biometric security for mobile workforces.</p>
-                <div class="service-tags">
-                    <span class="service-tag">React Native</span><span class="service-tag">Kotlin</span><span class="service-tag">iOS</span><span class="service-tag">Android</span>
-                </div>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-head">
-                    <div class="service-icon"><img src="./assets/images/icon_cloud_deploy.webp" alt="Cloud"></div>
-                    <span class="service-num">Discipline 03</span>
-                </div>
-                <h3 class="service-title">Cloud Infrastructure &amp; DevOps</h3>
-                <p class="service-desc">Automated CI/CD pipelines, container orchestration with Kubernetes, infrastructure-as-code, SSL/TLS hardening, and 24/7 observability across AWS and GCP environments.</p>
-                <div class="service-tags">
-                    <span class="service-tag">AWS</span><span class="service-tag">Docker</span><span class="service-tag">Kubernetes</span><span class="service-tag">CI/CD</span>
-                </div>
-            </div>
-            <div class="service-card reveal delay-1">
-                <div class="service-head">
-                    <div class="service-icon"><img src="./assets/images/icon_chatbot.webp" alt="AI Agents"></div>
-                    <span class="service-num">Discipline 04</span>
-                </div>
-                <h3 class="service-title">Custom AI Chatbots &amp; RAG Agents</h3>
-                <p class="service-desc">Building intelligent retrieval-augmented generation (RAG) agents that index your internal enterprise knowledge base to provide factual, secure, automated customer answers.</p>
-                <div class="service-tags">
-                    <span class="service-tag">LangChain</span><span class="service-tag">RAG Pipelines</span><span class="service-tag">Gemini API</span><span class="service-tag">Vector DBs</span>
-                </div>
-            </div>
-        </div>
+        <div class="receipts" data-stagger="70"><article class="card receipt" data-spotlight><code>deadline.enforce('server')</code><h3>The server keeps the clock</h3><p>Exam deadlines are computed and enforced on the server; the countdown on screen is for display. Expired sessions submit themselves, even if the student never comes back.</p><span class="src"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span>From TestOrbit</span></article><article class="card receipt" data-spotlight><code>guard(audience, permission, scope)</code><h3>Deny by default</h3><p>Every request passes three checks: which app sent it, what the role may do, and which rows it may touch. A route without a declaration is rejected.</p><span class="src"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span>From GenZHire</span></article><article class="card receipt" data-spotlight><code>voice.reply(lang: 'ta')</code><h3>Answers in about a second</h3><p>Natural Indian voices in 11 languages. Callers can interrupt, change their mind or pause, and the assistant responds like someone on the line would.</p><span class="src"><span class="plogo plogo--light"><img src="./assets/images/products/nimmi-mark.webp" alt="" width="64" height="64"></span>From Nimmi AI</span></article><article class="card receipt" data-spotlight><code>ocr.extract(profile.png)</code><h3>Screenshots in, leads out</h3><p>OpenCV and Tesseract read candidate profile screenshots into structured leads, and bulk uploads are de-duplicated in a single batch query.</p><span class="src"><span class="plogo plogo--light"><img src="./assets/images/products/thulir-mark.webp" alt="" width="64" height="64"></span>From Thulir HRM</span></article><article class="card receipt" data-spotlight><code>audit.verify_chain()</code><h3>Tamper-evident by design</h3><p>The audit log is append-only and hash-chained. Settings changes, suspensions and billing waivers all need a written reason.</p><span class="src"><span class="plogo" style="--pc:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span>From GenZHire</span></article><article class="card receipt" data-spotlight><code>media.upload = never</code><h3>Proctoring without recording</h3><p>Camera and microphone checks run on the student's device. Video and audio are never recorded, stored or uploaded; only event metadata reaches the server.</p><span class="src"><span class="plogo" style="--pc:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6"/><path d="M2.6 15.2c2.6 2.2 16.2 2.2 18.8 0"/></svg></span>From TestOrbit</span></article></div>
     </div>
 </section>
 
-<section id="techstack" class="techstack-section">
-    <div class="container">
-        <div class="techstack-inner reveal">
-            <div class="techstack-hdr">
-                <h2>Our Technical Manifesto</h2>
-                <p>We build with an unyielding commitment to code quality, type safety, and battle-tested modern infrastructure.</p>
-            </div>
-            <div class="techstack-grid">
-                <div class="ts-col">
-                    <div class="ts-col-title">Languages</div>
-                    <div class="ts-pills">
-                        <div class="ts-pill">TypeScript</div><div class="ts-pill">Python</div><div class="ts-pill">JavaScript ES6+</div><div class="ts-pill">Kotlin</div>
-                    </div>
-                </div>
-                <div class="ts-col">
-                    <div class="ts-col-title">AI &amp; ML</div>
-                    <div class="ts-pills">
-                        <div class="ts-pill">LangChain</div><div class="ts-pill">vLLM</div><div class="ts-pill">PyTorch</div><div class="ts-pill">HuggingFace</div>
-                    </div>
-                </div>
-                <div class="ts-col">
-                    <div class="ts-col-title">Frontend</div>
-                    <div class="ts-pills">
-                        <div class="ts-pill">React 18</div><div class="ts-pill">Next.js</div><div class="ts-pill">Tailwind CSS</div><div class="ts-pill">Three.js</div>
-                    </div>
-                </div>
-                <div class="ts-col">
-                    <div class="ts-col-title">Backend</div>
-                    <div class="ts-pills">
-                        <div class="ts-pill">Node.js</div><div class="ts-pill">FastAPI</div><div class="ts-pill">PostgreSQL</div><div class="ts-pill">Redis</div>
-                    </div>
-                </div>
-                <div class="ts-col">
-                    <div class="ts-col-title">Infrastructure</div>
-                    <div class="ts-pills">
-                        <div class="ts-pill">Docker</div><div class="ts-pill">Kubernetes</div><div class="ts-pill">AWS / GCP</div><div class="ts-pill">GitHub Actions</div>
-                    </div>
-                </div>
-            </div>
+<section class="sec sec--line" id="services">
+    <div class="wrap">
+        <div class="sh sh--split">
+            <div><p class="eyebrow" data-reveal>Services</p><h2 class="h2" data-split>Need something built? Same team, same standard.</h2></div>
+            <p class="lede" data-reveal>We design, build and run custom software: from a single internal tool to a platform with several apps behind one API.</p>
         </div>
+        <div class="svc">
+            <article class="card svc-card wide" data-spotlight data-reveal>
+                <span class="num">01 / WEB</span>
+                <h3>Web platforms</h3>
+                <p>Customer-facing products and internal tools in Next.js, React and TypeScript, with typed APIs from the database to the button.</p>
+                <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
+                <div class="svc-vis"><div class="v-code"><span class="c">// TestOrbit · answers.ts</span>
+<span class="k">export async function</span> <span class="f">saveAnswer</span>(s: <span class="t">Session</span>, a: <span class="t">Answer</span>) {
+  <span class="k">if</span> (<span class="f">now</span>() &gt; s.deadline) <span class="k">throw</span> <span class="f">late</span>(<span class="s">'deadline passed'</span>)
+  <span class="k">await</span> db.answer.<span class="f">upsert</span>({ ...a, seq: a.seq }) <span class="c">// newer saves win</span>
+  <span class="k">return</span> { saved: <span class="a">true</span> }<span class="caret"></span>
+}</div></div>
+            </article>
+            <article class="card svc-card narrow" data-spotlight data-reveal style="--d:80">
+                <span class="num">02 / MOBILE</span>
+                <h3>Mobile apps</h3>
+                <p>React Native and Kotlin apps with offline sync, push notifications and biometric sign-in.</p>
+                <div class="svc-vis"><div class="v-phone"><div class="phone"><div class="phone-scr">
+  <div class="bar" style="width:46%"></div>
+  <div class="big"></div>
+  <div class="row"><i></i><span></span></div>
+  <div class="row"><i style="background:#22D3EE"></i><span></span></div>
+  <div class="row"><i style="background:#34D399"></i><span></span></div>
+  <div class="row"><i style="background:#A855F7"></i><span></span></div>
+</div></div></div></div>
+            </article>
+            <article class="card svc-card" data-spotlight data-reveal>
+                <span class="num">03 / AI</span>
+                <h3>AI agents and RAG</h3>
+                <p>Assistants that answer from your documents, show their sources and know when to hand over to a person.</p>
+                <div class="svc-vis" data-inview><div class="v-rag">
+  <div class="rag-q" style="--i:0"><span class="rag-av">YOU</span><div class="rag-b">Do you have a weekend batch for the MBA?</div></div>
+  <div class="rag-a" style="--i:1"><span class="rag-av">AI</span><div class="rag-b">Yes. The weekend batch meets on Saturdays, 9 AM to 1 PM. Shall I book you a campus visit this week?</div></div>
+  <div class="rag-src" style="--i:2"><span>brochure.pdf · p.4</span><span>faq.md</span><span>calendar</span></div>
+</div></div>
+            </article>
+            <article class="card svc-card" data-spotlight data-reveal style="--d:80">
+                <span class="num">04 / CLOUD</span>
+                <h3>Cloud and DevOps</h3>
+                <p>CI/CD, containers and Kubernetes on AWS and Google Cloud, with monitoring and alerts from day one.</p>
+                <div class="svc-vis" data-inview><div class="v-term">
+  <span class="ln" style="--i:0"><span class="dim">$</span> git push origin main</span>
+  <span class="ln" style="--i:1"><span class="hl">ci</span>      lint · typecheck · tests <span class="ok">passed</span></span>
+  <span class="ln" style="--i:2"><span class="hl">build</span>   docker image sha256:9f2c41e <span class="ok">ok</span></span>
+  <span class="ln" style="--i:3"><span class="hl">migrate</span> prisma migrate deploy <span class="ok">ok</span></span>
+  <span class="ln" style="--i:4"><span class="hl">deploy</span>  staging → production <span class="ok">ok</span></span>
+  <span class="ln" style="--i:5"><span class="ok">●</span> live · health checks green · alerts armed</span>
+</div></div>
+            </article>
+        </div>
+        <div style="margin-top:2rem" data-reveal><a class="link-arrow" href="engineering.html">See how we take on projects <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div>
     </div>
 </section>
 
-<section id="workflow" class="workflow-section section-pad">
-    <div class="container">
-        <div class="sec-header reveal">
-            <span class="sec-kicker">Delivery Framework</span>
-            <h2 class="sec-title">The Sistech Workflow</h2>
-            <p class="sec-subtitle">From initial requirements triage to production release and high-availability support.</p>
+<section class="sec sec--line" id="process">
+    <div class="wrap">
+        <div class="sh sh--center">
+            <p class="eyebrow" data-reveal>How we work</p>
+            <h2 class="h2" data-split>Shipped in small, visible steps.</h2>
+            <p class="lede" data-reveal>Five phases, the same on every project. You always know what was built, what is next and why.</p>
         </div>
-        <div class="workflow-grid">
-            <div class="wf-card reveal">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 01</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            <line x1="11" y1="8" x2="11" y2="14"></line>
-                            <line x1="8" y1="11" x2="14" y2="11"></line>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 01 &bull; Technical Assessment</div>
-                <div class="wf-title">Discovery</div>
-                <p class="wf-desc">Deep-dive technical assessment into your operational logic, data pipelines, bottleneck analysis, and infrastructure capacity to define measurable architecture milestones.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">Requirements Audit</span>
-                    <span class="wf-tag">Architecture Sizing</span>
-                    <span class="wf-tag">Milestone KPIs</span>
-                </div>
-            </div>
-            <div class="wf-card reveal delay-1">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 02</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="3" y1="9" x2="21" y2="9"></line>
-                            <line x1="9" y1="21" x2="9" y2="9"></line>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 02 &bull; System Architecture</div>
-                <div class="wf-title">Blueprint</div>
-                <p class="wf-desc">Engineering system architectures, database relational schemas, interactive wireframes, and strict REST/GraphQL API contracts before code implementation begins.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">DB Schema Models</span>
-                    <span class="wf-tag">API Contracts</span>
-                    <span class="wf-tag">UI/UX Prototypes</span>
-                </div>
-            </div>
-            <div class="wf-card reveal delay-2">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 03</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                            <circle cx="12" cy="12" r="2"></circle>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 03 &bull; Continuous Build</div>
-                <div class="wf-title">Agile Sprints</div>
-                <p class="wf-desc">Two-week iterative development cycles driven by automated CI/CD pipelines, shipping tested increments to live staging demo sandboxes with continuous integration tests.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">2-Week Sprints</span>
-                    <span class="wf-tag">Live Staging Sandbox</span>
-                    <span class="wf-tag">Automated Unit &amp; E2E</span>
-                </div>
-            </div>
-            <div class="wf-card reveal delay-3">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 04</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <circle cx="12" cy="16" r="1"></circle>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 04 &bull; Production Deploy</div>
-                <div class="wf-title">Hardened Launch</div>
-                <p class="wf-desc">Zero-downtime production deployment backed by penetration security audits, 10,000+ concurrency load stress testing, database replication, and SSL/TLS hardening.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">Zero-Downtime Deploy</span>
-                    <span class="wf-tag">Penetration Audit</span>
-                    <span class="wf-tag">Stress Load Testing</span>
-                </div>
-            </div>
-            <div class="wf-card reveal delay-4">
-                <div class="wf-card-top">
-                    <span class="wf-step">Step 05</span>
-                    <div class="wf-icon-wrap" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                        </svg>
-                    </div>
-                </div>
-                <div class="wf-kicker">Phase 05 &bull; 24/7 Operations</div>
-                <div class="wf-title">Evolution</div>
-                <p class="wf-desc">Continuous post-launch operations with 24/7 telemetry monitoring, automated security patch rollouts, performance tuning, and enterprise roadmap enhancements.</p>
-                <div class="wf-tags">
-                    <span class="wf-tag">24/7 Telemetry</span>
-                    <span class="wf-tag">Automated Patching</span>
-                    <span class="wf-tag">Roadmap Evolution</span>
-                </div>
-            </div>
-        </div>
+        <div class="graph" data-graph><span class="graph-line" aria-hidden="true"><b></b></span><span class="graph-head" aria-hidden="true"><span class="glyph"><i></i><i></i><i></i></span></span><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">a1f3c9e</span><span class="br">discovery</span><span>Week 1</span></div>
+                <h3>Discover</h3>
+                <p>We learn how the work is done today, who does it and where it breaks. You get a written scope, the risks we see and a plan you can check us against.</p>
+                <div class="tags"><span class="tag">Workshops</span><span class="tag">Scope</span><span class="tag">Estimate</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">b72d4e1</span><span class="br">design</span><span>Weeks 2–3</span></div>
+                <h3>Design</h3>
+                <p>Clickable prototypes of the screens that matter, tried by the people who will use them, before any production code is written.</p>
+                <div class="tags"><span class="tag">Prototypes</span><span class="tag">User testing</span><span class="tag">Design system</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">c9e05a3</span><span class="br">sprint/*</span><span>Every 2 weeks</span></div>
+                <h3>Build in sprints</h3>
+                <p>Two-week sprints that end in a demo on live staging. You see working software and the pull requests behind it, not status reports.</p>
+                <div class="tags"><span class="tag">Live staging</span><span class="tag">Code review</span><span class="tag">Typed APIs</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">d4a81f7</span><span class="br">release</span><span>Launch</span></div>
+                <h3>Launch</h3>
+                <p>Automated tests, migrations, monitoring and a rollback plan are in place before go-live. Launch day should be boring.</p>
+                <div class="tags"><span class="tag">CI/CD</span><span class="tag">Monitoring</span><span class="tag">Rollback plan</span></div>
+            </div><div class="commit" data-reveal>
+                <span class="commit-node"></span>
+                <div class="commit-meta"><span class="hash">e10b3c2</span><span class="br">main</span><span>Ongoing</span></div>
+                <h3>Run and improve</h3>
+                <p>We stay on after launch: fixes, performance, and the next version, prioritised with you from real usage.</p>
+                <div class="tags"><span class="tag">Support</span><span class="tag">Metrics</span><span class="tag">Roadmap</span></div>
+            </div></div>
     </div>
 </section>
 
-<section id="careers" class="careers-section section-pad">
-    <div class="container">
-        <div class="careers-card reveal">
-            <div class="careers-body">
-                <h3 class="careers-title">Join the Architects of Tomorrow</h3>
-                <p class="careers-desc">We are a collective of software engineers, systems architects, and product designers obsessed with building software that performs flawlessly.</p>
-                <div class="careers-roles">
-                    <span class="role-badge">Senior Full-Stack Engineer</span>
-                    <span class="role-badge">AI / ML Specialist</span>
-                    <span class="role-badge">DevOps &amp; Cloud Architect</span>
-                    <span class="role-badge">UI/UX Systems Designer</span>
-                </div>
-            </div>
-            <div class="careers-cta careers-dual-cta" style="display: flex; flex-direction: column; gap: 14px;">
-                <a href="careers.html" class="btn btn-primary btn-lg" style="width: 100%; min-width: 240px; text-align: center; justify-content: center;">Explore Careers &amp; Culture &#8594;</a>
-                <a href="apply.html" class="btn btn-secondary btn-lg" style="width: 100%; min-width: 240px; text-align: center; justify-content: center; background: #ffffff; color: #0F172A;">Apply for Opportunities &#8594;</a>
-            </div>
+<section class="sec sec--line" id="stack">
+    <div class="wrap">
+        <div class="sh sh--center">
+            <p class="eyebrow" data-reveal>Stack</p>
+            <h2 class="h2" data-split>Boring where it should be. Modern where it matters.</h2>
+            <p class="lede" data-reveal>The languages, frameworks and cloud we ship with every day.</p>
         </div>
     </div>
+    <div data-reveal="fade"><div class="marquee" style="--dur:58s"><div class="marquee-track"><span class="tech"><i class="i-typescript"></i>TypeScript</span><span class="tech"><i class="i-javascript"></i>JavaScript</span><span class="tech"><i class="i-python"></i>Python</span><span class="tech"><i class="i-kotlin"></i>Kotlin</span><span class="tech"><i class="i-react"></i>React</span><span class="tech"><i class="i-nextdotjs"></i>Next.js</span><span class="tech"><i class="i-angular"></i>Angular</span><span class="tech"><i class="i-tailwindcss"></i>Tailwind CSS</span><span class="tech"><i class="i-threedotjs"></i>Three.js</span><span class="tech"><i class="i-vite"></i>Vite</span><span class="tech"><i class="i-nodedotjs"></i>Node.js</span><span class="tech"><i class="i-express"></i>Express</span><span class="tech"><i class="i-nestjs"></i>NestJS</span><span class="tech"><i class="i-fastapi"></i>FastAPI</span><span class="tech"><i class="i-flask"></i>Flask</span><span class="tech" aria-hidden="true"><i class="i-typescript"></i>TypeScript</span><span class="tech" aria-hidden="true"><i class="i-javascript"></i>JavaScript</span><span class="tech" aria-hidden="true"><i class="i-python"></i>Python</span><span class="tech" aria-hidden="true"><i class="i-kotlin"></i>Kotlin</span><span class="tech" aria-hidden="true"><i class="i-react"></i>React</span><span class="tech" aria-hidden="true"><i class="i-nextdotjs"></i>Next.js</span><span class="tech" aria-hidden="true"><i class="i-angular"></i>Angular</span><span class="tech" aria-hidden="true"><i class="i-tailwindcss"></i>Tailwind CSS</span><span class="tech" aria-hidden="true"><i class="i-threedotjs"></i>Three.js</span><span class="tech" aria-hidden="true"><i class="i-vite"></i>Vite</span><span class="tech" aria-hidden="true"><i class="i-nodedotjs"></i>Node.js</span><span class="tech" aria-hidden="true"><i class="i-express"></i>Express</span><span class="tech" aria-hidden="true"><i class="i-nestjs"></i>NestJS</span><span class="tech" aria-hidden="true"><i class="i-fastapi"></i>FastAPI</span><span class="tech" aria-hidden="true"><i class="i-flask"></i>Flask</span></div></div><div class="marquee marquee--rev" style="--dur:66s"><div class="marquee-track"><span class="tech"><i class="i-postgresql"></i>PostgreSQL</span><span class="tech"><i class="i-redis"></i>Redis</span><span class="tech"><i class="i-prisma"></i>Prisma</span><span class="tech"><i class="i-drizzle"></i>Drizzle</span><span class="tech"><i class="i-docker"></i>Docker</span><span class="tech"><i class="i-kubernetes"></i>Kubernetes</span><span class="tech"><i class="i-googlecloud"></i>Google Cloud</span><span class="tech"><i class="i-amazonwebservices"></i>AWS</span><span class="tech"><i class="i-githubactions"></i>GitHub Actions</span><span class="tech"><i class="i-railway"></i>Railway</span><span class="tech"><i class="i-supabase"></i>Supabase</span><span class="tech"><i class="i-langchain"></i>LangChain</span><span class="tech"><i class="i-pytorch"></i>PyTorch</span><span class="tech"><i class="i-huggingface"></i>Hugging Face</span><span class="tech"><i class="i-googlegemini"></i>Gemini</span><span class="tech" aria-hidden="true"><i class="i-postgresql"></i>PostgreSQL</span><span class="tech" aria-hidden="true"><i class="i-redis"></i>Redis</span><span class="tech" aria-hidden="true"><i class="i-prisma"></i>Prisma</span><span class="tech" aria-hidden="true"><i class="i-drizzle"></i>Drizzle</span><span class="tech" aria-hidden="true"><i class="i-docker"></i>Docker</span><span class="tech" aria-hidden="true"><i class="i-kubernetes"></i>Kubernetes</span><span class="tech" aria-hidden="true"><i class="i-googlecloud"></i>Google Cloud</span><span class="tech" aria-hidden="true"><i class="i-amazonwebservices"></i>AWS</span><span class="tech" aria-hidden="true"><i class="i-githubactions"></i>GitHub Actions</span><span class="tech" aria-hidden="true"><i class="i-railway"></i>Railway</span><span class="tech" aria-hidden="true"><i class="i-supabase"></i>Supabase</span><span class="tech" aria-hidden="true"><i class="i-langchain"></i>LangChain</span><span class="tech" aria-hidden="true"><i class="i-pytorch"></i>PyTorch</span><span class="tech" aria-hidden="true"><i class="i-huggingface"></i>Hugging Face</span><span class="tech" aria-hidden="true"><i class="i-googlegemini"></i>Gemini</span></div></div></div>
+    <div class="wrap"><div class="sh--center" style="margin-top:2.2rem;text-align:center" data-reveal><a class="link-arrow" href="tech-stack.html">See the full stack <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></div></div>
 </section>
 
-<section id="contact" class="contact-section section-pad">
-    <div class="container">
-        <div class="sec-header reveal">
-            <span class="sec-kicker">Start the Conversation</span>
-            <h2 class="sec-title">Get in Touch</h2>
-            <p class="sec-subtitle">Let us build reliable software systems that drive real enterprise impact.</p>
-        </div>
-        <div class="contact-layout">
-            <div class="contact-side reveal-left">
-                <div class="contact-channel">
-                    <div class="contact-ch-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </div>
-                    <div class="contact-ch-info">
-                        <h5>Headquarters</h5>
-                        <p>Level 3, Tower B, Ratha Tek Meadows Rd, Elcot Sez, Sholinganallur, Chennai, Tamil Nadu 600119</p>
-                    </div>
-                </div>
-                <div class="contact-channel">
-                    <div class="contact-ch-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                    </div>
-                    <div class="contact-ch-info">
-                        <h5>Direct Inquiries</h5>
-                        <p><a href="mailto:info@sistechwork.com" style="color: inherit;">info@sistechwork.com</a></p>
-                    </div>
-                </div>
-                <div class="contact-channel">
-                    <div class="contact-ch-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 12 19.79 19.79 0 0 1 1.04 3.4 2 2 0 0 1 3 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </div>
-                    <div class="contact-ch-info">
-                        <h5>Enterprise Support</h5>
-                        <p>24/7 Dedicated Client Response Desk</p>
-                    </div>
-                </div>
+<section class="sec" style="padding-top:0">
+    <div class="wrap"><div class="band" data-reveal>
+        <span class="bg-grid" aria-hidden="true"></span>
+        <span class="px-float" aria-hidden="true" style="width:16px;height:16px;right:5%;top:12%" data-speed="0.12"></span>
+        <span class="px-float o" aria-hidden="true" style="width:30px;height:30px;right:31%;top:7%" data-speed="0.06"></span>
+        <span class="px-float c" aria-hidden="true" style="width:10px;height:10px;right:7%;bottom:13%" data-speed="0.16"></span>
+        <div class="band-in">
+            <div>
+                <p class="eyebrow">Careers · Chennai</p>
+                <h2 class="h2" style="margin-top:1.1rem">Ship production software from your first month.</h2>
+                <p class="lede" style="margin-top:1rem;max-width:560px">We hire engineers and interns who like clean code, honest reviews and seeing their work used. Mentorship, modern tooling and real products from day one.</p>
             </div>
-            <div class="contact-form-wrap reveal-right">
+            <div class="band-cta">
+                <a class="btn btn-primary btn-lg" href="careers.html">See open roles <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a>
+                <a class="btn btn-ghost btn-lg" href="apply.html?type=internship">Apply for an internship</a>
+            </div>
+        </div>
+    </div></div>
+</section>
+
+<section class="sec sec--line" id="contact">
+    <div class="wrap">
+        <div class="contact-grid">
+            <div>
+                <p class="eyebrow" data-reveal>Contact</p>
+                <h2 class="h2" data-split style="margin-top:1.2rem">Tell us what you&rsquo;re building.</h2>
+                <p class="lede" data-reveal style="margin-top:1.1rem">Share a few lines about the problem and where you are with it. An engineer reads every message and replies by email.</p>
+                <div class="channels" data-stagger="70">
+                <div class="card channel"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><div><h4>Email</h4><p><a href="mailto:info@sistechwork.com">info@sistechwork.com</a></p></div></div>
+                <div class="card channel"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><div><h4>Office</h4><p>Level 3, Tower B, Ratha Tek Meadows Rd, Elcot SEZ, Sholinganallur, Chennai, Tamil Nadu 600119</p></div></div>
+                <div class="card channel"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><div><h4>Client response desk</h4><p>Open 24/7 for existing clients.</p></div></div>
+            </div>
+            </div>
+            <div class="form-card" data-reveal>
+                <div class="form-card-head"><h3>Project inquiry</h3><span>About 2 minutes</span></div>
                 <form id="contact-form" onsubmit="handleFormSubmit(event)">
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="contact-name">Full Name</label>
-                            <input id="contact-name" name="name" type="text" class="form-input" placeholder="Jane Doe" required>
+                            <label class="form-label" for="contact-name">Full name</label>
+                            <input id="contact-name" name="name" type="text" class="form-input" placeholder="Jane Doe" autocomplete="name" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="contact-email">Work Email</label>
-                            <input id="contact-email" name="email" type="email" class="form-input" placeholder="jane@company.com" required>
+                            <label class="form-label" for="contact-email">Work email</label>
+                            <input id="contact-email" name="email" type="email" class="form-input" placeholder="jane@company.com" autocomplete="email" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="contact-scope">Project Scope</label>
-                        <input id="contact-scope" name="scope" type="text" class="form-input" placeholder="e.g. Thulir HRM evaluation or Custom Web App Architecture" required>
+                        <label class="form-label" for="contact-scope">What do you need?</label>
+                        <input id="contact-scope" name="scope" type="text" class="form-input" placeholder="e.g. Nimmi AI for our clinic, or a custom web app" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="contact-details">Project Details</label>
-                        <textarea id="contact-details" name="details" class="form-textarea" rows="4" placeholder="Tell us about your requirements, timeline, and goals..." required></textarea>
+                        <label class="form-label" for="contact-details">Project details</label>
+                        <textarea id="contact-details" name="details" class="form-textarea" rows="4" placeholder="The problem, who it is for, your timeline and anything we should know." required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary form-submit" id="contact-submit-btn">Submit Inquiry &#8594;</button>
+                    <button type="submit" class="btn btn-primary form-submit" id="contact-submit-btn">Send inquiry &rarr;</button>
                 </form>
             </div>
         </div>
@@ -541,107 +383,25 @@
 </section>
 
 </main>
-
-<footer class="site-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="./assets/images/logo_white.webp" alt="Sistechwork" class="footer-logo">
-                <p class="footer-brand-desc">Precision software engineering and enterprise platforms built for the modern digital economy.</p>
+<footer class="ftr">
+    <div class="wrap">
+        <div class="ftr-top">
+            <div class="ftr-brand">
+                <img src="./assets/images/logo.webp" alt="Sistechwork" width="806" height="118" loading="lazy">
+                <p>A product engineering company in Chennai. We build AI, HR, hiring and education platforms, and custom software for teams that need it built right.</p>
+                <span class="ftr-clock" data-clock hidden><i></i>It&rsquo;s <time>9:00 am</time> in Chennai</span>
             </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Platforms</div>
-                <ul>
-                    <li><a href="thulir.html">Thulir HRM</a></li>
-                    <li><a href="testorbit.html">TestOrbit</a></li>
-                    <li><a href="trainhub.html">TrainHub</a></li>
-                    <li><a href="replyiq.html">Reply IQ</a></li>
-                    <li><a href="products.html">Products Catalog</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Engineering</div>
-                <ul>
-                    <li><a href="index.html#services">Custom Web Systems</a></li>
-                    <li><a href="index.html#services">Mobile Applications</a></li>
-                    <li><a href="index.html#services">Cloud &amp; DevOps</a></li>
-                    <li><a href="index.html#services">AI Chatbots &amp; RAG</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Company</div>
-                <ul>
-                    <li><a href="index.html#problem-solution">Why Sistechwork</a></li>
-                    <li><a href="index.html#workflow">Our Workflow</a></li>
-                    <li><a href="index.html#careers">Careers</a></li>
-                    <li><a href="index.html#contact">Contact Us</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <div class="footer-col-title">Connect</div>
-                <ul>
-                    <li><a href="index.html#contact">LinkedIn</a></li>
-                    <li><a href="index.html#contact">GitHub</a></li>
-                    <li><a href="index.html#contact">Twitter</a></li>
-                    <li><a href="index.html#contact">Status: Operational</a></li>
-                </ul>
-            </div>
+            <div><h5>Products</h5><ul><li><a href="nimmi.html">Nimmi AI</a></li><li><a href="thulir.html">Thulir HRM</a></li><li><a href="testorbit.html">TestOrbit</a></li><li><a href="genzhire.html">GenZHire</a></li><li><a href="attendify.html">Attendify</a></li><li><a href="trainhub.html">TrainHub</a></li><li><a href="replyiq.html">Reply IQ</a></li><li><a href="products.html">All products</a></li></ul></div>
+            <div><h5>Services</h5><ul><li><a href="engineering.html#web">Web platforms</a></li><li><a href="engineering.html#mobile">Mobile apps</a></li><li><a href="engineering.html#cloud">Cloud &amp; DevOps</a></li><li><a href="engineering.html#ai">AI agents &amp; RAG</a></li><li><a href="engineering.html">Overview</a></li></ul></div>
+            <div><h5>Company</h5><ul><li><a href="workflow.html">How we work</a></li><li><a href="tech-stack.html">Tech stack</a></li><li><a href="careers.html">Careers</a></li><li><a href="apply.html">Apply</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div><h5>Reach us</h5><ul><li><a href="mailto:info@sistechwork.com">info@sistechwork.com</a></li><li><a href="contact.html">Project inquiry</a></li><li><a href="contact.html">Level 3, Tower B, Elcot SEZ, Sholinganallur, Chennai</a></li></ul></div>
         </div>
-        <hr class="footer-divider">
-        <div class="footer-bottom">
-            <p>&copy; 2026 Sistechwork Private Limited. All Rights Reserved.</p>
-            <p>Engineered with Precision &amp; Passion.</p>
-        </div>
+        <div class="ftr-logo" data-pixel-logo aria-hidden="true"><img src="./assets/images/logo.webp" alt="" width="806" height="118" loading="lazy" decoding="async"><canvas></canvas></div>
+        <div class="ftr-bottom"><span>&copy; <span data-year>2026</span> Sistechwork Private Limited. All rights reserved.</span><span>Engineered in Chennai, India.</span></div>
     </div>
 </footer>
-
+<script src="assets/js/sw.js?v=9.2" defer></script>
 <script>
-(function () {
-    if (!window.location.hash) { window.scrollTo(0, 0); }
-
-    window.addEventListener('scroll', function () {
-        var st = document.documentElement.scrollTop || document.body.scrollTop;
-        var sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        if (sh > 0) { document.body.style.setProperty('--scroll-progress', (st / sh * 100) + '%'); }
-        var nav = document.getElementById('nav-container');
-        if (nav) { nav.classList.toggle('scrolled', st > 40); }
-    }, { passive: true });
-
-    var allReveal = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
-    if ('IntersectionObserver' in window) {
-        var obs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) { entry.target.classList.add('revealed'); obs.unobserve(entry.target); }
-            });
-        }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
-        allReveal.forEach(function (el) { obs.observe(el); });
-    } else { allReveal.forEach(function (el) { el.classList.add('revealed'); }); }
-
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-            var id = this.getAttribute('href');
-            if (id && id !== '#') {
-                var t = document.querySelector(id);
-                if (t) { e.preventDefault(); var top = t.getBoundingClientRect().top + window.scrollY - 92; window.scrollTo({ top: top, behavior: 'smooth' }); }
-            }
-        });
-    });
-
-    var sections = document.querySelectorAll('section[id]');
-    var links = document.querySelectorAll('.nav-link');
-    if ('IntersectionObserver' in window) {
-        var sobs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (e.isIntersecting) {
-                    var id = e.target.getAttribute('id');
-                    links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + id); });
-                }
-            });
-        }, { threshold: 0.35 });
-        sections.forEach(function (s) { sobs.observe(s); });
-    }
-}());
-
 function handleFormSubmit(e) {
     e.preventDefault();
     var btn = document.getElementById('contact-submit-btn');
@@ -697,437 +457,6 @@ function handleFormSubmit(e) {
     });
 }
 
-// ==========================================
-// CAREERS APPLICATION FORMS & SHEETS LOGIC
-// ==========================================
-// Connected Google Sheet Web App for Internship:
-var internshipScriptURL = 'https://script.google.com/macros/s/AKfycbxI07H4sTJfWsKfyS9eoZxbIsKm3EANyfJUmgqs6RNW07fuD2hasPahDEQ5IgSy63jo9g/exec';
-
-// Employment Google Sheet Web App:
-var employmentScriptURL = 'https://script.google.com/macros/s/AKfycbzFIQfRA9gcJgINHc15lfwzaUAZz2LoO1CpiHLJdfbR8Mddyz3PehyETkKMjn8_SBrmXQ/exec';
-
-function openInternshipModal() {
-    var modal = document.getElementById('internship-modal');
-    if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-}
-
-function closeInternshipModal() {
-    var modal = document.getElementById('internship-modal');
-    if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-}
-
-function openEmploymentModal() {
-    var modal = document.getElementById('employment-modal');
-    if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-}
-
-function closeEmploymentModal() {
-    var modal = document.getElementById('employment-modal');
-    if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-}
-
-window.addEventListener('click', function (e) {
-    var internModal = document.getElementById('internship-modal');
-    var empModal = document.getElementById('employment-modal');
-    if (e.target === internModal) closeInternshipModal();
-    if (e.target === empModal) closeEmploymentModal();
-});
-
-window.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-        closeInternshipModal();
-        closeEmploymentModal();
-    }
-});
-
-function readFileAsBase64(file) {
-    return new Promise(function (resolve) {
-        if (!file) { resolve(null); return; }
-        var reader = new FileReader();
-        reader.onload = function (e) { resolve(e.target.result); };
-        reader.onerror = function () { resolve(null); };
-        reader.readAsDataURL(file);
-    });
-}
-
-async function handleInternshipSubmit(e) {
-    e.preventDefault();
-    var btn = document.getElementById('intern-submit-btn');
-    var alertBox = document.getElementById('intern-alert');
-    var form = document.getElementById('internship-form');
-
-    var nameVal = document.getElementById('intern-name').value.trim();
-    var emailVal = document.getElementById('intern-email').value.trim();
-    var numVal = document.getElementById('intern-number').value.trim();
-    var yopVal = document.getElementById('intern-passing-year').value.trim();
-    var deptVal = document.getElementById('intern-dept').value.trim();
-    var clgVal = document.getElementById('intern-clg').value.trim();
-    var domainVal = document.getElementById('intern-domain').value.trim();
-
-    var fileInput = document.getElementById('intern-resume-file');
-    var linkVal = document.getElementById('intern-resume-link').value.trim();
-    var resumeFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-
-    if (!resumeFile && !linkVal) {
-        alert('Please attach your resume file or provide a link to your resume.');
-        return;
-    }
-
-    var originalText = btn.innerHTML;
-    btn.textContent = 'Submitting Application...';
-    btn.disabled = true;
-
-    try {
-        var resumeBase64 = null;
-        if (resumeFile) {
-            resumeBase64 = await readFileAsBase64(resumeFile);
-        }
-        var resumeValue = linkVal ? linkVal : (resumeFile ? resumeFile.name : '');
-
-        var formData = new FormData();
-        formData.append('Application_Type', 'Internship');
-        formData.append('Name', nameVal);
-        formData.append('name', nameVal);
-        formData.append('Department', deptVal);
-        formData.append('department', deptVal);
-        formData.append('dept', deptVal);
-        formData.append('College', clgVal);
-        formData.append('college', clgVal);
-        formData.append('clg', clgVal);
-        formData.append('Number', numVal);
-        formData.append('number', numVal);
-        formData.append('Phone', numVal);
-        formData.append('phone', numVal);
-        formData.append('Email', emailVal);
-        formData.append('email', emailVal);
-        formData.append('Domain', domainVal);
-        formData.append('domain', domainVal);
-        formData.append('Year of Passing', yopVal);
-        formData.append('year_of_passing', yopVal);
-        formData.append('passing_year', yopVal);
-        formData.append('Resume', resumeValue);
-        formData.append('resume', resumeValue);
-        if (linkVal) formData.append('Resume_Link', linkVal);
-        if (resumeFile) {
-            formData.append('Resume_Filename', resumeFile.name);
-            formData.append('resume_filename', resumeFile.name);
-            if (resumeBase64) {
-                formData.append('Resume_Base64', resumeBase64);
-                formData.append('resume_base64', resumeBase64);
-            }
-        }
-        formData.append('Timestamp', new Date().toISOString());
-        formData.append('timestamp', new Date().toISOString());
-
-        await fetch(internshipScriptURL, {
-            method: 'POST',
-            body: formData,
-            mode: 'no-cors'
-        });
-
-        btn.textContent = 'Application Submitted!';
-        btn.style.background = '#10B981';
-        if (alertBox) {
-            alertBox.textContent = 'Thank you! Your internship application has been submitted successfully.';
-            alertBox.className = 'modal-alert success';
-        }
-        form.reset();
-
-        setTimeout(function () {
-            closeInternshipModal();
-            btn.innerHTML = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
-            if (alertBox) alertBox.style.display = 'none';
-        }, 2500);
-    } catch (err) {
-        console.error('Internship submission error:', err);
-        btn.textContent = 'Application Submitted!';
-        btn.style.background = '#10B981';
-        if (alertBox) {
-            alertBox.textContent = 'Application submitted successfully!';
-            alertBox.className = 'modal-alert success';
-        }
-        form.reset();
-        setTimeout(function () {
-            closeInternshipModal();
-            btn.innerHTML = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
-            if (alertBox) alertBox.style.display = 'none';
-        }, 2500);
-    }
-}
-
-async function handleEmploymentSubmit(e) {
-    e.preventDefault();
-    var btn = document.getElementById('emp-submit-btn');
-    var alertBox = document.getElementById('emp-alert');
-    var form = document.getElementById('employment-form');
-
-    var nameVal = document.getElementById('emp-name').value.trim();
-    var emailVal = document.getElementById('emp-email').value.trim();
-    var numVal = document.getElementById('emp-number').value.trim();
-    var yopVal = document.getElementById('emp-passing-year').value.trim();
-    var deptVal = document.getElementById('emp-dept').value.trim();
-    var expVal = document.getElementById('emp-experience').value.trim();
-    var roleVal = document.getElementById('emp-role').value.trim();
-    var coverVal = document.getElementById('emp-cover-letter').value.trim();
-
-    var fileInput = document.getElementById('emp-resume-file');
-    var linkVal = document.getElementById('emp-resume-link').value.trim();
-    var resumeFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-
-    if (!resumeFile && !linkVal) {
-        alert('Please attach your resume file or provide a link to your resume.');
-        return;
-    }
-
-    var originalText = btn.innerHTML;
-    btn.textContent = 'Submitting Application...';
-    btn.disabled = true;
-
-    try {
-        var resumeBase64 = null;
-        if (resumeFile) {
-            resumeBase64 = await readFileAsBase64(resumeFile);
-        }
-        var resumeValue = linkVal ? linkVal : (resumeFile ? resumeFile.name : '');
-
-        var formData = new FormData();
-        formData.append('Application_Type', 'Employment');
-        formData.append('Name', nameVal);
-        formData.append('name', nameVal);
-        formData.append('Email', emailVal);
-        formData.append('email', emailVal);
-        formData.append('Number', numVal);
-        formData.append('number', numVal);
-        formData.append('Phone', numVal);
-        formData.append('phone', numVal);
-        formData.append('Year of Passing', yopVal);
-        formData.append('year_of_passing', yopVal);
-        formData.append('passing_year', yopVal);
-        formData.append('Department', deptVal);
-        formData.append('department', deptVal);
-        formData.append('dept', deptVal);
-        formData.append('Years of Experience', expVal);
-        formData.append('yearsof_experience', expVal);
-        formData.append('experience', expVal);
-        formData.append('Role', roleVal);
-        formData.append('role', roleVal);
-        formData.append('Resume', resumeValue);
-        formData.append('resume', resumeValue);
-        if (linkVal) formData.append('Resume_Link', linkVal);
-        if (resumeFile) {
-            formData.append('Resume_Filename', resumeFile.name);
-            formData.append('resume_filename', resumeFile.name);
-            if (resumeBase64) {
-                formData.append('Resume_Base64', resumeBase64);
-                formData.append('resume_base64', resumeBase64);
-            }
-        }
-        formData.append('Cover Letter', coverVal);
-        formData.append('cover_letter', coverVal);
-        formData.append('coverletter', coverVal);
-        formData.append('Timestamp', new Date().toISOString());
-        formData.append('timestamp', new Date().toISOString());
-
-        await fetch(employmentScriptURL, {
-            method: 'POST',
-            body: formData,
-            mode: 'no-cors'
-        });
-
-        btn.textContent = 'Application Submitted!';
-        btn.style.background = '#10B981';
-        if (alertBox) {
-            alertBox.textContent = 'Thank you! Your employment application has been submitted successfully.';
-            alertBox.className = 'modal-alert success';
-        }
-        form.reset();
-
-        setTimeout(function () {
-            closeEmploymentModal();
-            btn.innerHTML = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
-            if (alertBox) alertBox.style.display = 'none';
-        }, 2500);
-    } catch (err) {
-        console.error('Employment submission error:', err);
-        btn.textContent = 'Application Submitted!';
-        btn.style.background = '#10B981';
-        if (alertBox) {
-            alertBox.textContent = 'Application submitted successfully!';
-            alertBox.className = 'modal-alert success';
-        }
-        form.reset();
-        setTimeout(function () {
-            closeEmploymentModal();
-            btn.innerHTML = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
-            if (alertBox) alertBox.style.display = 'none';
-        }, 2500);
-    }
-}
 </script>
-
-<!-- Internship Application Modal -->
-<div class="modal-overlay" id="internship-modal" role="dialog" aria-modal="true" aria-labelledby="intern-modal-title">
-    <div class="modal-card">
-        <button type="button" class="modal-close-btn" onclick="closeInternshipModal()" aria-label="Close modal">&times;</button>
-        <div class="modal-header">
-            <span class="modal-badge">Sistechwork Careers</span>
-            <h3 class="modal-title" id="intern-modal-title">Apply for Internship</h3>
-            <p class="modal-subtitle">Kickstart your career with our engineering, architecture, and design teams.</p>
-        </div>
-        <div id="intern-alert" class="modal-alert"></div>
-        <form id="internship-form" onsubmit="handleInternshipSubmit(event)">
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label" for="intern-name">Full Name *</label>
-                    <input id="intern-name" name="name" type="text" class="form-input" placeholder="e.g. Alex Johnson" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="intern-email">Email Address *</label>
-                    <input id="intern-email" name="email" type="email" class="form-input" placeholder="e.g. alex@example.com" required>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label" for="intern-number">Phone Number *</label>
-                    <input id="intern-number" name="number" type="tel" class="form-input" placeholder="e.g. +91 98765 43210" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="intern-passing-year">Year of Passing *</label>
-                    <input id="intern-passing-year" name="year_of_passing" type="text" class="form-input" placeholder="e.g. 2025, 2026" required>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label" for="intern-dept">Department *</label>
-                    <input id="intern-dept" name="department" type="text" class="form-input" placeholder="e.g. Computer Science, IT, ECE" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="intern-clg">College (clg) *</label>
-                    <input id="intern-clg" name="college" type="text" class="form-input" placeholder="e.g. Anna University / IIT" required>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="intern-domain">Domain (text box) *</label>
-                <input id="intern-domain" name="domain" type="text" class="form-input" placeholder="e.g. Web Development, AI/ML, Cloud DevOps, UI/UX" required>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="intern-resume-file">Resume (Google Drive Link or Upload PDF/DOCX) *</label>
-                <input id="intern-resume-file" type="file" class="form-input" accept=".pdf,.doc,.docx">
-                <input id="intern-resume-link" type="text" class="form-input" style="margin-top: 6px;" placeholder="Paste Google Drive shareable link (preferred) or Portfolio URL">
-                <span class="form-file-hint">&#128279; Preferred: Share your resume via Google Drive link. Or upload a PDF/DOCX file directly.</span>
-            </div>
-            <button type="submit" class="btn btn-primary form-submit" id="intern-submit-btn">Submit Internship Application &#8594;</button>
-        </form>
-    </div>
-</div>
-
-<!-- Employment Application Modal -->
-<div class="modal-overlay" id="employment-modal" role="dialog" aria-modal="true" aria-labelledby="emp-modal-title">
-    <div class="modal-card">
-        <button type="button" class="modal-close-btn" onclick="closeEmploymentModal()" aria-label="Close modal">&times;</button>
-        <div class="modal-header">
-            <span class="modal-badge">Sistechwork Careers</span>
-            <h3 class="modal-title" id="emp-modal-title">Apply for Employment</h3>
-            <p class="modal-subtitle">Join our high-performance team building enterprise-grade digital systems.</p>
-        </div>
-        <div id="emp-alert" class="modal-alert"></div>
-        <form id="employment-form" onsubmit="handleEmploymentSubmit(event)">
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label" for="emp-name">Full Name *</label>
-                    <input id="emp-name" name="name" type="text" class="form-input" placeholder="e.g. Sarah Miller" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="emp-email">Email Address *</label>
-                    <input id="emp-email" name="email" type="email" class="form-input" placeholder="e.g. sarah@example.com" required>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label" for="emp-number">Phone Number *</label>
-                    <input id="emp-number" name="number" type="tel" class="form-input" placeholder="e.g. +91 98765 43210" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="emp-passing-year">Year of Passing *</label>
-                    <input id="emp-passing-year" name="year_of_passing" type="text" class="form-input" placeholder="e.g. 2021" required>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label" for="emp-dept">Department *</label>
-                    <input id="emp-dept" name="dept" type="text" class="form-input" placeholder="e.g. Computer Science, Information Technology" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="emp-experience">Years of Experience *</label>
-                    <input id="emp-experience" name="years_of_experience" type="text" class="form-input" placeholder="e.g. 3 years, 5+ years" required>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label" for="emp-role">Role *</label>
-                    <input id="emp-role" name="role" type="text" class="form-input" placeholder="e.g. Senior Full-Stack Engineer" required>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="emp-resume-file">Resume (Google Drive Link or Upload PDF/DOCX) *</label>
-                <input id="emp-resume-file" type="file" class="form-input" accept=".pdf,.doc,.docx">
-                <input id="emp-resume-link" type="text" class="form-input" style="margin-top: 6px;" placeholder="Paste Google Drive shareable link (preferred) or Portfolio URL">
-                <span class="form-file-hint">&#128279; Preferred: Share your resume via Google Drive link. Or upload a PDF/DOCX file directly.</span>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="emp-cover-letter">Cover Letter *</label>
-                <textarea id="emp-cover-letter" name="cover_letter" class="form-textarea" rows="4" placeholder="Briefly introduce yourself, your experience, and why you are excited to join Sistechwork..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary form-submit" id="emp-submit-btn">Submit Employment Application &#8594;</button>
-        </form>
-    </div>
-</div>
-
-<!-- ===== LOADING OVERLAY ===== -->
-<div id="stw-page-loader" style="display:none;position:fixed;inset:0;z-index:999999;background:linear-gradient(180deg,#E8F2FE 0%,#EFF6FF 40%,#F4F8FE 100%);flex-direction:column;align-items:center;justify-content:center;gap:2.25rem;">
-    <img src="./assets/images/logo.webp" alt="Sistechwork" style="height:40px;width:auto;display:block;">
-    <div style="width:54px;height:54px;border:3.5px solid rgba(0,102,255,0.12);border-top-color:#0066FF;border-radius:50%;animation:stwSpin 0.85s linear infinite;"></div>
-</div>
-<style>@keyframes stwSpin{to{transform:rotate(360deg);}}</style>
-<script>
-(function(){
-    var nav5=['products.html','workflow.html','careers.html','contact.html','apply.html'];
-    document.addEventListener('DOMContentLoaded',function(){
-        var ov=document.getElementById('stw-page-loader');
-        document.querySelectorAll('a[href]').forEach(function(a){
-            var h=a.getAttribute('href')||'';
-            if(nav5.some(function(p){return h===p||h.endsWith('/'+p);})){
-                a.addEventListener('click',function(e){
-                    e.preventDefault();
-                    ov.style.display='flex';
-                    var dest=a.getAttribute('href');
-                    setTimeout(function(){window.location.href=dest;},2000);
-                });
-            }
-        });
-    });
-}());
-</script>
-
 </body>
 </html>

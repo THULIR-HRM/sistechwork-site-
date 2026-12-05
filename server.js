@@ -68,8 +68,17 @@ const server = createServer(async (req, res) => {
     } else if (existsSync(join(DIST_DIR, pathname, 'index.html'))) {
       filePath = join(DIST_DIR, pathname, 'index.html');
     } else {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      res.end('404 Not Found: ' + pathname);
+      const notFound = join(DIST_DIR, '404.html');
+      if (existsSync(notFound)) {
+        res.writeHead(404, {
+          'Content-Type': mimeTypes['.html'],
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+        });
+        res.end(await readFile(notFound));
+      } else {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('404 Not Found: ' + pathname);
+      }
       return;
     }
 

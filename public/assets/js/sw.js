@@ -1,0 +1,1216 @@
+/*
+  SISTECHWORK — Site runtime v9 (no dependencies)
+
+  Loader + page-transition curtain, header (mega menus, mobile drawer),
+  reveals, scroll-linked effects (statement, parallax, tilt-in, the
+  zigzag product story, commit graph), tabs, counters, the hero's cloud
+  depth and product ring, the footer's pixel logo and local time.
+  Every module is optional: it bails out when its markup is absent.
+  Without JS (or with reduced motion) the pages stay complete and static.
+*/
+(function () {
+    'use strict';
+
+    var d = document;
+    var w = window;
+    var html = d.documentElement;
+    var REDUCED = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var FINE = !!(w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    var HAS_TRANSLATE = 'translate' in html.style;
+
+    function $(s, c) { return (c || d).querySelector(s); }
+    function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function range(v, a, b) { return clamp((v - a) / (b - a), 0, 1); }
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function pageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+    function onReady(fn) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', fn, { once: true }); else fn(); }
+
+    /* =====================================================================
+       1. LOADER + CURTAIN
+       ===================================================================== */
+    var loader = $('#ldr');
+    var revealed = false;
+    var revealQueue = [];
+    function emitRevealed() {
+        if (revealed) return;
+        revealed = true;
+        html.classList.add('sw-revealed');
+        revealQueue.forEach(function (fn) { fn(); });
+        revealQueue = [];
+    }
+    function whenRevealed(fn) { if (revealed) fn(); else revealQueue.push(fn); }
+    setTimeout(emitRevealed, 6500); // never leave content hidden
+
+    function onAnimEnd(el, cb, ms) {
+        var done = false;
+        function finish() { if (done) return; done = true; el.removeEventListener('animationend', h); cb(); }
+        function h(e) { if (e.target === el) finish(); }
+        el.addEventListener('animationend', h);
+        setTimeout(finish, ms);
+    }
+    function lift() {
+        if (!loader) { emitRevealed(); return; }
+        loader.classList.add('is-leaving');
+        setTimeout(emitRevealed, REDUCED ? 0 : 360);
+        onAnimEnd(loader, function () {
+            loader.classList.remove('is-leaving', 'is-entering', 'is-transition');
+            loader.classList.add('is-done');
+        }, REDUCED ? 400 : 1500);
+    }
+    function fontsReady(ms) {
+        return new Promise(function (res) {
+            var t = setTimeout(res, ms);
+            if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { clearTimeout(t); res(); });
+        });
+    }
+    function runPreloader() {
+        var bar = $('.ldr-bar b', loader);
+        var count = $('.ldr-count', loader);
+        var start = performance.now();
+        var MIN = REDUCED ? 250 : 1400;
+        var MAX = 4500;
+        var tasks = [fontsReady(3000), new Promise(function (res) {
+            if (d.readyState === 'complete') res(); else w.addEventListener('load', res, { once: true });
+        })];
+        $$('img').forEach(function (img) {
+            if (img.loading === 'lazy' || img.closest('#ldr')) return;
+            tasks.push(new Promise(function (res) {
+                if (img.complete) res();
+                else { img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true }); }
+            }));
+        });
+        var total = tasks.length;
+        var done = 0;
+        tasks.forEach(function (p) { p.then(function () { done++; }); });
+        var shown = 0;
+        (function frame(now) {
+            var el = now - start;
+            var target = Math.max(total ? done / total : 1, Math.min(0.9, el / MAX));
+            if (el > MAX) target = 1;
+            if (el < MIN) target = Math.min(target, 0.94 * (el / MIN) + 0.05);
+            shown += (target - shown) * 0.1;
+            if (target === 1 && shown > 0.995) shown = 1;
+            if (bar) bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
+            if (count) count.textContent = ('00' + Math.round(shown * 100)).slice(-3);
+            if (shown >= 1 && el >= MIN) { setTimeout(lift, REDUCED ? 0 : 140); return; }
+            requestAnimationFrame(frame);
+        }(start));
+    }
+    function runReturn() {
+        Promise.all([new Promise(function (res) { onReady(res); }), fontsReady(900)]).then(function () {
+            setTimeout(lift, REDUCED ? 0 : 100);
+        });
+    }
+    if (loader) {
+        loader.classList.add('is-ctl');
+        if (html.classList.contains('is-return')) runReturn(); else runPreloader();
+    } else {
+        onReady(emitRevealed);
+    }
+    try { sessionStorage.setItem('sw-visited', '1'); } catch (e) { /* storage blocked */ }
+
+    function normPath(p) { return p.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+    function samePage(u) { return u.origin === location.origin && normPath(u.pathname) === normPath(location.pathname) && u.search === location.search; }
+    var leaving = false;
+    function leaveTo(href) {
+        if (leaving) return;
+        if (!loader) { location.href = href; return; }
+        leaving = true;
+        loader.classList.remove('is-done', 'is-leaving');
+        loader.classList.add('is-transition', 'is-entering');
+        onAnimEnd(loader, function () { location.href = href; }, REDUCED ? 220 : 720);
+    }
+    d.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+        var raw = a.getAttribute('href') || '';
+        if (!raw || raw === '#' || /^(mailto|tel|javascript):/i.test(raw)) return;
+        var u;
+        try { u = new URL(a.href, location.href); } catch (err) { return; }
+        if (u.protocol !== location.protocol || u.origin !== location.origin) return;
+        closeMenus();
+        if (samePage(u)) {
+            if (u.hash) {
+                var t = d.getElementById(decodeURIComponent(u.hash.slice(1)));
+                if (t) {
+                    e.preventDefault();
+                    t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+                    if (history.pushState) history.pushState(null, '', u.hash);
+                }
+            }
+            return;
+        }
+        e.preventDefault();
+        leaveTo(u.href);
+    });
+    w.addEventListener('pageshow', function (e) {
+        if (!e.persisted || !loader) return;
+        leaving = false;
+        loader.classList.remove('is-entering', 'is-leaving', 'is-transition');
+        loader.classList.add('is-done');
+    });
+
+    /* =====================================================================
+       2. HEADER — scrolled state, progress, mega menus, mobile drawer
+       ===================================================================== */
+    var hdr = $('.hdr');
+    var bar = d.createElement('div');
+    bar.className = 'scrollbar';
+    bar.setAttribute('aria-hidden', 'true');
+    (d.body || html).appendChild(bar);
+
+    var megaOpen = null;
+    var megaTimer = 0;
+    function setMega(btn, open) {
+        var panel = btn && d.getElementById(btn.getAttribute('aria-controls'));
+        if (!panel) return;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.classList.toggle('is-open', open);
+        if (open) megaOpen = btn; else if (megaOpen === btn) megaOpen = null;
+    }
+    function closeMenus() {
+        if (megaOpen) setMega(megaOpen, false);
+        if (html.classList.contains('menu-open')) toggleDrawer(false);
+    }
+    $$('[data-mega]').forEach(function (btn) {
+        var li = btn.parentNode;
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            if (megaOpen && megaOpen !== btn) setMega(megaOpen, false);
+            setMega(btn, open);
+        });
+        if (FINE) {
+            li.addEventListener('pointerenter', function () {
+                clearTimeout(megaTimer);
+                megaTimer = setTimeout(function () {
+                    if (megaOpen && megaOpen !== btn) setMega(megaOpen, false);
+                    setMega(btn, true);
+                }, megaOpen ? 0 : 70);
+            });
+            li.addEventListener('pointerleave', function () {
+                clearTimeout(megaTimer);
+                megaTimer = setTimeout(function () { setMega(btn, false); }, 140);
+            });
+        }
+    });
+    d.addEventListener('click', function (e) {
+        if (megaOpen && !e.target.closest('.has-mega')) setMega(megaOpen, false);
+    });
+    d.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (megaOpen) { var b = megaOpen; setMega(b, false); b.focus(); }
+        if (html.classList.contains('menu-open')) toggleDrawer(false);
+    });
+
+    var burger = $('.burger');
+    function toggleDrawer(open) {
+        html.classList.toggle('menu-open', open);
+        if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (burger) burger.addEventListener('click', function () { toggleDrawer(!html.classList.contains('menu-open')); });
+    $$('.drawer-group > button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var g = b.parentNode;
+            var open = !g.classList.contains('is-open');
+            g.classList.toggle('is-open', open);
+            b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    });
+
+    /* =====================================================================
+       3. SCROLL ENGINE — one rAF loop for everything scroll-linked
+       ===================================================================== */
+    var S = { y: w.pageYOffset, vh: w.innerHeight, vw: html.clientWidth };
+    var tickers = [];
+    var measurers = [];
+    var raf = 0;
+    function loop() {
+        raf = 0;
+        S.y = w.pageYOffset;
+        for (var i = 0; i < tickers.length; i++) tickers[i]();
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    var mq = false;
+    var lastW = S.vw;
+    var lastH = S.vh;
+    function measureAll() {
+        mq = false;
+        S.vh = w.innerHeight;
+        S.vw = html.clientWidth;
+        S.y = w.pageYOffset;
+        for (var i = 0; i < measurers.length; i++) measurers[i]();
+        kick();
+    }
+    function queueMeasure() { if (!mq) { mq = true; requestAnimationFrame(measureAll); } }
+    w.addEventListener('scroll', kick, { passive: true });
+    w.addEventListener('resize', function () {
+        var nw = html.clientWidth;
+        var nh = w.innerHeight;
+        if (nw !== lastW || Math.abs(nh - lastH) > 140) { lastW = nw; lastH = nh; queueMeasure(); }
+        else { S.vh = nh; kick(); }
+    });
+    w.addEventListener('load', queueMeasure);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(queueMeasure);
+    if ('ResizeObserver' in w && d.body) new ResizeObserver(queueMeasure).observe(d.body);
+
+    // header state + reading progress
+    tickers.push(function () {
+        if (hdr) hdr.classList.toggle('is-scrolled', S.y > 8);
+        var max = html.scrollHeight - S.vh;
+        bar.style.transform = 'scaleX(' + (max > 0 ? clamp(S.y / max, 0, 1) : 0).toFixed(4) + ')';
+    });
+
+    /* =====================================================================
+       4. SPLIT HEADLINES + REVEALS
+       ===================================================================== */
+    $$('[data-split]').forEach(function (el) {
+        var wi = 0;
+        (function walk(node) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+                if (ch.nodeType === 3) {
+                    var frag = d.createDocumentFragment();
+                    ch.nodeValue.split(/(\s+)/).forEach(function (part) {
+                        if (!part) return;
+                        if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
+                        var o = d.createElement('span');
+                        o.className = 'sw';
+                        var i = d.createElement('span');
+                        i.className = 'swi';
+                        i.style.setProperty('--wi', wi++);
+                        i.textContent = part;
+                        o.appendChild(i);
+                        frag.appendChild(o);
+                    });
+                    ch.parentNode.replaceChild(frag, ch);
+                } else if (ch.nodeType === 1 && ch.tagName !== 'BR') {
+                    walk(ch);
+                }
+            });
+        }(el));
+    });
+    $$('[data-stagger]').forEach(function (g) {
+        var step = parseInt(g.getAttribute('data-stagger'), 10) || 80;
+        Array.prototype.forEach.call(g.children, function (c, i) {
+            if (!c.hasAttribute('data-reveal')) c.setAttribute('data-reveal', '');
+            c.style.setProperty('--d', i * step);
+        });
+    });
+    var revealEls = $$('[data-reveal], [data-split], [data-inview]');
+    if (REDUCED || !('IntersectionObserver' in w)) {
+        revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+        whenRevealed(function () {
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+            revealEls.forEach(function (el) { io.observe(el); });
+        });
+    }
+
+    /* =====================================================================
+       5. STATEMENT — words light up as the paragraph scrolls through
+       ===================================================================== */
+    $$('[data-words]').forEach(function (el) {
+        var words = [];
+        (function walk(node, hl) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+                if (ch.nodeType === 3) {
+                    var frag = d.createDocumentFragment();
+                    ch.nodeValue.split(/(\s+)/).forEach(function (part) {
+                        if (!part) return;
+                        if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
+                        var s = d.createElement('span');
+                        s.className = 'w' + (hl ? ' hl' : '');
+                        s.textContent = part;
+                        words.push(s);
+                        frag.appendChild(s);
+                    });
+                    ch.parentNode.replaceChild(frag, ch);
+                } else if (ch.nodeType === 1) {
+                    walk(ch, hl || ch.tagName === 'EM');
+                }
+            });
+        }(el, false));
+        if (REDUCED) { words.forEach(function (s) { s.classList.add('on'); }); return; }
+        var top = 0;
+        var h = 0;
+        var lit = -1;
+        measurers.push(function () { top = pageTop(el); h = el.offsetHeight; lit = -1; });
+        tickers.push(function () {
+            var rel = top - S.y;
+            var p = range(S.vh * 0.82 - rel, 0, h + S.vh * 0.3);
+            var n = Math.round(p * words.length);
+            if (n === lit) return;
+            lit = n;
+            for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+        });
+    });
+
+    /* =====================================================================
+       6. PARALLAX [data-speed] + TILT-IN [data-tilt-in]
+       ===================================================================== */
+    if (!REDUCED && HAS_TRANSLATE) {
+        var plx = $$('[data-speed]').map(function (el) { return { el: el, k: parseFloat(el.getAttribute('data-speed')) || 0, top: 0, h: 0 }; });
+        if (plx.length) {
+            measurers.push(function () { plx.forEach(function (it) { it.top = pageTop(it.el); it.h = it.el.offsetHeight; }); });
+            tickers.push(function () {
+                for (var i = 0; i < plx.length; i++) {
+                    var it = plx[i];
+                    var rel = it.top + it.h / 2 - S.y - S.vh / 2;
+                    if (rel < -S.vh * 1.3 || rel > S.vh * 1.3) continue;
+                    it.el.style.translate = '0 ' + (-rel * it.k).toFixed(1) + 'px';
+                }
+            });
+        }
+    }
+    if (!REDUCED) {
+        var tilts = $$('[data-tilt-in]').map(function (el) { return { el: el, top: 0, h: 0, last: -1 }; });
+        if (tilts.length) {
+            measurers.push(function () { tilts.forEach(function (t) { t.top = pageTop(t.el); t.h = t.el.offsetHeight; t.last = -1; }); });
+            tickers.push(function () {
+                for (var i = 0; i < tilts.length; i++) {
+                    var t = tilts[i];
+                    var rel = t.top - S.y;
+                    if (rel > S.vh * 1.15 || rel + t.h < -S.vh * 0.2) continue;
+                    var p = easeOut(range(S.vh - rel, 0, S.vh * 0.6));
+                    if (Math.abs(p - t.last) < 0.001) continue;
+                    t.last = p;
+                    t.el.style.transform = p >= 0.999 ? '' :
+                        'perspective(1600px) translateY(' + ((1 - p) * 60).toFixed(1) + 'px) rotateX(' + ((1 - p) * 26).toFixed(2) + 'deg) scale(' + (0.9 + 0.1 * p).toFixed(4) + ')';
+                }
+            });
+        }
+    }
+
+    /* =====================================================================
+       7. PRODUCT STORY — copy and product swap sides row by row; a line
+       weaves around them and inks in as you read, lighting each product's
+       dot as it passes
+       ===================================================================== */
+    $$('[data-zigzag]').forEach(function (root) {
+        var track = $('.zz-track', root);
+        var ink = $('.zz-ink', root);
+        var grad = $('linearGradient', root);
+        var head = $('.zz-head', root);
+        var rows = $$('.zz-row', root);
+        if (!track || !ink || !grad || !head || !rows.length || !ink.getTotalLength) return;
+        var SVGNS = 'http://www.w3.org/2000/svg';
+        var STEP = 6;
+        var dots = rows.map(function (r) {
+            var el = d.createElement('span');
+            el.className = 'zz-dot';
+            el.setAttribute('aria-hidden', 'true');
+            el.style.setProperty('--pc', r.style.getPropertyValue('--pc'));
+            root.appendChild(el);
+            return el;
+        });
+        var colors = rows.map(function (r) { return r.style.getPropertyValue('--pc').trim() || '#0066FF'; });
+        var top = 0;
+        var total = 0;
+        var samples = [];
+        var nodes = [];
+        var shown = 0;
+        var target = 0;
+        var animating = false;
+        var cur = -2;
+
+        function f1(v) { return v.toFixed(1); }
+        function relTop(el) { var y = 0; while (el && el !== root) { y += el.offsetTop; el = el.offsetParent; } return y; }
+        function lenAtY(y) {
+            var n = samples.length;
+            if (!n) return 0;
+            if (y <= samples[0][2]) return 0;
+            if (y >= samples[n - 1][2]) return total;
+            var lo = 0;
+            var hi = n - 1;
+            while (hi - lo > 1) { var m = (lo + hi) >> 1; if (samples[m][2] < y) lo = m; else hi = m; }
+            var a = samples[lo];
+            var b = samples[hi];
+            return a[0] + (b[0] - a[0]) * (b[2] > a[2] ? (y - a[2]) / (b[2] - a[2]) : 0);
+        }
+        function pointAt(len) {
+            var i = clamp(Math.floor(len / STEP), 0, samples.length - 2);
+            var a = samples[i];
+            var b = samples[i + 1];
+            var t = b[0] > a[0] ? clamp((len - a[0]) / (b[0] - a[0]), 0, 1) : 0;
+            return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+        }
+        function build() {
+            top = pageTop(root);
+            var W = root.offsetWidth;
+            var H = root.offsetHeight;
+            if (!W || !H) return;
+            var lane = parseFloat(getComputedStyle(root).getPropertyValue('--lane')) || 22;
+            var pts = rows.map(function (r) {
+                var text = $('.zz-text', r);
+                var media = $('.zz-media', r);
+                var logo = $('.ps-head .plogo', r) || $('.ps-head', r) || text;
+                var stacked = media.offsetTop >= text.offsetTop + text.offsetHeight - 2;
+                var rev = !stacked && r.classList.contains('zz-row--rev');
+                var rt = r.offsetTop;
+                return {
+                    x: rev ? W - lane : lane,
+                    top: rt + Math.min(text.offsetTop, media.offsetTop) - 20,
+                    bottom: rt + Math.max(text.offsetTop + text.offsetHeight, media.offsetTop + media.offsetHeight) + 20,
+                    node: relTop(logo) + logo.offsetHeight / 2
+                };
+            });
+            // down the lane beside each row's copy, then an S-curve under the screenshot to the next lane
+            var path = 'M' + f1(pts[0].x) + ' 0';
+            for (var i = 0; i < pts.length; i++) {
+                var a = pts[i];
+                var b = pts[i + 1];
+                if (!b) { path += ' L' + f1(a.x) + ' ' + f1(a.bottom); break; }
+                if (Math.abs(a.x - b.x) < 1) continue;
+                var yA = a.bottom;
+                var yB = b.top;
+                if (yB - yA < 56) { var mid = (yA + yB) / 2; yA = mid - 28; yB = mid + 28; }
+                var c = (yB - yA) * 0.62;
+                path += ' L' + f1(a.x) + ' ' + f1(yA) + ' C' + f1(a.x) + ' ' + f1(yA + c) + ' ' + f1(b.x) + ' ' + f1(yB - c) + ' ' + f1(b.x) + ' ' + f1(yB);
+            }
+            track.setAttribute('d', path);
+            ink.setAttribute('d', path);
+            total = ink.getTotalLength();
+            ink.style.strokeDasharray = f1(total) + ' ' + f1(total + 20);
+            samples = [];
+            for (var L = 0; L < total; L += STEP) { var p = ink.getPointAtLength(L); samples.push([L, p.x, p.y]); }
+            var end = ink.getPointAtLength(total);
+            samples.push([total, end.x, end.y]);
+            nodes = pts.map(function (q) { return lenAtY(q.node); });
+            dots.forEach(function (dot, k) { var q = pointAt(nodes[k]); dot.style.left = f1(q[0]) + 'px'; dot.style.top = f1(q[1]) + 'px'; });
+            // the ink takes each product's colour as it passes that product
+            grad.setAttribute('x1', '0');
+            grad.setAttribute('x2', '0');
+            grad.setAttribute('y1', '0');
+            grad.setAttribute('y2', f1(H));
+            while (grad.firstChild) grad.removeChild(grad.firstChild);
+            pts.forEach(function (q, k) {
+                var st = d.createElementNS(SVGNS, 'stop');
+                st.setAttribute('offset', clamp(q.node / H, 0, 1).toFixed(4));
+                st.setAttribute('stop-color', colors[k]);
+                grad.appendChild(st);
+            });
+            if (REDUCED) shown = total;
+            target = Math.min(target, total);
+            shown = Math.min(shown, total);
+            cur = -2;
+            render();
+        }
+        function render() {
+            ink.style.strokeDashoffset = f1(total - shown);
+            var q = pointAt(shown);
+            head.style.transform = 'translate3d(' + f1(q[0]) + 'px,' + f1(q[1]) + 'px,0)';
+            var on = -1;
+            for (var i = 0; i < nodes.length; i++) {
+                var lit = shown >= nodes[i] - 1;
+                dots[i].classList.toggle('is-on', lit);
+                if (lit) on = i;
+            }
+            if (on !== cur) { cur = on; head.style.setProperty('--hc', colors[Math.max(0, on)]); }
+            root.classList.toggle('is-live', !REDUCED && shown > 2 && shown < total - 2);
+        }
+        function step() {
+            var diff = target - shown;
+            if (Math.abs(diff) < 0.5) { shown = target; animating = false; render(); return; }
+            shown += diff * 0.14;
+            render();
+            requestAnimationFrame(step);
+        }
+        measurers.push(build);
+        tickers.push(function () {
+            if (!total || REDUCED) return;
+            target = lenAtY(S.y + S.vh * 0.6 - top);
+            if (!animating && Math.abs(target - shown) >= 0.5) { animating = true; requestAnimationFrame(step); }
+        });
+    });
+
+    /* =====================================================================
+       8. COMMIT GRAPH — the line draws and the pixel travels it
+       ===================================================================== */
+    $$('[data-graph]').forEach(function (g) {
+        var line = $('.graph-line', g);
+        var head = $('.graph-head', g);
+        var commits = $$('.commit', g);
+        var top = 0;
+        var h = 0;
+        var offs = [];
+        measurers.push(function () {
+            top = pageTop(g);
+            h = line ? line.offsetHeight : g.offsetHeight;
+            offs = commits.map(function (c) { return c.offsetTop; });
+        });
+        tickers.push(function () {
+            var p = REDUCED ? 1 : range(S.y + S.vh * 0.55 - top, 0, h);
+            g.style.setProperty('--gp', p.toFixed(4));
+            if (head) g.style.setProperty('--gy', (p * h).toFixed(1) + 'px');
+            for (var i = 0; i < commits.length; i++) commits[i].classList.toggle('is-on', p * h + 6 >= offs[i]);
+        });
+    });
+
+    /* =====================================================================
+       9. TABS (product galleries, autoplay while visible)
+       ===================================================================== */
+    $$('[data-tabs]').forEach(function (root) {
+        var btns = $$('.tab-btn', root);
+        var panels = $$('.tab-panel', root);
+        var cap = $('.tab-caption', root);
+        var dur = parseInt(root.getAttribute('data-tabs'), 10) || 0;
+        var idx = 0;
+        var timer = 0;
+        var inView = false;
+        var paused = false;
+        if (dur) root.style.setProperty('--tdur', dur + 'ms');
+        function go(i) {
+            idx = (i + btns.length) % btns.length;
+            btns.forEach(function (b, k) { b.classList.toggle('is-active', k === idx); b.setAttribute('aria-selected', k === idx ? 'true' : 'false'); });
+            panels.forEach(function (p, k) { p.classList.toggle('is-active', k === idx); });
+            if (cap) cap.textContent = btns[idx].getAttribute('data-caption') || '';
+            schedule();
+        }
+        function schedule() {
+            clearTimeout(timer);
+            var play = dur && inView && !paused && !REDUCED && !d.hidden;
+            root.classList.remove('is-playing');
+            if (play) { void root.offsetWidth; root.classList.add('is-playing'); timer = setTimeout(function () { go(idx + 1); }, dur); }
+        }
+        btns.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+        root.addEventListener('pointerenter', function () { paused = true; schedule(); });
+        root.addEventListener('pointerleave', function () { paused = false; schedule(); });
+        if ('IntersectionObserver' in w) {
+            new IntersectionObserver(function (es) { inView = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
+        }
+        d.addEventListener('visibilitychange', schedule);
+        go(0);
+    });
+
+    /* =====================================================================
+       10. COUNTERS [data-count]
+       ===================================================================== */
+    $$('[data-count]').forEach(function (el) {
+        var to = parseFloat(el.getAttribute('data-count'));
+        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+        var suf = el.getAttribute('data-suffix') || '';
+        var comma = el.hasAttribute('data-comma');
+        function fmt(v) {
+            var s = v.toFixed(dec);
+            if (comma) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return s + suf;
+        }
+        var final = fmt(to);
+        if (REDUCED || !('IntersectionObserver' in w)) { el.textContent = final; return; }
+        el.textContent = fmt(0);
+        whenRevealed(function () {
+            var io = new IntersectionObserver(function (es) {
+                if (!es[0].isIntersecting) return;
+                io.disconnect();
+                var t0 = null;
+                requestAnimationFrame(function step(t) {
+                    if (t0 === null) t0 = t;
+                    var p = clamp((t - t0) / 1500, 0, 1);
+                    el.textContent = fmt(to * (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p)));
+                    if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+                });
+            }, { threshold: 0.5 });
+            io.observe(el);
+        });
+    });
+
+    /* =====================================================================
+       11. HERO SKY — the cloud layers sit at different depths: they lag
+       behind the scroll and lean away from the cursor, the far one least
+       ===================================================================== */
+    (function skyDepth() {
+        var hero = $('.hero');
+        var far = $('.sky-layer--far');
+        var mid = $('.sky-layer--mid');
+        if (!hero || !far || !mid || REDUCED) return;
+        var h = 0;
+        var px = 0;
+        var py = 0;
+        var tx = 0;
+        var ty = 0;
+        var easing = false;
+        function apply() {
+            var sy = Math.min(S.y, h);
+            far.style.transform = 'translate3d(' + (px * -12).toFixed(2) + 'px,' + (sy * 0.28 + py * -6).toFixed(2) + 'px,0)';
+            mid.style.transform = 'translate3d(' + (px * -26).toFixed(2) + 'px,' + (sy * 0.14 + py * -12).toFixed(2) + 'px,0)';
+        }
+        function ease() {
+            px += (tx - px) * 0.05;
+            py += (ty - py) * 0.05;
+            apply();
+            if (Math.abs(tx - px) + Math.abs(ty - py) > 0.002) requestAnimationFrame(ease); else easing = false;
+        }
+        function aim(x, y) {
+            tx = x;
+            ty = y;
+            if (!easing) { easing = true; requestAnimationFrame(ease); }
+        }
+        measurers.push(function () { h = hero.offsetHeight; });
+        tickers.push(function () { if (S.y <= h + 40) apply(); });
+        if (FINE) {
+            hero.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') aim(e.clientX / S.vw * 2 - 1, e.clientY / S.vh * 2 - 1); });
+            hero.addEventListener('pointerleave', function () { aim(0, 0); });
+        }
+    }());
+
+    /* =====================================================================
+       12. PRODUCT RING — real screens on a turning carousel. One sits in
+       front, brought forward; one waits behind it on each side. While it
+       is on screen the ring turns on its own, each card travelling along
+       the circle; tabs, arrow keys, a swipe or a click on a side card turn
+       it too, and the button pauses it.
+       ===================================================================== */
+    $$('[data-stack]').forEach(function (root) {
+        var cards = $$('.stack-card', root);
+        var tabs = $$('.stack-tab', root);
+        var deck = $('.stack-cards', root);
+        var nav = $('.stack-nav', root);
+        var cap = $('.stack-cap', root);
+        var capText = $('.stack-cap-text', root);
+        var link = $('.stack-link', root);
+        var linkText = link && $('span', link);
+        var toggle = $('.stack-toggle', root);
+        var n = cards.length;
+        if (n < 3 || tabs.length !== n || !deck) return;
+        var SIDE = 0.78;   // scale of the two cards waiting behind
+        var BACK = 0.6;    // scale at the very back of the ring
+        var TURN = 1100;   // ms for one step around the ring
+        var dur = parseInt(root.getAttribute('data-stack'), 10) || 5600;
+        var idx = 0;
+        var rot = 0;       // how far the ring has turned, in cards
+        var tween = null;
+        var lean = 1;      // +1 turning forwards, -1 backwards
+        var raf = 0;
+        var ready = false;
+        var rx = 30;
+        var rise = 30;
+        var drop = 6;
+        var timer = 0;
+        var capTimer = 0;
+        var remaining = dur;
+        var startedAt = 0;
+        var running = false;
+        var inView = !('IntersectionObserver' in w);
+        var kbFocus = false;
+        var stopped = REDUCED;
+        var swiped = false;
+        root.style.setProperty('--sdur', dur + 'ms');
+
+        // where every card sits for the current turn of the ring
+        function render() {
+            for (var i = 0; i < n; i++) {
+                var th = (i - rot) * 2 * Math.PI / n;
+                var x = Math.sin(th);
+                var z = Math.cos(th);
+                var sc = z >= 0 ? SIDE + (1 - SIDE) * z : SIDE + (SIDE - BACK) * z;
+                var ty = z >= 0 ? -rise + (rise + drop) * z : -rise;
+                var op = clamp((z + 1) / 0.8, 0, 1);
+                var s = cards[i].style;
+                s.transform = 'translate3d(' + (x * rx).toFixed(3) + '%,' + ty.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+                s.opacity = op.toFixed(3);
+                s.visibility = op < 0.01 ? 'hidden' : 'visible';
+                s.zIndex = String(Math.round((z + 1) * 100) * 2 + (x * lean > 0.001 ? 1 : 0));
+                s.setProperty('--dim', ((1 - Math.max(0, z)) * 0.36).toFixed(3));
+            }
+        }
+        function measure() {
+            var cw = deck.clientWidth;
+            var fw = cards[0].offsetWidth;
+            var fh = cards[0].offsetHeight;
+            if (!cw || !fw) return;
+            rx = (cw / 2 - fw * SIDE / 2) / fw * 100; // the side cards reach the edge of the ring
+            rise = fh * 0.08;
+            drop = fh * 0.016;
+            if (!ready) {
+                ready = true;
+                cards.forEach(function (c) { c.classList.remove('pos-0', 'pos-r', 'pos-l'); });
+            }
+            render();
+        }
+        function easeIO(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function frame(now) {
+            raf = 0;
+            if (!tween) return;
+            var t = clamp((now - tween.t0) / TURN, 0, 1);
+            rot = tween.a + (tween.b - tween.a) * easeIO(t);
+            render();
+            if (t < 1) raf = requestAnimationFrame(frame);
+            else { rot = tween.b; tween = null; render(); }
+        }
+        function turnTo(target) {
+            lean = target >= rot ? 1 : -1;
+            if (REDUCED || !ready) { tween = null; rot = target; render(); return; }
+            tween = { a: rot, b: target, t0: performance.now() };
+            if (!raf) raf = requestAnimationFrame(frame);
+        }
+        function sync() {
+            var t = tabs[idx];
+            tabs.forEach(function (b, k) {
+                var on = k === idx;
+                b.classList.toggle('is-active', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+                b.tabIndex = on ? 0 : -1;
+            });
+            cards.forEach(function (c, k) {
+                c.classList.toggle('is-front', k === idx);
+                if (k === idx) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+            });
+            clearTimeout(capTimer);
+            if (cap && !REDUCED) cap.classList.add('is-out');
+            capTimer = setTimeout(function () {
+                if (capText) capText.textContent = t.getAttribute('data-cap') || '';
+                if (link) link.setAttribute('href', t.getAttribute('data-href') || link.getAttribute('href'));
+                if (linkText) linkText.textContent = 'Explore ' + (t.getAttribute('data-name') || '');
+                if (cap) cap.classList.remove('is-out');
+            }, REDUCED ? 0 : 220);
+        }
+        function canPlay() { return inView && !kbFocus && !stopped && !d.hidden; }
+        function update() {
+            var should = canPlay();
+            if (should && !running) {
+                running = true;
+                if (!root.classList.contains('is-playing')) { void root.offsetWidth; root.classList.add('is-playing'); }
+                root.classList.remove('is-paused');
+                startedAt = performance.now();
+                timer = setTimeout(function () { running = false; go(idx + 1, 1); }, remaining);
+            } else if (!should && running) {
+                running = false;
+                clearTimeout(timer);
+                remaining = Math.max(150, remaining - (performance.now() - startedAt));
+                root.classList.add('is-paused');
+            }
+        }
+        // dir: +1 turns forwards (the card on the right comes round), -1 backwards, 0 the short way
+        function go(i, dir) {
+            i = ((i % n) + n) % n;
+            if (i === idx) return;
+            var diff = i - idx;
+            if (dir > 0 && diff < 0) diff += n;
+            else if (dir < 0 && diff > 0) diff -= n;
+            else if (!dir) { if (diff > n / 2) diff -= n; else if (diff < -n / 2) diff += n; }
+            idx = i;
+            turnTo((tween ? tween.b : rot) + diff);
+            sync();
+            clearTimeout(timer);
+            running = false;
+            remaining = dur;
+            root.classList.remove('is-playing', 'is-paused');
+            update();
+        }
+
+        tabs.forEach(function (b, k) { b.addEventListener('click', function () { go(k, 0); }); });
+        if (nav) {
+            nav.addEventListener('keydown', function (e) {
+                var to;
+                var dir = 0;
+                if (e.key === 'ArrowRight') { to = idx + 1; dir = 1; }
+                else if (e.key === 'ArrowLeft') { to = idx - 1; dir = -1; }
+                else if (e.key === 'Home') to = 0;
+                else if (e.key === 'End') to = n - 1;
+                else return;
+                e.preventDefault();
+                to = ((to % n) + n) % n;
+                go(to, dir);
+                tabs[to].focus();
+            });
+        }
+        cards.forEach(function (c, i) {
+            c.addEventListener('click', function () {
+                if (swiped) return;
+                var rel = ((i - idx) % n + n) % n;
+                if (rel === 0 || rel === 1) go(idx + 1, 1);
+                else if (rel === n - 1) go(idx - 1, -1);
+            });
+        });
+        var sx = 0;
+        var sy = 0;
+        var sid = null;
+        deck.addEventListener('pointerdown', function (e) { if (e.button) return; sid = e.pointerId; sx = e.clientX; sy = e.clientY; });
+        deck.addEventListener('pointerup', function (e) {
+            if (e.pointerId !== sid) return;
+            sid = null;
+            var dx = e.clientX - sx;
+            var dy = e.clientY - sy;
+            if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                swiped = true;
+                if (dx < 0) go(idx + 1, 1); else go(idx - 1, -1);
+                setTimeout(function () { swiped = false; }, 80);
+            }
+        });
+        deck.addEventListener('pointercancel', function () { sid = null; });
+        deck.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        root.addEventListener('focusin', function () {
+            var vis = true;
+            try { vis = !!root.querySelector(':focus-visible'); } catch (err) { /* old browser: treat as keyboard */ }
+            kbFocus = vis;
+            update();
+        });
+        root.addEventListener('focusout', function (e) { if (!e.relatedTarget || !root.contains(e.relatedTarget)) { kbFocus = false; update(); } });
+        function paintToggle() {
+            root.classList.toggle('is-stopped', stopped);
+            if (!toggle) return;
+            toggle.setAttribute('aria-label', stopped ? 'Play the slideshow' : 'Pause the slideshow');
+            toggle.title = stopped ? 'Play' : 'Pause';
+        }
+        if (toggle) toggle.addEventListener('click', function () { stopped = !stopped; paintToggle(); update(); });
+        if ('IntersectionObserver' in w) {
+            new IntersectionObserver(function (es) { inView = es[0].isIntersecting; update(); }, { threshold: 0.3 }).observe(deck);
+        }
+        d.addEventListener('visibilitychange', update);
+        measurers.push(measure);
+        measure();
+        cards[0].classList.add('is-front');
+        paintToggle();
+        update();
+    });
+
+    /* =====================================================================
+       13. FOOTER LOGO — the wordmark rebuilt from its own pixels. It sets
+       itself on first view, makes room for the cursor and springs back;
+       a tap sends a ripple through it. The K keeps shedding a pixel or two.
+       ===================================================================== */
+    $$('[data-pixel-logo]').forEach(function (box) {
+        var img = $('img', box);
+        var cv = $('canvas', box);
+        if (!img || !cv || !cv.getContext) return;
+        var ctx = cv.getContext('2d');
+        var host = box.closest('footer') || box;
+        var BLEED = 48;
+        var K = 0.055;
+        var DAMP = 0.84;
+        var R = 84;
+        var FORCE = 6;
+        var src = null;
+        var iw = 0;
+        var ih = 0;
+        var W = 0;
+        var H = 0;
+        var dpr = 1;
+        var count = 0;
+        var hx, hy, x, y, vx, vy, sz, cl, dl;
+        var palette = ['#13223F', '#0066FF'];
+        var trail = [];
+        var running = false;
+        var last = 0;
+        var started = false;
+        var assembling = false;
+        var t0 = 0;
+        var visible = false;
+        var near = false;
+        var mx = -1e4;
+        var my = -1e4;
+        var idle = 0;
+
+        function readSource() {
+            iw = img.naturalWidth;
+            ih = img.naturalHeight;
+            if (!iw || !ih) return false;
+            var oc = d.createElement('canvas');
+            oc.width = iw;
+            oc.height = ih;
+            var o = oc.getContext('2d');
+            o.drawImage(img, 0, 0);
+            try { src = o.getImageData(0, 0, iw, ih).data; } catch (err) { src = null; }
+            return !!src;
+        }
+        function layout() {
+            W = box.clientWidth;
+            if (!W || !src) return false;
+            H = Math.round(W * ih / iw);
+            dpr = Math.min(2, w.devicePixelRatio || 1);
+            var cell = W < 560 ? 2 : 3;
+            var cw = W + BLEED * 2;
+            var ch = H + BLEED * 2;
+            cv.width = Math.round(cw * dpr);
+            cv.height = Math.round(ch * dpr);
+            cv.style.width = cw + 'px';
+            cv.style.height = ch + 'px';
+            cv.style.left = -BLEED + 'px';
+            cv.style.top = -BLEED + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            // sample the logo cell by cell: how much ink is in the cell, and which of the two inks
+            var k = iw / W;
+            var cols = Math.ceil(W / cell);
+            var rows = Math.ceil(H / cell);
+            var list = [];
+            var sum = [[0, 0, 0, 0], [0, 0, 0, 0]];
+            for (var r = 0; r < rows; r++) {
+                var y0 = Math.floor(r * cell * k);
+                var y1 = Math.min(ih, Math.max(y0 + 1, Math.floor((r + 1) * cell * k)));
+                for (var c = 0; c < cols; c++) {
+                    var x0 = Math.floor(c * cell * k);
+                    var x1 = Math.min(iw, Math.max(x0 + 1, Math.floor((c + 1) * cell * k)));
+                    var ink = 0;
+                    var cr = 0;
+                    var cg = 0;
+                    var cb = 0;
+                    var px = 0;
+                    for (var yy = y0; yy < y1; yy++) {
+                        for (var xx = x0; xx < x1; xx++) {
+                            var q = (yy * iw + xx) * 4;
+                            var a = src[q + 3] / 255 * (1 - Math.min(src[q], src[q + 1], src[q + 2]) / 255);
+                            ink += a;
+                            cr += src[q] * a;
+                            cg += src[q + 1] * a;
+                            cb += src[q + 2] * a;
+                            px++;
+                        }
+                    }
+                    var cov = px ? ink / px : 0;
+                    if (cov < 0.38) continue;
+                    cr /= ink;
+                    cg /= ink;
+                    cb /= ink;
+                    var blue = cb - cr > 110 ? 1 : 0;
+                    if (cov > 0.8) { var s = sum[blue]; s[0] += cr; s[1] += cg; s[2] += cb; s[3]++; }
+                    list.push(c * cell, r * cell, cov, blue);
+                }
+            }
+            sum.forEach(function (s, i) {
+                if (s[3]) palette[i] = 'rgb(' + Math.round(s[0] / s[3]) + ',' + Math.round(s[1] / s[3]) + ',' + Math.round(s[2] / s[3]) + ')';
+            });
+            count = list.length / 4;
+            hx = new Float32Array(count); hy = new Float32Array(count);
+            x = new Float32Array(count); y = new Float32Array(count);
+            vx = new Float32Array(count); vy = new Float32Array(count);
+            sz = new Float32Array(count); dl = new Float32Array(count);
+            cl = new Uint8Array(count);
+            trail = [];
+            for (var i = 0; i < count; i++) {
+                var gx = list[i * 4];
+                var gy = list[i * 4 + 1];
+                var size = Math.max(1, Math.round(cell * 0.84 * Math.max(0.6, Math.min(1, Math.sqrt(list[i * 4 + 2]))) * dpr)) / dpr;
+                hx[i] = x[i] = BLEED + gx + (cell - size) / 2;
+                hy[i] = y[i] = BLEED + gy + (cell - size) / 2;
+                sz[i] = size;
+                cl[i] = list[i * 4 + 3];
+                dl[i] = gx / W * 700 + Math.random() * 240;
+                if (cl[i] === 1 && gx > W * 0.9) trail.push(i);
+            }
+            return true;
+        }
+        function draw(now) {
+            ctx.clearRect(0, 0, W + BLEED * 2, H + BLEED * 2);
+            if (!started) return;
+            for (var c = 0; c < 2; c++) {
+                ctx.fillStyle = palette[c];
+                for (var i = 0; i < count; i++) {
+                    if (cl[i] !== c) continue;
+                    if (assembling) {
+                        var age = now - t0 - dl[i];
+                        if (age <= 0) continue;
+                        if (age < 260) {
+                            ctx.globalAlpha = age / 260;
+                            ctx.fillRect(x[i], y[i], sz[i], sz[i]);
+                            ctx.globalAlpha = 1;
+                            continue;
+                        }
+                    }
+                    ctx.fillRect(x[i], y[i], sz[i], sz[i]);
+                }
+            }
+        }
+        function physics(now) {
+            var moving = 0;
+            var R2 = R * R;
+            for (var i = 0; i < count; i++) {
+                if (assembling && now < t0 + dl[i]) { moving++; continue; }
+                var ax = (hx[i] - x[i]) * K;
+                var ay = (hy[i] - y[i]) * K;
+                if (near) {
+                    var dx = x[i] - mx;
+                    var dy = y[i] - my;
+                    var d2 = dx * dx + dy * dy;
+                    if (d2 < R2) {
+                        var dd = Math.sqrt(d2) || 1;
+                        var f = 1 - dd / R;
+                        f = f * f * FORCE;
+                        ax += dx / dd * f;
+                        ay += dy / dd * f;
+                    }
+                }
+                vx[i] = (vx[i] + ax) * DAMP;
+                vy[i] = (vy[i] + ay) * DAMP;
+                x[i] += vx[i];
+                y[i] += vy[i];
+                if (vx[i] * vx[i] + vy[i] * vy[i] > 0.0004 || (!near && Math.abs(hx[i] - x[i]) + Math.abs(hy[i] - y[i]) > 0.08)) moving++;
+            }
+            return moving;
+        }
+        function frame(now) {
+            if (!running) return;
+            var steps = last ? clamp(Math.round((now - last) / 16.7), 1, 3) : 1;
+            last = now;
+            var moving = 0;
+            for (var s = 0; s < steps; s++) moving = physics(now);
+            if (assembling && now - t0 > 1300 && !moving) assembling = false;
+            if (!moving && !near) { for (var i = 0; i < count; i++) { x[i] = hx[i]; y[i] = hy[i]; } }
+            draw(now);
+            if (moving || assembling) requestAnimationFrame(frame);
+            else { running = false; last = 0; }
+        }
+        function wake() {
+            if (running || !count || d.hidden) return;
+            running = true;
+            last = 0;
+            requestAnimationFrame(frame);
+        }
+        function assemble() {
+            started = true;
+            if (REDUCED) { draw(0); return; }
+            assembling = true;
+            t0 = performance.now();
+            for (var i = 0; i < count; i++) {
+                x[i] = hx[i] + (Math.random() - 0.5) * 6;
+                y[i] = hy[i] - 22 - Math.random() * 40;
+                vx[i] = 0;
+                vy[i] = 0;
+            }
+            wake();
+        }
+        function shed() {
+            clearTimeout(idle);
+            if (REDUCED || !visible || !trail.length) return;
+            idle = setTimeout(function () {
+                if (visible && !near && !d.hidden) {
+                    var m = 2 + Math.floor(Math.random() * 3);
+                    for (var j = 0; j < m; j++) {
+                        var i = trail[Math.floor(Math.random() * trail.length)];
+                        vx[i] += 0.4 + Math.random() * 1.1;
+                        vy[i] -= 0.6 + Math.random() * 1.4;
+                    }
+                    wake();
+                }
+                shed();
+            }, 2200 + Math.random() * 2600);
+        }
+        function locate(e) {
+            var r = cv.getBoundingClientRect();
+            mx = e.clientX - r.left;
+            my = e.clientY - r.top;
+            return mx > BLEED * 0.5 && my > BLEED * 0.5 && mx < r.width - BLEED * 0.5 && my < r.height - BLEED * 0.5;
+        }
+        function init() {
+            if (!readSource() || !layout()) return;
+            box.classList.add('is-ready');
+            if (REDUCED || !('IntersectionObserver' in w)) { assemble(); return; }
+            new IntersectionObserver(function (es) {
+                visible = es[0].isIntersecting;
+                if (visible && !started) assemble();
+                shed();
+            }, { threshold: 0.4 }).observe(box);
+            host.addEventListener('pointermove', function (e) {
+                var inside = started && locate(e);
+                if (inside || near) { near = inside; wake(); }
+            }, { passive: true });
+            host.addEventListener('pointerleave', function () { if (near) { near = false; wake(); } });
+            host.addEventListener('pointerdown', function (e) {
+                if (!started || !locate(e)) return;
+                for (var i = 0; i < count; i++) {
+                    var dx = x[i] - mx;
+                    var dy = y[i] - my;
+                    var dd = Math.sqrt(dx * dx + dy * dy) || 1;
+                    if (dd > 170) continue;
+                    var f = Math.pow(1 - dd / 170, 1.5) * 13;
+                    vx[i] += dx / dd * f;
+                    vy[i] += dy / dd * f;
+                }
+                wake();
+            });
+            measurers.push(function () {
+                if (box.clientWidth === W) return;
+                if (layout()) { if (started) draw(performance.now()); }
+            });
+            d.addEventListener('visibilitychange', function () { if (!d.hidden) shed(); });
+        }
+        if (img.complete && img.naturalWidth) init();
+        else img.addEventListener('load', init, { once: true });
+    });
+
+    /* =====================================================================
+       14. SMALL HUMAN THINGS — Chennai's local time in the footer, and the
+       receipts' code lines retype themselves when you hover them
+       ===================================================================== */
+    $$('[data-clock]').forEach(function (el) {
+        var t = $('time', el);
+        var fmt;
+        var hourFmt;
+        if (!t || !w.Intl) return;
+        try {
+            fmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+            hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' });
+        } catch (err) { return; }
+        (function tick() {
+            var now = new Date();
+            t.textContent = fmt.format(now);
+            t.setAttribute('datetime', now.toISOString());
+            var hr = parseInt(hourFmt.format(now), 10);
+            el.classList.toggle('is-night', hr < 6 || hr >= 19);
+            setTimeout(tick, 60000 - (now.getTime() % 60000) + 40);
+        }());
+        el.hidden = false;
+    });
+    if (FINE && !REDUCED) {
+        $$('.receipt').forEach(function (card) {
+            var code = $('code', card);
+            if (!code) return;
+            var full = code.textContent;
+            var typing = false;
+            var lastRun = 0;
+            card.addEventListener('pointerenter', function () {
+                if (typing || Date.now() - lastRun < 4000) return;
+                typing = true;
+                code.style.minHeight = code.offsetHeight + 'px';
+                code.classList.add('is-typing');
+                var i = 0;
+                (function type() {
+                    i++;
+                    code.textContent = full.slice(0, i);
+                    if (i < full.length) { setTimeout(type, 26 + Math.random() * 48); return; }
+                    setTimeout(function () { code.classList.remove('is-typing'); code.style.minHeight = ''; typing = false; lastRun = Date.now(); }, 900);
+                }());
+            });
+        });
+    }
+
+    /* =====================================================================
+       15. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
+       ===================================================================== */
+    if (FINE && !REDUCED) {
+        $$('[data-spotlight]').forEach(function (el) {
+            el.addEventListener('pointermove', function (e) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+                el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+            });
+        });
+    }
+    $$('[data-filters]').forEach(function (bar) {
+        var grid = d.getElementById(bar.getAttribute('data-filters'));
+        if (!grid) return;
+        $$('button', bar).forEach(function (b) {
+            b.addEventListener('click', function () {
+                var f = b.getAttribute('data-filter');
+                $$('button', bar).forEach(function (x) { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+                $$('[data-cat]', grid).forEach(function (c) { c.classList.toggle('is-hidden', f !== 'all' && c.getAttribute('data-cat').split(' ').indexOf(f) < 0); });
+            });
+        });
+    });
+    (function prefill() {
+        var scope = d.getElementById('contact-scope');
+        if (!scope) return;
+        var topic = new URLSearchParams(location.search).get('topic');
+        if (topic && !scope.value) scope.value = topic.slice(0, 120);
+    }());
+    $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) w.scrollTo(0, 0);
+    measureAll();
+}());
