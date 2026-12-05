@@ -1,13 +1,17 @@
 import { createServer } from 'http';
 import { readFile, stat } from 'fs/promises';
 import { existsSync } from 'fs';
-import { join, extname, dirname } from 'path';
+import { join, extname, dirname, sep } from 'path';
 import { fileURLToPath } from 'url';
-import { parse } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 const DIST_DIR = join(__dirname, 'dist');
+
+// Pages that moved to a new address
+const MOVED = {
+  '/platforms': '/products',
+};
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -27,60 +31,75 @@ const mimeTypes = {
   '.txt': 'text/plain',
 };
 
+const NO_STORE = 'no-cache, no-store, must-revalidate';
+
+function redirect(res, location) {
+  res.writeHead(301, { Location: location });
+  res.end();
+}
+
+// Only files inside dist/ are ever served (blocks paths like /..%2fserver.js)
+function insideDist(filePath) {
+  return filePath.startsWith(DIST_DIR + sep);
+}
+
+async function isFile(filePath) {
+  try {
+    return (await stat(filePath)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+async function notFound(res) {
+  const page = join(DIST_DIR, '404.html');
+  if (existsSync(page)) {
+    res.writeHead(404, { 'Content-Type': mimeTypes['.html'], 'Cache-Control': NO_STORE });
+    res.end(await readFile(page));
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('404 Not Found');
+  }
+}
+
+// The file a clean path is served from: /products -> products.html, / -> index.html
+async function resolve(pathname) {
+  const base = pathname === '/' ? join(DIST_DIR, 'index.html') : join(DIST_DIR, pathname);
+  if (!insideDist(base)) return null;
+  if (await isFile(base)) return base;
+  if (await isFile(base + '.html')) return base + '.html';
+  return null;
+}
+
 const server = createServer(async (req, res) => {
   try {
     const reqUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-    let pathname = decodeURIComponent(reqUrl.pathname);
-
-    // Redirect legacy /sistechwork paths to clean root paths
-    if (pathname === '/sistechwork' || pathname === '/sistechwork/' || pathname === '/sistechwork/index.html') {
-      res.writeHead(301, { Location: '/' });
-      res.end();
-      return;
-    }
-    if (pathname.startsWith('/sistechwork/')) {
-      const cleanPath = pathname.replace(/^\/sistechwork/, '');
-      res.writeHead(301, { Location: cleanPath || '/' });
-      res.end();
+    const query = reqUrl.search;
+    let pathname;
+    try {
+      pathname = decodeURIComponent(reqUrl.pathname);
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain' });
+      res.end('400 Bad Request');
       return;
     }
 
-    // Serve root index.html
-    if (pathname === '/' || pathname === '') {
-      pathname = '/index.html';
+    // One clean address per page. Older forms redirect to it permanently:
+    //   /index.html -> /    /products.html -> /products    /products/ -> /products
+    //   /sistechwork/... -> /...    /platforms -> /products
+    let clean = pathname.replace(/^\/sistechwork(?=\/|$)/, '') || '/';
+    if (clean.length > 1) clean = clean.replace(/\/+$/, '') || '/';
+    if (clean.endsWith('.html')) clean = clean.slice(0, -5) || '/';
+    if (clean === '/index') clean = '/';
+    if (MOVED[clean]) clean = MOVED[clean];
+    if (clean === '/404') return notFound(res);
+    if (clean !== pathname) {
+      if (await resolve(clean)) return redirect(res, clean + query);
+      return notFound(res);
     }
 
-    let filePath = join(DIST_DIR, pathname);
-
-    // Check if file exists or if it's a directory
-    if (existsSync(filePath)) {
-      const stats = await stat(filePath);
-      if (stats.isDirectory()) {
-        if (!pathname.endsWith('/')) {
-          res.writeHead(301, { Location: pathname + '/' });
-          res.end();
-          return;
-        }
-        filePath = join(filePath, 'index.html');
-      }
-    } else if (existsSync(filePath + '.html')) {
-      filePath = filePath + '.html';
-    } else if (existsSync(join(DIST_DIR, pathname, 'index.html'))) {
-      filePath = join(DIST_DIR, pathname, 'index.html');
-    } else {
-      const notFound = join(DIST_DIR, '404.html');
-      if (existsSync(notFound)) {
-        res.writeHead(404, {
-          'Content-Type': mimeTypes['.html'],
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        });
-        res.end(await readFile(notFound));
-      } else {
-        res.writeHead(404, { 'Content-Type': 'text/plain' });
-        res.end('404 Not Found: ' + pathname);
-      }
-      return;
-    }
+    const filePath = await resolve(pathname);
+    if (!filePath) return notFound(res);
 
     const ext = extname(filePath).toLowerCase();
     const contentType = mimeTypes[ext] || 'application/octet-stream';
@@ -89,7 +108,7 @@ const server = createServer(async (req, res) => {
     const isHtml = ext === '.html';
     res.writeHead(200, {
       'Content-Type': contentType,
-      'Cache-Control': isHtml ? 'no-cache, no-store, must-revalidate' : 'public, max-age=3600',
+      'Cache-Control': isHtml ? NO_STORE : 'public, max-age=3600',
     });
     res.end(data);
   } catch (err) {

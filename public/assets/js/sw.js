@@ -4,7 +4,10 @@
   Loader + page-transition curtain, header (mega menus, mobile drawer),
   reveals, scroll-linked effects (statement, parallax, tilt-in, the
   zigzag product story, commit graph), tabs, counters, the hero's cloud
-  depth and product ring, the footer's pixel logo and local time.
+  depth and product ring, the footer's pixel logo and local time,
+  the sample-call player, the need finder, the lead relay, the
+  full-size screenshot viewer, the hero's blueprint lens, the
+  before-and-after slider and magnetic buttons.
   Every module is optional: it bails out when its markup is absent.
   Without JS (or with reduced motion) the pages stay complete and static.
 */
@@ -705,7 +708,10 @@
         // where every card sits for the current turn of the ring
         function render() {
             for (var i = 0; i < n; i++) {
-                var th = (i - rot) * 2 * Math.PI / n;
+                // shortest way round the ring; anything beyond the two sides waits at the back
+                var dd = ((i - rot) % n + n) % n;
+                if (dd > n / 2) dd -= n;
+                var th = clamp(dd, -2, 2) * Math.PI / 2;
                 var x = Math.sin(th);
                 var z = Math.cos(th);
                 var sc = z >= 0 ? SIDE + (1 - SIDE) * z : SIDE + (SIDE - BACK) * z;
@@ -1180,7 +1186,677 @@
     }
 
     /* =====================================================================
-       15. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
+       15. SAMPLE CALL PLAYER — a call plays out line by line, words arriving
+       like live captions; the details panel fills in as the caller gives
+       them, the way Nimmi's own call screen does
+       ===================================================================== */
+    $$('[data-convo]').forEach(function (root) {
+        var tabs = $$('.convo-tab', root);
+        var scenes = $$('.convo-scene', root);
+        var replay = $('.convo-replay', root);
+        var cur = 0;
+        var timers = [];
+        var inView = false;
+        var auto = true;
+        var playing = false;
+        var WORD = 55;
+        // captions: every word of every line becomes its own span
+        $$('.cl p', root).forEach(function (p) {
+            var words = p.textContent.split(/\s+/).filter(Boolean);
+            p.textContent = '';
+            words.forEach(function (w, i) {
+                var s = d.createElement('span');
+                s.className = 'w';
+                s.style.setProperty('--i', i);
+                s.textContent = w;
+                p.appendChild(s);
+                if (i < words.length - 1) p.appendChild(d.createTextNode(' '));
+            });
+        });
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+        function stop() { timers.forEach(clearTimeout); timers = []; playing = false; }
+        function clock(el, s) { el.textContent = Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2); }
+        function select(i) {
+            cur = i;
+            tabs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+            scenes.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.hidden = k !== i; });
+        }
+        function fill(scene, k) {
+            $$('[data-at="' + k + '"]', scene).forEach(function (f) { f.classList.add('is-in'); });
+        }
+        function play(i) {
+            stop();
+            select(i);
+            var scene = scenes[i];
+            var lines = $$('.cl', scene);
+            var list = $('.call-lines', scene);
+            var lang = $('.call-lang', scene);
+            var time = $('.call-time', scene);
+            var first = lines.filter(function (l) { return l.getAttribute('data-lang'); })[0];
+            if (REDUCED) {
+                lines.forEach(function (l, k) { l.classList.add('is-in'); fill(scene, k); });
+                if (first) lang.textContent = lines[lines.length - 1].getAttribute('data-lang') || first.getAttribute('data-lang');
+                return;
+            }
+            playing = true;
+            lines.forEach(function (l) { l.classList.remove('is-in'); });
+            $$('[data-at]', scene).forEach(function (f) { f.classList.remove('is-in'); });
+            if (first) lang.textContent = first.getAttribute('data-lang');
+            list.scrollTop = 0;
+            var t = 500;
+            var secs = 0;
+            clock(time, 0);
+            lines.forEach(function (ln, k) {
+                var kind = ln.classList.contains('cl-ai') ? 'ai' : ln.classList.contains('cl-caller') ? 'caller' : 'sys';
+                var n = $$('.w', ln).length;
+                var speak = kind === 'sys' ? 450 : n * WORD + 350;
+                var spoken = kind === 'sys' ? 2 : Math.max(2, n * 0.42);
+                later(function () {
+                    scene.setAttribute('data-speaking', kind);
+                    var l = ln.getAttribute('data-lang');
+                    if (l && l !== lang.textContent) { lang.textContent = l; lang.classList.remove('is-new'); void lang.offsetWidth; lang.classList.add('is-new'); }
+                    ln.classList.add('is-in');
+                    list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+                    var from = secs;
+                    var to = secs + spoken;
+                    var t0 = performance.now();
+                    (function tick(now) {
+                        var p = Math.min(1, (now - t0) / speak);
+                        clock(time, from + (to - from) * p);
+                        if (p < 1 && playing) requestAnimationFrame(tick);
+                    }(t0));
+                }, t);
+                secs += spoken;
+                t += speak;
+                later(function () { scene.removeAttribute('data-speaking'); fill(scene, k); }, t);
+                t += kind === 'sys' ? 650 : 520 + n * 32;
+            });
+            later(function () {
+                playing = false;
+                if (auto && inView && !d.hidden) later(function () { play((cur + 1) % scenes.length); }, 3600);
+            }, t);
+        }
+        tabs.forEach(function (b, k) { b.addEventListener('click', function () { auto = false; play(k); }); });
+        if (replay) replay.addEventListener('click', function () { auto = false; play(cur); });
+        if (REDUCED || !('IntersectionObserver' in w)) { play(0); return; }
+        var seen = false;
+        new IntersectionObserver(function (es) {
+            inView = es[0].isIntersecting;
+            if (inView && !seen) { seen = true; play(0); }
+        }, { threshold: 0.35 }).observe(root);
+    });
+
+    /* =====================================================================
+       16. SCREENSHOT VIEWER — any product screenshot opens full size, zooming
+       out of the page; arrow keys move through every screenshot on it
+       ===================================================================== */
+    (function viewer() {
+        var shots = $$('main figure.frame').filter(function (f) { return !f.closest('.stack-card') && $('img', f); });
+        if (!shots.length) return;
+        var ICON = {
+            x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+            l: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+            r: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>'
+        };
+        var box = null;
+        var big = null;
+        var cap = null;
+        var num = null;
+        var btns = [];
+        var idx = 0;
+        var opener = null;
+        // built on first use, so pages carry no empty viewer until someone opens a screenshot
+        function build() {
+            box = d.createElement('div');
+            box.className = 'lb';
+            box.hidden = true;
+            box.setAttribute('role', 'dialog');
+            box.setAttribute('aria-modal', 'true');
+            box.setAttribute('aria-label', 'Screenshot viewer');
+            box.innerHTML = '<div class="lb-bg"></div><figure class="lb-fig"><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-n"></span></figcaption></figure>' +
+                '<button class="lb-btn lb-x" type="button" aria-label="Close">' + ICON.x + '</button>' +
+                '<button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot">' + ICON.l + '</button>' +
+                '<button class="lb-btn lb-next" type="button" aria-label="Next screenshot">' + ICON.r + '</button>';
+            d.body.appendChild(box);
+            big = $('img', box);
+            cap = $('.lb-cap', box);
+            num = $('.lb-n', box);
+            btns = $$('.lb-btn', box);
+            $('.lb-bg', box).addEventListener('click', close);
+            $('.lb-x', box).addEventListener('click', close);
+            $('.lb-prev', box).addEventListener('click', function () { set(idx - 1); });
+            $('.lb-next', box).addEventListener('click', function () { set(idx + 1); });
+            box.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { e.preventDefault(); close(); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); set(idx - 1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); set(idx + 1); }
+                else if (e.key === 'Tab') {
+                    var k = btns.indexOf(d.activeElement);
+                    e.preventDefault();
+                    btns[(k + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+                }
+            });
+            var sx = null;
+            box.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+            box.addEventListener('pointerup', function (e) {
+                if (sx === null) return;
+                var dx = e.clientX - sx;
+                sx = null;
+                if (Math.abs(dx) > 50) set(idx + (dx < 0 ? 1 : -1));
+            });
+        }
+        function label(f) { var s = $('.frame-bar span', f); return s ? s.textContent : ''; }
+        function set(i) {
+            idx = (i + shots.length) % shots.length;
+            var im = $('img', shots[idx]);
+            big.src = im.currentSrc || im.src;
+            big.alt = im.alt || label(shots[idx]);
+            cap.textContent = label(shots[idx]);
+            num.textContent = (idx + 1) + ' / ' + shots.length;
+        }
+        function open(i) {
+            if (!box) build();
+            opener = d.activeElement;
+            set(i);
+            box.hidden = false;
+            html.classList.add('lb-open');
+            requestAnimationFrame(function () {
+                box.classList.add('is-open');
+                if (!REDUCED && big.animate) {
+                    var a = $('img', shots[i]).getBoundingClientRect();
+                    var b = big.getBoundingClientRect();
+                    if (b.width && a.width) {
+                        big.animate([
+                            { transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + (a.width / b.width) + ')', transformOrigin: '0 0', opacity: 0.6 },
+                            { transform: 'none', transformOrigin: '0 0', opacity: 1 }
+                        ], { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+                    }
+                }
+            });
+            $('.lb-x', box).focus();
+        }
+        function close() {
+            box.classList.remove('is-open');
+            html.classList.remove('lb-open');
+            box.hidden = true;
+            if (opener && opener.focus) opener.focus();
+        }
+        shots.forEach(function (f, i) {
+            f.classList.add('is-zoomable');
+            f.setAttribute('tabindex', '0');
+            f.setAttribute('role', 'button');
+            f.setAttribute('aria-label', 'View full size: ' + (label(f) || 'screenshot'));
+            f.addEventListener('click', function () { open(i); });
+            f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+        });
+    }());
+
+    /* =====================================================================
+       17. NEED FINDER (homepage) — "I need to ___": pick the job and the
+       product built for it slides in, the answer underlined by hand
+       ===================================================================== */
+    $$('[data-finder]').forEach(function (root) {
+        var tabs = $$('.need[role="tab"]', root);
+        var panels = $$('.need-panel', root);
+        var word = $('.finder-word', root);
+        var slot = $('.finder-slot', root);
+        var line = $('.finder-u', root);
+        if (!tabs.length || tabs.length !== panels.length || !word) return;
+        var idx = 0;
+        var swap = 0;
+        function tint(i) { root.style.setProperty('--pt', panels[i].style.getPropertyValue('--pt')); }
+        function draw() {
+            if (!line) return;
+            line.classList.remove('is-drawn');
+            void line.getBoundingClientRect();
+            line.classList.add('is-drawn');
+        }
+        function go(i, focus) {
+            i = (i + tabs.length) % tabs.length;
+            if (focus) tabs[i].focus();
+            if (i === idx) return;
+            idx = i;
+            tabs.forEach(function (t, k) {
+                var on = k === i;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+            });
+            panels.forEach(function (p, k) {
+                var on = k === i;
+                p.hidden = !on;
+                p.classList.toggle('is-active', on);
+                p.classList.remove('is-entering');
+                if (on && !REDUCED) { void p.offsetWidth; p.classList.add('is-entering'); }
+            });
+            tint(i);
+            clearTimeout(swap);
+            if (REDUCED) { word.textContent = tabs[i].textContent; return; }
+            word.classList.add('is-out');
+            swap = setTimeout(function () { word.textContent = tabs[i].textContent; word.classList.remove('is-out'); draw(); }, 220);
+        }
+        tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
+        $('.needs', root).addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1, true); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1, true); }
+        });
+        tint(0);
+        if (REDUCED || !('IntersectionObserver' in w)) { if (line) line.classList.add('is-drawn'); return; }
+        new IntersectionObserver(function (es, o) {
+            if (es[0].isIntersecting) { o.disconnect(); setTimeout(draw, 450); }
+        }, { threshold: 0.6 }).observe(slot);
+    });
+
+    /* =====================================================================
+       18. LEAD RELAY (Thulir) — one sample lead travels from desk to desk:
+       the card hops to whoever holds it, its status is stamped, a note is
+       pinned on, and the lead's history writes itself underneath
+       ===================================================================== */
+    $$('[data-relay]').forEach(function (root) {
+        var steps = $$('.relay-step', root);
+        var panes = $$('.relay-pane', root);
+        var desks = $$('.relay-desk', root);
+        var lines = $$('.relay-log li', root);
+        var card = $('.relay-card', root);
+        var stamp = $('.relay-stamp', root);
+        var note = $('.relay-note', root);
+        var toggle = $('.relay-toggle', root);
+        if (!steps.length || steps.length !== panes.length || !card) return;
+        var DWELL = 6500;
+        var cur = -1;
+        var timer = 0;
+        var inView = false;
+        var hover = false;
+        var auto = !REDUCED;
+        root.style.setProperty('--dwell', DWELL / 1000 + 's');
+
+        function renew(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+        function deskOf(i) { return +steps[i].getAttribute('data-desk'); }
+        function show(i) {
+            var from = cur;
+            cur = i;
+            steps.forEach(function (b, k) {
+                var on = k === i;
+                b.classList.toggle('is-active', on);
+                b.classList.toggle('is-done', k < i);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+                b.tabIndex = on ? 0 : -1;
+            });
+            panes.forEach(function (p, k) { p.classList.toggle('is-active', k === i); });
+            var desk = deskOf(i);
+            desks.forEach(function (dk, k) { dk.classList.toggle('is-at', k === desk); });
+            root.style.setProperty('--at', desk);
+            stamp.textContent = steps[i].getAttribute('data-stamp');
+            note.textContent = steps[i].getAttribute('data-note');
+            lines.forEach(function (li) {
+                var k = +li.getAttribute('data-step');
+                li.classList.toggle('is-on', k <= i);
+                li.classList.toggle('is-new', k === i);
+            });
+            if (REDUCED || from < 0) return;
+            if (deskOf(from) !== desk) renew(card, 'is-hop');
+            renew(stamp, 'is-new');
+            renew(note, 'is-new');
+        }
+        function running() { return auto && inView && !hover && !d.hidden; }
+        function schedule() {
+            clearTimeout(timer);
+            root.classList.remove('is-auto');
+            if (!running()) return;
+            void root.offsetWidth;
+            root.classList.add('is-auto');
+            // the last step stays a little longer before the journey starts again
+            timer = setTimeout(function () { show((cur + 1) % steps.length); schedule(); }, cur === steps.length - 1 ? DWELL + 2600 : DWELL);
+        }
+        function stopAuto() {
+            auto = false;
+            root.classList.add('is-stopped');
+            if (toggle) { toggle.setAttribute('aria-label', 'Play the journey'); toggle.title = 'Play'; }
+            schedule();
+        }
+        steps.forEach(function (b, k) {
+            b.addEventListener('click', function () { show(k); stopAuto(); });
+        });
+        $('.relay-steps', root).addEventListener('keydown', function (e) {
+            var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!k) return;
+            e.preventDefault();
+            var i = (cur + k + steps.length) % steps.length;
+            show(i);
+            steps[i].focus();
+            stopAuto();
+        });
+        if (toggle) toggle.addEventListener('click', function () {
+            if (auto) { stopAuto(); return; }
+            auto = true;
+            root.classList.remove('is-stopped');
+            toggle.setAttribute('aria-label', 'Pause the journey');
+            toggle.title = 'Pause';
+            if (cur === steps.length - 1) show(0);
+            schedule();
+        });
+        // reading pauses it: the pointer anywhere over the relay holds the current step
+        root.addEventListener('mouseenter', function () { hover = true; schedule(); });
+        root.addEventListener('mouseleave', function () { hover = false; schedule(); });
+        show(0);
+        if (REDUCED || !('IntersectionObserver' in w)) { root.classList.add('is-stopped'); return; }
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
+        d.addEventListener('visibilitychange', schedule);
+    });
+
+    /* =====================================================================
+       19. BLUEPRINT LENS (homepage hero) — hover the headline and a loupe
+       shows how it is built: outlined letters on grid paper, the type's
+       guide lines, the underline's bezier handles and live measurements
+       ===================================================================== */
+    $$('[data-blueprint]').forEach(function (src) {
+        var hero = src.closest('.hero');
+        var h1 = $('h1', src);
+        var hint = $('.bp-hint', src);
+        if (!hero || !h1 || !FINE) return;
+        var NS = 'http://www.w3.org/2000/svg';
+        var layer = d.createElement('div');
+        layer.className = 'bp';
+        layer.setAttribute('aria-hidden', 'true');
+        var paper = d.createElement('div');
+        paper.className = 'bp-paper';
+        // a copy of the hero text, drawn as a blueprint underneath the lens
+        var clone = src.cloneNode(true);
+        clone.removeAttribute('data-blueprint');
+        clone.classList.add('bp-in');
+        $$('[data-reveal], [data-inview], [data-split]', clone).forEach(function (el) {
+            el.removeAttribute('data-reveal');
+            el.removeAttribute('data-inview');
+            el.removeAttribute('data-split');
+        });
+        $$('a, button', clone).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+        var copyHint = $('.bp-hint', clone);
+        if (copyHint) copyHint.parentNode.removeChild(copyHint);
+        // the copy's headline becomes a plain block, so the page keeps a single h1
+        var copyH1 = $('h1', clone);
+        if (copyH1) {
+            var block = d.createElement('div');
+            block.className = copyH1.className + ' bp-h1';
+            block.innerHTML = copyH1.innerHTML;
+            copyH1.parentNode.replaceChild(block, copyH1);
+        }
+        var guides = d.createElementNS(NS, 'svg');
+        guides.setAttribute('class', 'bp-guides');
+        layer.appendChild(paper);
+        layer.appendChild(clone);
+        layer.appendChild(guides);
+        var ring = d.createElement('div');
+        ring.className = 'bp-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        var tag = d.createElement('div');
+        tag.className = 'bp-tag';
+        tag.setAttribute('aria-hidden', 'true');
+        hero.appendChild(layer);
+        hero.appendChild(ring);
+        hero.appendChild(tag);
+
+        function draw(name, attrs, text) {
+            var el = d.createElementNS(NS, name);
+            Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+            if (text) el.textContent = text;
+            guides.appendChild(el);
+        }
+        // the cubic segments of a path written with M, C and c commands
+        function curves(path) {
+            var t = path.match(/[MmCc]|-?(?:\d+\.?\d*|\.\d+)/g) || [];
+            var out = [];
+            var at = [0, 0];
+            var cmd = '';
+            var i = 0;
+            function n() { return parseFloat(t[i++]); }
+            while (i < t.length) {
+                if (/[MmCc]/.test(t[i])) cmd = t[i++];
+                if (cmd === 'M' || cmd === 'm') {
+                    var mx = n(), my = n();
+                    at = cmd === 'm' ? [at[0] + mx, at[1] + my] : [mx, my];
+                } else if (cmd === 'C' || cmd === 'c') {
+                    var o = cmd === 'c' ? at : [0, 0];
+                    var c1 = [o[0] + n(), o[1] + n()];
+                    var c2 = [o[0] + n(), o[1] + n()];
+                    var end = [o[0] + n(), o[1] + n()];
+                    out.push([at, c1, c2, end]);
+                    at = end;
+                } else {
+                    i++;
+                }
+            }
+            return out;
+        }
+        function place() {
+            var hr = hero.getBoundingClientRect();
+            var r = src.getBoundingClientRect();
+            clone.style.left = (r.left - hr.left) + 'px';
+            clone.style.top = (r.top - hr.top) + 'px';
+            clone.style.width = r.width + 'px';
+            guides.setAttribute('width', hr.width);
+            guides.setAttribute('height', hr.height);
+            guides.setAttribute('viewBox', '0 0 ' + hr.width + ' ' + hr.height);
+            while (guides.firstChild) guides.removeChild(guides.firstChild);
+            var cs = getComputedStyle(h1);
+            var ctx = d.createElement('canvas').getContext('2d');
+            ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+            var cap = ctx.measureText('H').actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.71;
+            var xh = ctx.measureText('x').actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.53;
+            // baseline, x-height and cap height for each line of the headline
+            $$('.ln > span', clone).forEach(function (sp, k) {
+                var probe = d.createElement('i');
+                probe.className = 'bp-probe';
+                sp.appendChild(probe);
+                var base = probe.getBoundingClientRect().top - hr.top;
+                sp.removeChild(probe);
+                var sr = sp.getBoundingClientRect();
+                var x1 = sr.left - hr.left - 26;
+                var x2 = sr.right - hr.left + 26;
+                [[base, 'baseline', 'g g--base'], [base - xh, 'x-height', 'g'], [base - cap, 'cap height', 'g']].forEach(function (g) {
+                    draw('line', { x1: x1, y1: g[0], x2: x2, y2: g[0], 'class': g[2] });
+                    draw('text', { x: x1 - 6, y: g[0] + 3.5, 'text-anchor': 'end' }, g[1]);
+                });
+                if (k === 0) {
+                    var dx = x2 + 12;
+                    draw('path', { d: 'M' + dx + ' ' + (base - cap) + 'V' + base + 'M' + (dx - 4) + ' ' + (base - cap) + 'h8M' + (dx - 4) + ' ' + base + 'h8', 'class': 'dim' });
+                    draw('text', { x: dx + 8, y: base - cap / 2 + 3.5 }, Math.round(cap) + 'px');
+                }
+            });
+            // the hand-drawn underline as the bezier it is, with its handles
+            var u = $('.mark-u', clone);
+            var p = u && $('path', u);
+            if (p && u.getScreenCTM && w.DOMPoint) {
+                var m = u.getScreenCTM();
+                var pt = function (q) { var o = new DOMPoint(q[0], q[1]).matrixTransform(m); return [o.x - hr.left, o.y - hr.top]; };
+                curves(p.getAttribute('d')).forEach(function (s) {
+                    var a = pt(s[0]), c1 = pt(s[1]), c2 = pt(s[2]), e = pt(s[3]);
+                    draw('line', { x1: a[0], y1: a[1], x2: c1[0], y2: c1[1], 'class': 'hd' });
+                    draw('line', { x1: e[0], y1: e[1], x2: c2[0], y2: c2[1], 'class': 'hd' });
+                    draw('circle', { cx: c1[0], cy: c1[1], r: 3, 'class': 'cp' });
+                    draw('circle', { cx: c2[0], cy: c2[1], r: 3, 'class': 'cp' });
+                    [a, e].forEach(function (q) { draw('rect', { x: q[0] - 3.5, y: q[1] - 3.5, width: 7, height: 7, 'class': 'an' }); });
+                });
+            }
+        }
+
+        // what the lens is looking at, measured live from the page
+        function hex(rgb) {
+            var n = rgb.match(/\d+(\.\d+)?/g);
+            if (!n || n.length < 3) return '';
+            return '#' + n.slice(0, 3).map(function (v) { return ('0' + Math.round(+v).toString(16)).slice(-2); }).join('').toUpperCase();
+        }
+        function type(el) {
+            var cs = getComputedStyle(el);
+            var fs = parseFloat(cs.fontSize);
+            var lh = parseFloat(cs.lineHeight);
+            var ls = parseFloat(cs.letterSpacing) || 0;
+            var fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+            return fam + ' ' + cs.fontWeight + ' &middot; ' + Math.round(fs) + 'px' + (lh ? ' / ' + (lh / fs).toFixed(2) : '') +
+                (ls ? ' &middot; ' + (ls / fs).toFixed(3).replace('-', '&minus;') + 'em' : '');
+        }
+        var lastEl = null;
+        function describe(x, y) {
+            var el = d.elementFromPoint(x, y);
+            if (!el || el === lastEl) return;
+            lastEl = el;
+            var name = 'headline';
+            var info = type(h1);
+            if (el.closest('.mark')) {
+                name = 'hand-drawn underline';
+                info = 'one path &middot; two bezier curves';
+            } else if (el.closest('.grad-text')) {
+                // read the colour as it is now: a gradient if the page uses one, else the solid ink
+                var gs = getComputedStyle(el.closest('.grad-text'));
+                var cols = (gs.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(hex).filter(Boolean);
+                name = cols.length > 1 ? 'gradient headline' : 'headline, brand ink';
+                info = type(h1) + '<br>' + (cols.length > 1 ? cols[0] + ' &rarr; ' + cols[cols.length - 1] : hex(gs.color));
+            }
+            tag.innerHTML = '<b>' + name + '</b>' + info;
+        }
+
+        var R = 0, tR = 0, x = 0, y = 0, tx = 0, ty = 0, raf = 0, seen = false;
+        function rmax() { return clamp(parseFloat(getComputedStyle(h1).fontSize) * 1.45, 90, 140); }
+        function inZone() {
+            var r = h1.getBoundingClientRect();
+            return tx > r.left - 30 && tx < r.right + 30 && ty > r.top - 24 && ty < r.bottom + 24;
+        }
+        function tick() {
+            var k = REDUCED ? 1 : 0.22;
+            x += (tx - x) * k;
+            y += (ty - y) * k;
+            R += (tR - R) * (REDUCED ? 1 : 0.18);
+            if (Math.abs(tR - R) < 0.4) R = tR;
+            var hr = hero.getBoundingClientRect();
+            var lx = x - hr.left;
+            var ly = y - hr.top;
+            layer.style.clipPath = 'circle(' + R.toFixed(1) + 'px at ' + lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px)';
+            ring.style.opacity = R > 1 ? '1' : '0';
+            ring.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0) scale(' + (R / 140).toFixed(3) + ')';
+            tag.style.transform = 'translate3d(' + (lx + R * 0.6).toFixed(1) + 'px,' + (ly + R * 0.74).toFixed(1) + 'px,0)';
+            if (R > 30) describe(x, y);
+            tag.classList.toggle('is-on', R > 50 && tR > 0);
+            var moving = Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3 || R !== tR;
+            raf = moving ? requestAnimationFrame(tick) : 0;
+        }
+        function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+        hero.addEventListener('pointermove', function (e) {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            tx = e.clientX;
+            ty = e.clientY;
+            var on = inZone();
+            if (on && R < 1) { x = tx; y = ty; }
+            tR = on ? rmax() : 0;
+            if (on && !seen) {
+                seen = true;
+                if (hint) hint.classList.add('is-off');
+            }
+            wake();
+        });
+        hero.addEventListener('pointerleave', function () { tR = 0; wake(); });
+        w.addEventListener('scroll', function () {
+            if (R > 0 || tR > 0) { tR = inZone() ? rmax() : 0; wake(); }
+        }, { passive: true });
+        var rt = 0;
+        w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(place, 160); });
+        (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(place);
+        // a handwritten nudge, once the headline has risen; it leaves when the lens is used
+        if (hint) setTimeout(function () { if (!seen) hint.classList.add('is-on'); }, REDUCED ? 0 : 2600);
+    });
+
+    /* =====================================================================
+       20. BEFORE & AFTER — drag the line between the spreadsheet a team
+       outgrows and the same leads in Thulir
+       ===================================================================== */
+    $$('[data-ba]').forEach(function (root) {
+        var knob = $('.ba-knob', root);
+        if (!knob) return;
+        var pos = 55, drag = false, touched = false, anim = 0;
+        function set(p) {
+            pos = clamp(p, 0, 100);
+            root.style.setProperty('--pos', pos.toFixed(2) + '%');
+            var v = Math.round(pos);
+            knob.setAttribute('aria-valuenow', v);
+            knob.setAttribute('aria-valuetext', v + '% spreadsheet, ' + (100 - v) + '% Thulir');
+        }
+        function at(e) {
+            var r = root.getBoundingClientRect();
+            return (e.clientX - r.left) / r.width * 100;
+        }
+        function stopHint() { touched = true; cancelAnimationFrame(anim); }
+        root.addEventListener('pointerdown', function (e) {
+            if (e.button) return;
+            stopHint();
+            drag = true;
+            root.classList.add('is-dragging');
+            try { root.setPointerCapture(e.pointerId); } catch (err) { /* not supported */ }
+            // a mouse click jumps the line there; a finger only moves it once it drags sideways
+            if (e.pointerType === 'mouse') {
+                set(at(e));
+                e.preventDefault();
+                knob.focus({ preventScroll: true });
+            }
+        });
+        root.addEventListener('pointermove', function (e) { if (drag) set(at(e)); });
+        function end() { drag = false; root.classList.remove('is-dragging'); }
+        root.addEventListener('pointerup', end);
+        root.addEventListener('pointercancel', end);
+        knob.addEventListener('keydown', function (e) {
+            var k = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -20, PageUp: 20, Home: -100, End: 100 }[e.key];
+            if (!k) return;
+            e.preventDefault();
+            stopHint();
+            set(pos + k);
+        });
+        set(55);
+        if (REDUCED || !('IntersectionObserver' in w)) return;
+        // once, the first time it is seen: a small nudge that says "this moves"
+        new IntersectionObserver(function (es, o) {
+            if (!es[0].isIntersecting) return;
+            o.disconnect();
+            setTimeout(function () {
+                if (touched) return;
+                var keys = [[0, 55], [700, 70], [1500, 38], [2150, 55]];
+                var t0 = performance.now();
+                (function step(now) {
+                    if (touched) return;
+                    var t = now - t0;
+                    var k = 1;
+                    while (k < keys.length - 1 && t > keys[k][0]) k++;
+                    var a = keys[k - 1], b = keys[k];
+                    var p = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+                    var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+                    set(a[1] + (b[1] - a[1]) * e);
+                    if (t < keys[keys.length - 1][0]) anim = requestAnimationFrame(step);
+                }(t0));
+            }, 500);
+        }, { threshold: 0.55 }).observe(root);
+    });
+
+    /* =====================================================================
+       21. MAGNETIC BUTTONS — the main calls to action lean a little toward
+       the pointer, then spring back when it leaves
+       ===================================================================== */
+    if (FINE && !REDUCED && HAS_TRANSLATE) {
+        $$('.btn-lg, .hdr .btn-primary').forEach(function (b) {
+            b.classList.add('is-magnetic');
+            b.addEventListener('pointermove', function (e) {
+                var r = b.getBoundingClientRect();
+                var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+                var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+                b.classList.add('is-pulled');
+                b.style.setProperty('--mx', (clamp(dx, -1, 1) * 6).toFixed(2) + 'px');
+                b.style.setProperty('--my', (clamp(dy, -1, 1) * 4).toFixed(2) + 'px');
+            });
+            b.addEventListener('pointerleave', function () {
+                b.classList.remove('is-pulled');
+                b.style.setProperty('--mx', '0px');
+                b.style.setProperty('--my', '0px');
+            });
+        });
+    }
+
+    /* =====================================================================
+       22. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
        ===================================================================== */
     if (FINE && !REDUCED) {
         $$('[data-spotlight]').forEach(function (el) {
