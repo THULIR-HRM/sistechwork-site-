@@ -1737,36 +1737,46 @@ html:not(.js) .relay-toggle { display: none; }
     .relay-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Homepage effects: the blueprint lens, before & after, the highlighter, magnetic buttons */
+/* Homepage effects: the designer's loupe, before & after, the highlighter, magnetic buttons */
 
-/* — Blueprint lens: hover the hero headline to see how it is built — */
+/* — The designer's loupe: a magnifying glass over the hero headline shows the sketch underneath — */
 .bp { position: absolute; inset: 0; z-index: 3; pointer-events: none; clip-path: circle(0px at 50% 50%); }
-.bp-paper { position: absolute; inset: 0; background-color: #F4F8FF; background-image: linear-gradient(rgba(37, 99, 235, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, 0.16) 1px, transparent 1px), linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px); background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px; }
+.bp-zoom { position: absolute; inset: 0; transform: scale(1.16); transform-origin: 0 0; }
+.bp-paper { position: absolute; inset: 0; background-color: #FBF8F1; background-image: linear-gradient(rgba(59, 130, 246, 0.17) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.17) 1px, transparent 1px), linear-gradient(rgba(59, 130, 246, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.07) 1px, transparent 1px); background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px; }
 .hero .bp-in { position: absolute; margin: 0; max-width: none; }
 .bp-in, .bp-in * { color: transparent !important; -webkit-text-fill-color: transparent !important; background: none !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-.bp-in .bp-h1 { -webkit-text-stroke: 1.15px #2563EB; }
-.bp-in .pill, .bp-in .lede, .bp-in .hero-proof, .bp-in .btn { -webkit-text-stroke: 0.55px #2F6BE6; }
-.bp-in .pill, .bp-in .btn { border: 1px dashed rgba(37, 99, 235, 0.6) !important; }
-.bp-in svg { color: #2563EB !important; }
-.bp-in .mark-u path { stroke: #2563EB !important; stroke-width: 2.6 !important; stroke-dasharray: 0.012 0.01 !important; stroke-dashoffset: 0 !important; }
-.bp-in .hero-proof span::before { background: none !important; box-shadow: inset 0 0 0 1px #2563EB !important; }
+/* pencil: a firm line, and a lighter second pass just off it */
+.bp-in .bp-h1 { -webkit-text-stroke: 1.1px rgba(44, 50, 62, 0.88); }
+.bp-in--ghost { translate: 0.9px -0.7px; }
+.bp-in--ghost .bp-h1 { -webkit-text-stroke: 0.8px rgba(44, 50, 62, 0.3); }
+.bp-in--ghost > :not(.bp-h1), .bp-in--ghost .mark-u { visibility: hidden; }
+.bp-in .pill, .bp-in .lede, .bp-in .hero-proof, .bp-in .btn { -webkit-text-stroke: 0.5px rgba(44, 50, 62, 0.7); }
+.bp-in .pill, .bp-in .btn { border: 1px dashed rgba(44, 50, 62, 0.4) !important; }
+.bp-in svg { color: rgba(44, 50, 62, 0.75) !important; }
+.bp-in .mark-u path { stroke: rgba(44, 50, 62, 0.85) !important; stroke-width: 2.2 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+.bp-in .hero-proof span::before { background: none !important; box-shadow: inset 0 0 0 1px rgba(44, 50, 62, 0.6) !important; }
 .bp-in .bp-hint { display: none !important; }
 .bp-probe { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+/* red pencil for the type's guide lines, blue for the curve's handles */
 .bp-guides { position: absolute; left: 0; top: 0; overflow: visible; }
-.bp-guides .g { stroke: #F43F5E; stroke-width: 1; stroke-dasharray: 3 3; }
-.bp-guides .g--base { stroke-dasharray: none; }
-.bp-guides .dim { stroke: #F43F5E; stroke-width: 1; fill: none; }
-.bp-guides text { font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; fill: #E11D48; }
-.bp-guides .hd { stroke: #2563EB; stroke-width: 1; }
-.bp-guides .cp { fill: #FFFFFF; stroke: #2563EB; stroke-width: 1.2; }
-.bp-guides .an { fill: #FFFFFF; stroke: #2563EB; stroke-width: 1.4; }
-.bp-ring { position: absolute; z-index: 4; left: 0; top: 0; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.55), 0 0 0 7px rgba(255, 255, 255, 0.6), 0 0 0 8px rgba(37, 99, 235, 0.14), 0 26px 60px -24px rgba(16, 32, 64, 0.45); will-change: transform; }
-.bp-ring::before, .bp-ring::after { content: ""; position: absolute; left: 50%; top: 50%; background: rgba(244, 63, 94, 0.85); }
-.bp-ring::before { width: 14px; height: 1px; margin-left: -7px; }
-.bp-ring::after { width: 1px; height: 14px; margin-top: -7px; }
-.bp-tag { position: absolute; z-index: 5; left: 0; top: 0; padding: 7px 10px 8px; border-radius: 9px; background: #0F1B3D; color: #FFFFFF; font: 500 11px/1.4 var(--mono); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; box-shadow: 0 12px 26px -12px rgba(15, 27, 61, 0.6); }
-.bp-tag b { display: block; font-weight: 600; color: #93B4FF; }
-.bp-tag.is-on { opacity: 1; }
+.bp-guides .g { stroke: rgba(184, 50, 43, 0.5); stroke-width: 1; stroke-dasharray: 6 4; }
+.bp-guides .g--base { stroke: rgba(184, 50, 43, 0.7); stroke-dasharray: none; }
+.bp-guides .hd { stroke: rgba(37, 99, 235, 0.6); stroke-width: 1; }
+.bp-guides .cp { fill: #FBF8F1; stroke: rgba(37, 99, 235, 0.8); stroke-width: 1.2; }
+.bp-guides .an { fill: #FBF8F1; stroke: rgba(37, 99, 235, 0.85); stroke-width: 1.3; }
+/* handwritten labels, kept inside the glass */
+.bp-notes { position: absolute; inset: 0; }
+.bp-notes span { position: absolute; left: 0; top: 0; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 18px; font-weight: 600; line-height: 1; white-space: nowrap; color: #B8322B; opacity: 0; transition: opacity 0.18s ease; }
+.bp-notes span.is-on { opacity: 1; }
+/* the glass: a metal rim, a reflection and a handle */
+.loupe { position: absolute; z-index: 4; left: 0; top: 0; --r: 110px; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 34px 60px -28px rgba(16, 32, 64, 0.55); will-change: transform, opacity; }
+.loupe::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: conic-gradient(from 200deg, #F7F9FC, #B6BECB 18%, #EEF1F6 33%, #9AA3B2 52%, #F3F5F9 70%, #C1C8D4 86%, #F7F9FC); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7.5px)); }
+.loupe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(110% 70% at 28% 10%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 46%), radial-gradient(90% 55% at 72% 96%, rgba(16, 32, 64, 0.07), rgba(16, 32, 64, 0) 62%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 22px rgba(16, 32, 64, 0.12); }
+.loupe-handle { position: absolute; z-index: -1; left: 50%; top: 50%; width: 22px; height: 98px; margin-left: -11px; border-radius: 6px 6px 11px 11px; background: linear-gradient(90deg, #252932, #4A505D 45%, #292D36); box-shadow: 0 16px 26px -14px rgba(16, 32, 64, 0.65); transform-origin: 50% 0; transform: rotate(-45deg) translateY(calc(var(--r) + 4px)); }
+.loupe-handle::before { content: ""; position: absolute; left: -2px; right: -2px; top: -2px; height: 15px; border-radius: 4px; background: linear-gradient(90deg, #A9B1BF, #EEF1F6 45%, #98A1B1); }
+/* a handwritten note pinned beside the glass, with the real values */
+.loupe-note { position: absolute; z-index: 5; left: 0; top: 0; max-width: 230px; padding: 7px 11px 8px; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 20px; font-weight: 500; line-height: 1.08; color: #2D3440; background: #FFFDF6; border-radius: 3px; box-shadow: 0 0 0 1px rgba(16, 32, 64, 0.06), 0 12px 24px -12px rgba(16, 32, 64, 0.45); pointer-events: none; opacity: 0; transition: opacity 0.2s ease; }
+.loupe-note.is-on { opacity: 1; }
 .bp-hint { position: absolute; z-index: 2; top: 5.6rem; left: calc(100% - 10px); display: none; width: 150px; margin: 0; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.65rem; font-weight: 500; line-height: 1; color: #3D4A63; text-align: left; pointer-events: none; opacity: 0; transform: rotate(-5deg); transition: opacity 0.6s ease; }
 .bp-hint svg { display: block; width: 72px; height: 40px; margin: 2px 0 0 -44px; stroke: #3D4A63; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bp-hint path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.25s; }
@@ -1845,6 +1855,54 @@ mark.hl { padding: 0 0.06em; margin: 0 -0.06em; color: inherit; background-color
     .sh-menu, .sh-saved, .sh-who span { display: none; }
     .ba-knob { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
 }
+
+/* — The receipt rail: each claim printed as a receipt, clipped to a steel rail — */
+.rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 48px 20px; margin: clamp(2.2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; }
+.ticket { position: relative; padding-top: 15px; }
+/* each ticket carries its own length of rail, reaching into the gaps so a row reads as one bar */
+.ticket::before { content: ""; position: absolute; top: 5px; left: -10px; right: -10px; height: 8px; background: linear-gradient(180deg, #F4F6F9 0%, #C5CCD6 46%, #8D97A5 100%); box-shadow: 0 5px 8px -5px rgba(16, 32, 64, 0.5); }
+.ticket-clip { position: absolute; z-index: 2; top: 0; left: 50%; width: 54px; height: 21px; margin-left: -27px; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #4C525E, #22262E); box-shadow: 0 4px 7px -3px rgba(16, 32, 64, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+.ticket-clip::before { content: ""; position: absolute; left: 11px; right: 11px; top: -9px; height: 13px; border: 2px solid #A9B2BE; border-bottom: 0; border-radius: 9px 9px 0 0; }
+.ticket-hang { filter: drop-shadow(0 16px 18px rgba(16, 32, 64, 0.13)) drop-shadow(0 2px 3px rgba(16, 32, 64, 0.1)); }
+.ticket-paper { position: relative; display: block; margin: 4px 8px 0; padding: 24px 20px 34px; color: #26282C; background: #FFFEF8 radial-gradient(120% 60% at 50% 0%, rgba(16, 32, 64, 0.045), rgba(16, 32, 64, 0) 60%); font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; cursor: pointer; transform-origin: 50% -14px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+/* it feeds out of the clip in small mechanical steps, like a receipt printer */
+.js .ticket-paper { clip-path: inset(0 0 100% 0); }
+.js .ticket.is-printed .ticket-paper { clip-path: inset(0 0 0 0); transition: clip-path 1.15s steps(18, end); }
+.tk-head { display: flex; align-items: center; gap: 9px; }
+.tk-head .plogo { width: 22px; height: 22px; border-radius: 6px; }
+.tk-head b { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #17191C; }
+.tk-head span { margin-left: auto; color: #8B8E95; }
+.tk-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 7px; font-size: 0.68rem; letter-spacing: 0.04em; color: #8B8E95; }
+.tk-rule { height: 0; margin: 13px 0 12px; border: 0; border-top: 1px dashed #B8BBC2; }
+.tk-code { display: block; font-family: var(--mono); font-size: 0.78rem; color: #0B57D0; overflow-wrap: anywhere; }
+.tk-code::before { content: "> "; color: #A0A4AC; }
+.tk-title { margin: 11px 0 6px; font-family: var(--mono); font-size: 0.95rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: #15171A; }
+.tk-desc { font-size: 0.75rem; line-height: 1.6; color: #4A4D54; }
+.tk-line { display: flex; align-items: baseline; gap: 6px; margin-top: 14px; font-size: 0.7rem; letter-spacing: 0.04em; color: #5D6168; }
+.tk-line i { flex: 1; border-bottom: 1px dotted #B2B6BD; transform: translateY(-3px); }
+.tk-bar { display: block; width: 100%; height: 30px; margin: 15px 0 6px; fill: #2A2C30; }
+.tk-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.66rem; letter-spacing: 0.03em; color: #8B8E95; }
+.tk-btn { padding: 2px 8px 3px; font: inherit; color: #8B8E95; background: none; border: 1px dashed #C6C9CF; border-radius: 4px; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.tk-btn:hover { color: #B3262D; border-color: #E2A5A8; }
+.tk-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ticket.is-stamped .tk-btn { color: #B3262D; border-style: solid; border-color: #E8B6B8; cursor: default; }
+/* the rubber stamp: red ink, a double border, a little uneven where the ink ran thin */
+.tk-stamp { position: absolute; right: 18px; top: 92px; display: grid; justify-items: center; gap: 2px; padding: 7px 15px 8px; color: rgba(190, 30, 40, 0.9); border: 3px double rgba(190, 30, 40, 0.88); border-radius: 7px; font-family: var(--mono); text-align: center; pointer-events: none; opacity: 0; transform: rotate(-12deg); mix-blend-mode: multiply; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 140px 140px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 140px 140px; }
+.tk-stamp b { font-size: 1.32rem; font-weight: 700; letter-spacing: 0.18em; }
+.tk-stamp small { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.ticket.is-stamped .tk-stamp { opacity: 1; animation: tk-stamp 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+@keyframes tk-stamp { 0% { opacity: 0; transform: scale(1.9) rotate(-20deg); } 60% { opacity: 1; transform: scale(0.95) rotate(-11deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+.rail-note { margin: 26px 6px 0 auto; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.55rem; font-weight: 500; line-height: 1.1; color: #3D4A63; text-align: right; }
+html:not(.js) .rail-note, html:not(.js) .tk-btn { display: none; }
+@media (max-width: 1023px) { .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* on a phone: one rail you swipe along, a receipt at a time */
+@media (max-width: 640px) {
+    .rail { display: flex; gap: 14px; margin-left: calc(var(--gut) * -1); margin-right: calc(var(--gut) * -1); padding: 0 var(--gut) 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; }
+    .rail::-webkit-scrollbar { display: none; }
+    .ticket { flex: 0 0 84%; scroll-snap-align: center; }
+    .ticket::before { left: -7px; right: -7px; }
+    .rail-note { margin-top: 10px; text-align: center; margin-right: auto; }
+}
 /* ==========================================================================
    17. REDUCED MOTION
    ========================================================================== */
@@ -1859,7 +1917,9 @@ mark.hl { padding: 0 0.06em; margin: 0 -0.06em; color: inherit; background-color
     .js .finder-u path { stroke-dashoffset: 0 !important; transition: none !important; }
     .relay-card { transition: none !important; }
     .relay-card.is-hop .relay-card-in, .relay-stamp.is-new, .relay-note.is-new, .js .relay-pane.is-active, .relay-log li.is-new, .relay.is-auto .relay-step.is-active i { animation: none !important; }
-    mark.hl, .bp-hint, .bp-hint path, .ba-knob { transition: none !important; }
+    mark.hl, .bp-hint, .bp-hint path, .ba-knob, .js .ticket.is-printed .ticket-paper { transition: none !important; }
+    .js .ticket-paper { clip-path: none !important; }
+    .ticket.is-stamped .tk-stamp { animation: none !important; }
     .bp-hint path { stroke-dashoffset: 0 !important; }
     .js .mark-u path, .js .hand-note path { stroke-dashoffset: 0 !important; transition: none !important; }
     .js .v-term .ln, .js .v-rag > *, .js .at-table td .at-c { opacity: 1 !important; transform: none !important; transition: none !important; }

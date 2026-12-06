@@ -6,8 +6,8 @@
   zigzag product story, commit graph), tabs, counters, the hero's cloud
   depth and product ring, the footer's pixel logo and local time,
   the sample-call player, the need finder, the lead relay, the
-  full-size screenshot viewer, the hero's blueprint lens, the
-  before-and-after slider and magnetic buttons.
+  full-size screenshot viewer, the hero's loupe, the before-and-after
+  slider, magnetic buttons and the receipt rail.
   Every module is optional: it bails out when its markup is absent.
   Without JS (or with reduced motion) the pages stay complete and static.
 */
@@ -1545,9 +1545,10 @@
     });
 
     /* =====================================================================
-       19. BLUEPRINT LENS (homepage hero) — hover the headline and a loupe
-       shows how it is built: outlined letters on grid paper, the type's
-       guide lines, the underline's bezier handles and live measurements
+       19. THE DESIGNER'S LOUPE (homepage hero) — rest the pointer on the
+       headline and a magnifying glass shows the sketch underneath: pencil
+       outlines on graph paper, guide lines in red pencil, the underline's
+       curve with its handles, and a handwritten note with the real values
        ===================================================================== */
     $$('[data-blueprint]').forEach(function (src) {
         var hero = src.closest('.hero');
@@ -1555,50 +1556,60 @@
         var hint = $('.bp-hint', src);
         if (!hero || !h1 || !FINE) return;
         var NS = 'http://www.w3.org/2000/svg';
-        var layer = d.createElement('div');
-        layer.className = 'bp';
-        layer.setAttribute('aria-hidden', 'true');
-        var paper = d.createElement('div');
-        paper.className = 'bp-paper';
-        // a copy of the hero text, drawn as a blueprint underneath the lens
-        var clone = src.cloneNode(true);
-        clone.removeAttribute('data-blueprint');
-        clone.classList.add('bp-in');
-        $$('[data-reveal], [data-inview], [data-split]', clone).forEach(function (el) {
-            el.removeAttribute('data-reveal');
-            el.removeAttribute('data-inview');
-            el.removeAttribute('data-split');
-        });
-        $$('a, button', clone).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
-        var copyHint = $('.bp-hint', clone);
-        if (copyHint) copyHint.parentNode.removeChild(copyHint);
-        // the copy's headline becomes a plain block, so the page keeps a single h1
-        var copyH1 = $('h1', clone);
-        if (copyH1) {
-            var block = d.createElement('div');
-            block.className = copyH1.className + ' bp-h1';
-            block.innerHTML = copyH1.innerHTML;
-            copyH1.parentNode.replaceChild(block, copyH1);
+        var Z = 1.16;
+        function make(tag, cls, parent) {
+            var el = d.createElement(tag);
+            el.className = cls;
+            if (parent) parent.appendChild(el);
+            return el;
         }
+        // a copy of the hero text, drawn as a pencil sketch under the glass
+        function sketch(extra) {
+            var c = src.cloneNode(true);
+            c.removeAttribute('data-blueprint');
+            c.className = src.className + ' bp-in' + (extra ? ' ' + extra : '');
+            $$('[data-reveal], [data-inview], [data-split]', c).forEach(function (el) {
+                el.removeAttribute('data-reveal');
+                el.removeAttribute('data-inview');
+                el.removeAttribute('data-split');
+            });
+            $$('a, button', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+            var h = $('.bp-hint', c);
+            if (h) h.parentNode.removeChild(h);
+            // the copy's headline becomes a plain block, so the page keeps a single h1
+            var t = $('h1', c);
+            if (t) {
+                var block = d.createElement('div');
+                block.className = t.className + ' bp-h1';
+                block.innerHTML = t.innerHTML;
+                t.parentNode.replaceChild(block, t);
+            }
+            return c;
+        }
+        var layer = make('div', 'bp');
+        layer.setAttribute('aria-hidden', 'true');
+        var zoom = make('div', 'bp-zoom', layer);
+        make('div', 'bp-paper', zoom);
+        var ghost = sketch('bp-in--ghost');
+        var copy = sketch('');
+        zoom.appendChild(ghost);
+        zoom.appendChild(copy);
         var guides = d.createElementNS(NS, 'svg');
         guides.setAttribute('class', 'bp-guides');
-        layer.appendChild(paper);
-        layer.appendChild(clone);
-        layer.appendChild(guides);
-        var ring = d.createElement('div');
-        ring.className = 'bp-ring';
-        ring.setAttribute('aria-hidden', 'true');
-        var tag = d.createElement('div');
-        tag.className = 'bp-tag';
-        tag.setAttribute('aria-hidden', 'true');
+        zoom.appendChild(guides);
+        var notes = make('div', 'bp-notes', layer);
+        var loupe = make('div', 'loupe');
+        loupe.setAttribute('aria-hidden', 'true');
+        make('i', 'loupe-handle', loupe);
+        var note = make('div', 'loupe-note');
+        note.setAttribute('aria-hidden', 'true');
         hero.appendChild(layer);
-        hero.appendChild(ring);
-        hero.appendChild(tag);
+        hero.appendChild(loupe);
+        hero.appendChild(note);
 
-        function draw(name, attrs, text) {
+        function draw(name, attrs) {
             var el = d.createElementNS(NS, name);
             Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
-            if (text) el.textContent = text;
             guides.appendChild(el);
         }
         // the cubic segments of a path written with M, C and c commands
@@ -1627,43 +1638,51 @@
             }
             return out;
         }
+
+        var R = 110;
+        var lines = [];   // per headline line: its guides, as [y, label element]
         function place() {
+            // measure the sketch at true size; the magnification goes back on at the end
+            zoom.style.transform = 'none';
             var hr = hero.getBoundingClientRect();
             var r = src.getBoundingClientRect();
-            clone.style.left = (r.left - hr.left) + 'px';
-            clone.style.top = (r.top - hr.top) + 'px';
-            clone.style.width = r.width + 'px';
+            [ghost, copy].forEach(function (c) {
+                c.style.left = (r.left - hr.left) + 'px';
+                c.style.top = (r.top - hr.top) + 'px';
+                c.style.width = r.width + 'px';
+            });
             guides.setAttribute('width', hr.width);
             guides.setAttribute('height', hr.height);
             guides.setAttribute('viewBox', '0 0 ' + hr.width + ' ' + hr.height);
             while (guides.firstChild) guides.removeChild(guides.firstChild);
+            notes.textContent = '';
+            lines = [];
             var cs = getComputedStyle(h1);
+            var fs = parseFloat(cs.fontSize);
+            R = clamp(fs * 1.35, 92, 124);
+            loupe.style.setProperty('--r', R + 'px');
             var ctx = d.createElement('canvas').getContext('2d');
             ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-            var cap = ctx.measureText('H').actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.71;
-            var xh = ctx.measureText('x').actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.53;
-            // baseline, x-height and cap height for each line of the headline
-            $$('.ln > span', clone).forEach(function (sp, k) {
+            var cap = ctx.measureText('H').actualBoundingBoxAscent || fs * 0.71;
+            var xh = ctx.measureText('x').actualBoundingBoxAscent || fs * 0.53;
+            // baseline, x-height and cap height for each line, across the whole sheet
+            $$('.ln > span', copy).forEach(function (sp) {
                 var probe = d.createElement('i');
                 probe.className = 'bp-probe';
                 sp.appendChild(probe);
                 var base = probe.getBoundingClientRect().top - hr.top;
                 sp.removeChild(probe);
-                var sr = sp.getBoundingClientRect();
-                var x1 = sr.left - hr.left - 26;
-                var x2 = sr.right - hr.left + 26;
-                [[base, 'baseline', 'g g--base'], [base - xh, 'x-height', 'g'], [base - cap, 'cap height', 'g']].forEach(function (g) {
-                    draw('line', { x1: x1, y1: g[0], x2: x2, y2: g[0], 'class': g[2] });
-                    draw('text', { x: x1 - 6, y: g[0] + 3.5, 'text-anchor': 'end' }, g[1]);
+                var marks = [];
+                [[base - cap, 'cap height', 'g'], [base - xh, 'x-height', 'g'], [base, 'baseline', 'g g--base']].forEach(function (g) {
+                    draw('line', { x1: 24, y1: g[0], x2: hr.width - 24, y2: g[0], 'class': g[2] });
+                    var label = make('span', '', notes);
+                    label.textContent = g[1];
+                    marks.push([g[0], label]);
                 });
-                if (k === 0) {
-                    var dx = x2 + 12;
-                    draw('path', { d: 'M' + dx + ' ' + (base - cap) + 'V' + base + 'M' + (dx - 4) + ' ' + (base - cap) + 'h8M' + (dx - 4) + ' ' + base + 'h8', 'class': 'dim' });
-                    draw('text', { x: dx + 8, y: base - cap / 2 + 3.5 }, Math.round(cap) + 'px');
-                }
+                lines.push({ top: base - cap, base: base, marks: marks });
             });
-            // the hand-drawn underline as the bezier it is, with its handles
-            var u = $('.mark-u', clone);
+            // the underline as the curve it is, with its handles
+            var u = $('.mark-u', copy);
             var p = u && $('path', u);
             if (p && u.getScreenCTM && w.DOMPoint) {
                 var m = u.getScreenCTM();
@@ -1677,89 +1696,136 @@
                     [a, e].forEach(function (q) { draw('rect', { x: q[0] - 3.5, y: q[1] - 3.5, width: 7, height: 7, 'class': 'an' }); });
                 });
             }
+            zoom.style.transform = '';
         }
 
-        // what the lens is looking at, measured live from the page
+        // the note: what the glass is over, in plain words, with values read from the page
+        var WEIGHT = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
         function hex(rgb) {
             var n = rgb.match(/\d+(\.\d+)?/g);
             if (!n || n.length < 3) return '';
             return '#' + n.slice(0, 3).map(function (v) { return ('0' + Math.round(+v).toString(16)).slice(-2); }).join('').toUpperCase();
         }
-        function type(el) {
-            var cs = getComputedStyle(el);
+        function typeNote() {
+            var cs = getComputedStyle(h1);
             var fs = parseFloat(cs.fontSize);
-            var lh = parseFloat(cs.lineHeight);
             var ls = parseFloat(cs.letterSpacing) || 0;
             var fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
-            return fam + ' ' + cs.fontWeight + ' &middot; ' + Math.round(fs) + 'px' + (lh ? ' / ' + (lh / fs).toFixed(2) : '') +
-                (ls ? ' &middot; ' + (ls / fs).toFixed(3).replace('-', '&minus;') + 'em' : '');
+            return fam + ' ' + (WEIGHT[cs.fontWeight] || cs.fontWeight) + ', ' + Math.round(fs) + 'px' +
+                (ls < 0 ? ', letters pulled in ' + Math.abs(ls / fs * 100).toFixed(1) + '%' : '');
         }
         var lastEl = null;
         function describe(x, y) {
             var el = d.elementFromPoint(x, y);
             if (!el || el === lastEl) return;
             lastEl = el;
-            var name = 'headline';
-            var info = type(h1);
+            var text = typeNote();
             if (el.closest('.mark')) {
-                name = 'hand-drawn underline';
-                info = 'one path &middot; two bezier curves';
+                text = 'the underline is one pen-style stroke: two curves, four handles';
             } else if (el.closest('.grad-text')) {
-                // read the colour as it is now: a gradient if the page uses one, else the solid ink
                 var gs = getComputedStyle(el.closest('.grad-text'));
                 var cols = (gs.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(hex).filter(Boolean);
-                name = cols.length > 1 ? 'gradient headline' : 'headline, brand ink';
-                info = type(h1) + '<br>' + (cols.length > 1 ? cols[0] + ' &rarr; ' + cols[cols.length - 1] : hex(gs.color));
+                text = cols.length > 1 ? 'same type, in a blue gradient, ' + cols[0] + ' to ' + cols[cols.length - 1]
+                                       : 'same type, in our blue ' + hex(gs.color);
             }
-            tag.innerHTML = '<b>' + name + '</b>' + info;
+            note.textContent = text;
         }
 
-        var R = 0, tR = 0, x = 0, y = 0, tx = 0, ty = 0, raf = 0, seen = false;
-        function rmax() { return clamp(parseFloat(getComputedStyle(h1).fontSize) * 1.45, 90, 140); }
+        // x, y: where the glass is; a: how far it has appeared; tilt: the hand's sway
+        var st = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0, tilt: 0 };
+        var raf = 0, wait = 0, seen = false;
         function inZone() {
             var r = h1.getBoundingClientRect();
-            return tx > r.left - 30 && tx < r.right + 30 && ty > r.top - 24 && ty < r.bottom + 24;
+            return st.tx > r.left - 30 && st.tx < r.right + 30 && st.ty > r.top - 24 && st.ty < r.bottom + 24;
         }
         function tick() {
-            var k = REDUCED ? 1 : 0.22;
-            x += (tx - x) * k;
-            y += (ty - y) * k;
-            R += (tR - R) * (REDUCED ? 1 : 0.18);
-            if (Math.abs(tR - R) < 0.4) R = tR;
+            var k = REDUCED ? 1 : 0.24;
+            var vx = st.tx - st.x;
+            st.x += vx * k;
+            st.y += (st.ty - st.y) * k;
+            st.a += (st.ta - st.a) * (REDUCED ? 1 : 0.2);
+            if (Math.abs(st.ta - st.a) < 0.01) st.a = st.ta;
+            st.tilt += ((REDUCED ? 0 : clamp(vx * 0.12, -8, 8)) - st.tilt) * 0.15;
+            if (Math.abs(st.tilt) < 0.02) st.tilt = 0;
             var hr = hero.getBoundingClientRect();
-            var lx = x - hr.left;
-            var ly = y - hr.top;
-            layer.style.clipPath = 'circle(' + R.toFixed(1) + 'px at ' + lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px)';
-            ring.style.opacity = R > 1 ? '1' : '0';
-            ring.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0) scale(' + (R / 140).toFixed(3) + ')';
-            tag.style.transform = 'translate3d(' + (lx + R * 0.6).toFixed(1) + 'px,' + (ly + R * 0.74).toFixed(1) + 'px,0)';
-            if (R > 30) describe(x, y);
-            tag.classList.toggle('is-on', R > 50 && tR > 0);
-            var moving = Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3 || R !== tR;
+            var lx = st.x - hr.left;
+            var ly = st.y - hr.top;
+            var s = 0.8 + 0.2 * st.a;
+            var r = st.a > 0.01 ? R * s : 0;
+            layer.style.clipPath = 'circle(' + r.toFixed(1) + 'px at ' + lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px)';
+            zoom.style.transformOrigin = lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px';
+            loupe.style.opacity = st.a.toFixed(3);
+            loupe.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0) rotate(' + st.tilt.toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')';
+            // label only the line under the glass, each label just inside the rim
+            var near = null, best = 1e9;
+            lines.forEach(function (ln) {
+                var dist = ly < ln.top ? ln.top - ly : ly > ln.base ? ly - ln.base : 0;
+                if (dist < best) { best = dist; near = ln; }
+            });
+            lines.forEach(function (ln) {
+                ln.marks.forEach(function (mk, i) {
+                    var ys = ly + (mk[0] - ly) * Z;
+                    var dy = ys - ly;
+                    var on = ln === near && st.a > 0.6 && st.ta > 0 && Math.abs(dy) < r - 18;
+                    mk[1].classList.toggle('is-on', on);
+                    if (on) {
+                        // cap height and baseline on the left; x-height, which sits close to cap height, on the right
+                        var half = Math.sqrt(r * r - dy * dy);
+                        if (i === 1 && !mk[2]) mk[2] = mk[1].offsetWidth;
+                        var xs = i === 1 ? lx + half - 12 - (mk[2] || 60) : lx - half + 12;
+                        mk[1].style.transform = 'translate3d(' + xs.toFixed(1) + 'px,' + (ys - 19).toFixed(1) + 'px,0)';
+                    }
+                });
+            });
+            if (st.a > 0.3) describe(st.x, st.y);
+            var nw = note.offsetWidth || 190;
+            var nx = lx + R * 0.72;
+            if (nx + nw > hr.width - 12) nx = lx - R * 0.72 - nw;
+            note.style.transform = 'translate3d(' + nx.toFixed(1) + 'px,' + (ly - R - note.offsetHeight + 4).toFixed(1) + 'px,0) rotate(-3deg)';
+            note.classList.toggle('is-on', st.a > 0.6 && st.ta > 0);
+            var moving = Math.abs(st.tx - st.x) > 0.3 || Math.abs(st.ty - st.y) > 0.3 || st.a !== st.ta || st.tilt !== 0;
             raf = moving ? requestAnimationFrame(tick) : 0;
         }
         function wake() { if (!raf) raf = requestAnimationFrame(tick); }
-        hero.addEventListener('pointermove', function (e) {
-            if (e.pointerType && e.pointerType !== 'mouse') return;
-            tx = e.clientX;
-            ty = e.clientY;
-            var on = inZone();
-            if (on && R < 1) { x = tx; y = ty; }
-            tR = on ? rmax() : 0;
-            if (on && !seen) {
+        function show() {
+            wait = 0;
+            if (!inZone()) return;
+            if (st.a < 0.05) { st.x = st.tx; st.y = st.ty; }
+            st.ta = 1;
+            if (!seen) {
                 seen = true;
                 if (hint) hint.classList.add('is-off');
             }
             wake();
+        }
+        // it waits a moment, so a pointer passing over the headline doesn't set it off
+        function update() {
+            if (inZone()) {
+                if (!st.ta && !wait) wait = setTimeout(show, REDUCED ? 0 : 160);
+            } else {
+                clearTimeout(wait);
+                wait = 0;
+                st.ta = 0;
+            }
+            wake();
+        }
+        hero.addEventListener('pointermove', function (e) {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            st.tx = e.clientX;
+            st.ty = e.clientY;
+            update();
         });
-        hero.addEventListener('pointerleave', function () { tR = 0; wake(); });
-        w.addEventListener('scroll', function () {
-            if (R > 0 || tR > 0) { tR = inZone() ? rmax() : 0; wake(); }
-        }, { passive: true });
+        hero.addEventListener('pointerleave', function () {
+            clearTimeout(wait);
+            wait = 0;
+            st.ta = 0;
+            wake();
+        });
+        w.addEventListener('scroll', function () { if (st.a > 0 || st.ta > 0) update(); }, { passive: true });
         var rt = 0;
         w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(place, 160); });
         (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(place);
-        // a handwritten nudge, once the headline has risen; it leaves when the lens is used
+        // a handwritten nudge, once the headline has risen; it leaves when the glass is used
         if (hint) setTimeout(function () { if (!seen) hint.classList.add('is-on'); }, REDUCED ? 0 : 2600);
     });
 
@@ -1856,7 +1922,103 @@
     }
 
     /* =====================================================================
-       22. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
+       22. THE RECEIPT RAIL (homepage) — each claim prints out as a receipt
+       on a rail: it feeds out of its clip when it comes into view, sways when
+       the pointer brushes past, and takes a rubber stamp when clicked
+       ===================================================================== */
+    $$('[data-rail]').forEach(function (root) {
+        var tickets = $$('.ticket', root);
+        var count = root.parentNode ? $('[data-rail-count]', root.parentNode) : null;
+        if (!tickets.length) return;
+        var now = new Date();
+        var printedAt = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' +
+            now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toUpperCase();
+        var dateStamp = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+        // each paper is a little pendulum: a: angle in degrees, v: its speed
+        var swing = tickets.map(function (t) { return { el: t, paper: $('.ticket-paper', t), a: 0, v: 0 }; });
+        var raf = 0, last = 0;
+        function step(t) {
+            var dt = Math.min(0.033, (t - last) / 1000 || 0.016);
+            last = t;
+            var moving = false;
+            swing.forEach(function (s) {
+                s.v += (-70 * s.a - 5 * s.v) * dt;
+                s.a = clamp(s.a + s.v * dt, -9, 9);
+                if (Math.abs(s.a) < 0.03 && Math.abs(s.v) < 0.08) { s.a = 0; s.v = 0; } else { moving = true; }
+                s.paper.style.transform = s.a ? 'rotate(' + s.a.toFixed(2) + 'deg)' : '';
+            });
+            raf = moving ? requestAnimationFrame(step) : 0;
+        }
+        function push(s, dv) {
+            if (REDUCED) return;
+            s.v += dv;
+            if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+        }
+        // a pointer brushing across the papers pushes their lower edge along with it
+        if (FINE) {
+            var px = null, pt = 0;
+            root.addEventListener('pointermove', function (e) {
+                var t = performance.now();
+                if (px !== null && t - pt < 90) {
+                    var vx = (e.clientX - px) / Math.max(8, t - pt);
+                    swing.forEach(function (s) {
+                        var r = s.paper.getBoundingClientRect();
+                        if (e.clientY < r.top || e.clientY > r.bottom + 12) return;
+                        var reach = r.width * 0.7;
+                        var dx = Math.abs(e.clientX - (r.left + r.width / 2));
+                        if (dx > reach) return;
+                        // lower on the paper, more leverage
+                        var lever = 0.35 + 0.65 * clamp((e.clientY - r.top) / r.height, 0, 1);
+                        push(s, clamp(-vx * 16 * (1 - dx / reach) * lever, -26, 26));
+                    });
+                }
+                px = e.clientX;
+                pt = t;
+            });
+            root.addEventListener('pointerleave', function () { px = null; });
+        }
+        // stamping: once per receipt, by click, tap or the stamp button
+        function tally() {
+            if (!count) return;
+            var n = swing.filter(function (s) { return s.el.classList.contains('is-stamped'); }).length;
+            count.textContent = n === swing.length ? 'all ' + (n === 6 ? 'six' : n) + ' checked. we keep our receipts.'
+                : n ? n + ' of ' + swing.length + ' checked' : FINE ? 'click a receipt to stamp it' : 'swipe through, and tap one to stamp it';
+        }
+        swing.forEach(function (s, i) {
+            var btn = $('.tk-btn', s.el);
+            var date = $('[data-stamp-date]', s.el);
+            s.paper.addEventListener('click', function () {
+                if (s.el.classList.contains('is-stamped')) return;
+                if (date) date.textContent = dateStamp;
+                s.el.classList.add('is-stamped');
+                if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'stamped'; }
+                // the thud sets the paper swinging
+                push(s, i % 2 ? 34 : -34);
+                tally();
+            });
+        });
+        tally();
+        // printing: one after another, the first time the rail comes into view
+        function print() {
+            swing.forEach(function (s, i) {
+                var when = $('[data-printed]', s.el);
+                if (when) when.textContent = printedAt;
+                setTimeout(function () {
+                    s.el.classList.add('is-printed');
+                    setTimeout(function () { push(s, i % 2 ? 16 : -16); }, 1180);
+                }, REDUCED ? 0 : i * 190);
+            });
+        }
+        if (REDUCED || !('IntersectionObserver' in w)) { print(); return; }
+        new IntersectionObserver(function (es, o) {
+            if (!es[0].isIntersecting) return;
+            o.disconnect();
+            print();
+        }, { threshold: 0.12 }).observe(root);
+    });
+
+    /* =====================================================================
+       23. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
        ===================================================================== */
     if (FINE && !REDUCED) {
         $$('[data-spotlight]').forEach(function (el) {
