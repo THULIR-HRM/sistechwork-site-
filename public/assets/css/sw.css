@@ -1856,52 +1856,193 @@ mark.hl { padding: 0 0.06em; margin: 0 -0.06em; color: inherit; background-color
     .ba-knob { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
 }
 
-/* — The receipt rail: each claim printed as a receipt, clipped to a steel rail — */
-.rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 48px 20px; margin: clamp(2.2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; }
-.ticket { position: relative; padding-top: 15px; }
+/* — The receipt rail: each claim printed as a receipt, clipped to a steel rail on the wall — */
+.rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 58px 22px; margin: clamp(2.2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; }
+.ticket { --rest: 0deg; --crease: -20%; --fade: 40%; position: relative; padding-top: 15px; }
 /* each ticket carries its own length of rail, reaching into the gaps so a row reads as one bar */
-.ticket::before { content: ""; position: absolute; top: 5px; left: -10px; right: -10px; height: 8px; background: linear-gradient(180deg, #F4F6F9 0%, #C5CCD6 46%, #8D97A5 100%); box-shadow: 0 5px 8px -5px rgba(16, 32, 64, 0.5); }
-.ticket-clip { position: absolute; z-index: 2; top: 0; left: 50%; width: 54px; height: 21px; margin-left: -27px; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #4C525E, #22262E); box-shadow: 0 4px 7px -3px rgba(16, 32, 64, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
-.ticket-clip::before { content: ""; position: absolute; left: 11px; right: 11px; top: -9px; height: 13px; border: 2px solid #A9B2BE; border-bottom: 0; border-radius: 9px 9px 0 0; }
-.ticket-hang { filter: drop-shadow(0 16px 18px rgba(16, 32, 64, 0.13)) drop-shadow(0 2px 3px rgba(16, 32, 64, 0.1)); }
-.ticket-paper { position: relative; display: block; margin: 4px 8px 0; padding: 24px 20px 34px; color: #26282C; background: #FFFEF8 radial-gradient(120% 60% at 50% 0%, rgba(16, 32, 64, 0.045), rgba(16, 32, 64, 0) 60%); font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; cursor: pointer; transform-origin: 50% -14px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
-/* it feeds out of the clip in small mechanical steps, like a receipt printer */
-.js .ticket-paper { clip-path: inset(0 0 100% 0); }
-.js .ticket.is-printed .ticket-paper { clip-path: inset(0 0 0 0); transition: clip-path 1.15s steps(18, end); }
-.tk-head { display: flex; align-items: center; gap: 9px; }
-.tk-head .plogo { width: 22px; height: 22px; border-radius: 6px; }
-.tk-head b { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #17191C; }
-.tk-head span { margin-left: auto; color: #8B8E95; }
-.tk-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 7px; font-size: 0.68rem; letter-spacing: 0.04em; color: #8B8E95; }
-.tk-rule { height: 0; margin: 13px 0 12px; border: 0; border-top: 1px dashed #B8BBC2; }
+.ticket::before { content: ""; position: absolute; top: 5px; left: -11px; right: -11px; height: 9px; background: linear-gradient(180deg, #F7F9FB 0%, #D4DAE2 28%, #AAB3C0 62%, #7E8897 100%); box-shadow: 0 7px 9px -7px rgba(16, 32, 64, 0.6); }
+/* the wall brackets that hold each rail up */
+.ticket::after { content: ""; position: absolute; z-index: 1; top: -1px; display: none; width: 15px; height: 21px; border-radius: 3px; background: radial-gradient(circle at 50% 50%, #7A8494 0 1.6px, #C3CAD4 2px 2.6px, transparent 3px), linear-gradient(180deg, #EEF1F5, #A9B2BE); box-shadow: 0 4px 7px -3px rgba(16, 32, 64, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+@media (min-width: 1024px) {
+    .ticket:nth-child(3n+1)::after { display: block; left: -24px; }
+    .ticket:nth-child(3n)::after { display: block; right: -24px; }
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+    .ticket:nth-child(2n+1)::after { display: block; left: -24px; }
+    .ticket:nth-child(2n)::after { display: block; right: -24px; }
+}
+.ticket-clip { position: absolute; z-index: 3; top: 0; left: 50%; width: 56px; height: 22px; margin-left: -28px; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #555B68 0%, #2B2F38 55%, #1E2128 100%); box-shadow: 0 5px 8px -3px rgba(16, 32, 64, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.ticket-clip::before { content: ""; position: absolute; left: 11px; right: 11px; top: -9px; height: 13px; border: 2px solid #AAB3BF; border-bottom: 0; border-radius: 9px 9px 0 0; }
+.ticket-clip::after { content: ""; position: absolute; left: 6px; right: 6px; top: 3px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); }
+/* the light comes from the upper left: the shadow falls down and to the right, onto the wall */
+.ticket-hang { position: relative; filter: drop-shadow(8px 20px 16px rgba(16, 32, 64, 0.12)) drop-shadow(0 2px 2px rgba(16, 32, 64, 0.1)); }
+/* while it prints, the paper is hidden above the rail, as if still inside the printer */
+.js .ticket:not(.is-fed) .ticket-hang { clip-path: inset(4px -80px -120px -80px); }
+.ticket-swing { transform-origin: 50% -14px; transform: rotate(var(--rest)); }
+.ticket-paper { position: relative; display: block; margin: 4px 8px 0; padding: 22px 20px 36px; color: #232529; font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23FFFFFF' stroke='%231F2937' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12.5 13.5c-1.6-1-2.6-2.6-2.6-4.5a6.1 6.1 0 0 1 12.2 0c0 1.9-1 3.5-2.6 4.5v3h-7z'/%3E%3Crect x='5' y='16.5' width='22' height='5.5' rx='1.6'/%3E%3C/g%3E%3Crect x='6.5' y='23' width='19' height='2.6' rx='1' fill='%233E32A8'/%3E%3C/svg%3E") 16 26, pointer;
+    background-color: #FFFEF6;
+    background-image:
+        linear-gradient(180deg, rgba(16, 32, 64, 0.085), rgba(16, 32, 64, 0) 28px),
+        linear-gradient(180deg, transparent calc(var(--crease) - 1px), rgba(16, 32, 64, 0.075) var(--crease), rgba(255, 255, 255, 0.95) calc(var(--crease) + 1.5px), rgba(16, 32, 64, 0.02) calc(var(--crease) + 3px), transparent calc(var(--crease) + 7px)),
+        linear-gradient(180deg, transparent 68%, rgba(16, 32, 64, 0.035) 84%, rgba(255, 255, 255, 0.75) 94%, rgba(16, 32, 64, 0.05) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .4 0 0 0 0 .36 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+/* the print is a touch faint in one band, where the print head ran cool */
+.ticket-paper::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent calc(var(--fade) - 7%), rgba(255, 254, 246, 0.4) var(--fade), transparent calc(var(--fade) + 7%)); }
+/* printing: the paper is pushed out from behind the rail in small jerks */
+.js .ticket:not(.is-fed) .ticket-paper { transform: translateY(calc(-100% - 26px)); }
+.ticket.is-printing .ticket-paper { animation: tk-feed 1.7s steps(26, end) forwards; }
+@keyframes tk-feed { from { transform: translateY(calc(-100% - 26px)); } to { transform: translateY(0); } }
+.ticket.is-fed .ticket-paper { transition: transform 0.35s var(--ease); }
+.ticket.is-fed:not(.is-stamped) .ticket-paper:hover { transform: translateY(-2px); }
+.ticket.is-stamped .ticket-paper { cursor: default; }
+.tk-head { display: flex; align-items: center; gap: 10px; }
+.tk-head .plogo { flex-shrink: 0; width: 24px; height: 24px; border-radius: 6px; }
+.tk-head div { display: grid; gap: 2px; min-width: 0; }
+.tk-head b { font-size: 0.8rem; font-weight: 700; line-height: 1.1; letter-spacing: 0.05em; text-transform: uppercase; color: #131518; }
+.tk-head small { overflow: hidden; font-size: 0.6rem; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: #8B8E95; }
+.tk-head > span { align-self: flex-start; margin-left: auto; white-space: nowrap; color: #8B8E95; }
+.tk-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; font-size: 0.68rem; letter-spacing: 0.04em; color: #8B8E95; }
+.tk-head + .tk-meta { margin-top: 12px; }
+.tk-rule { height: 0; margin: 13px 0 12px; border: 0; border-top: 1px dashed #B6B9C0; }
 .tk-code { display: block; font-family: var(--mono); font-size: 0.78rem; color: #0B57D0; overflow-wrap: anywhere; }
 .tk-code::before { content: "> "; color: #A0A4AC; }
-.tk-title { margin: 11px 0 6px; font-family: var(--mono); font-size: 0.95rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: #15171A; }
-.tk-desc { font-size: 0.75rem; line-height: 1.6; color: #4A4D54; }
-.tk-line { display: flex; align-items: baseline; gap: 6px; margin-top: 14px; font-size: 0.7rem; letter-spacing: 0.04em; color: #5D6168; }
-.tk-line i { flex: 1; border-bottom: 1px dotted #B2B6BD; transform: translateY(-3px); }
-.tk-bar { display: block; width: 100%; height: 30px; margin: 15px 0 6px; fill: #2A2C30; }
+.tk-title { margin: 11px 0 6px; font-family: var(--mono); font-size: 0.95rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: #131518; }
+.tk-desc { font-size: 0.75rem; line-height: 1.6; color: #484B52; }
+.tk-line { display: flex; align-items: baseline; gap: 6px; font-size: 0.7rem; letter-spacing: 0.04em; color: #5B5F66; }
+.tk-line i { flex: 1; border-bottom: 1px dotted #AFB3BA; transform: translateY(-3px); }
+.tk-codes { display: flex; align-items: flex-end; gap: 14px; margin-top: 14px; }
+.tk-bars { flex: 1; min-width: 0; }
+.tk-bar { display: block; width: 100%; height: 40px; fill: #26282C; }
+.tk-digits { display: block; margin-top: 4px; font-size: 0.62rem; letter-spacing: 0.3em; text-align: center; color: #3A3D43; }
+.tk-qr { position: relative; z-index: 2; display: grid; flex-shrink: 0; justify-items: center; gap: 4px; width: 78px; color: #1F2125; text-decoration: none; }
+.tk-qr svg { display: block; width: 72px; height: 72px; fill: #1F2125; }
+.tk-qr small { font-size: 0.52rem; line-height: 1.25; letter-spacing: 0.02em; text-align: center; color: #8B8E95; transition: color 0.2s ease; }
+.tk-qr:hover small, .tk-qr:focus-visible small { color: #0B57D0; }
+.tk-qr:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.tk-copy { margin: 14px 0 8px; font-size: 0.6rem; letter-spacing: 0.32em; text-align: center; text-transform: uppercase; color: #8B8E95; }
+.tk-copy::before, .tk-copy::after { content: " \2014 "; letter-spacing: 0; }
 .tk-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.66rem; letter-spacing: 0.03em; color: #8B8E95; }
-.tk-btn { padding: 2px 8px 3px; font: inherit; color: #8B8E95; background: none; border: 1px dashed #C6C9CF; border-radius: 4px; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
-.tk-btn:hover { color: #B3262D; border-color: #E2A5A8; }
+.tk-btn { position: relative; z-index: 2; padding: 2px 8px 3px; font: inherit; color: #8B8E95; background: none; border: 1px dashed #C4C7CD; border-radius: 4px; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.tk-btn:hover { color: #4A33B5; border-color: #C3B8EE; }
 .tk-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.ticket.is-stamped .tk-btn { color: #B3262D; border-style: solid; border-color: #E8B6B8; cursor: default; }
-/* the rubber stamp: red ink, a double border, a little uneven where the ink ran thin */
-.tk-stamp { position: absolute; right: 18px; top: 92px; display: grid; justify-items: center; gap: 2px; padding: 7px 15px 8px; color: rgba(190, 30, 40, 0.9); border: 3px double rgba(190, 30, 40, 0.88); border-radius: 7px; font-family: var(--mono); text-align: center; pointer-events: none; opacity: 0; transform: rotate(-12deg); mix-blend-mode: multiply; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 140px 140px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 140px 140px; }
-.tk-stamp b { font-size: 1.32rem; font-weight: 700; letter-spacing: 0.18em; }
-.tk-stamp small { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.ticket.is-stamped .tk-stamp { opacity: 1; animation: tk-stamp 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
-@keyframes tk-stamp { 0% { opacity: 0; transform: scale(1.9) rotate(-20deg); } 60% { opacity: 1; transform: scale(0.95) rotate(-11deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
-.rail-note { margin: 26px 6px 0 auto; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.55rem; font-weight: 500; line-height: 1.1; color: #3D4A63; text-align: right; }
+.ticket.is-stamped .tk-btn { color: #4A33B5; border-style: solid; border-color: #CFC6F2; cursor: default; }
+/* the seal: a round office stamp in violet stamp-pad ink, pressed where the receipt was clicked */
+.tk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.tk-seal { position: absolute; z-index: 2; left: var(--sx, 64%); top: var(--sy, 150px); width: 156px; height: 156px; overflow: visible; color: rgba(68, 44, 178, 0.92); pointer-events: none; opacity: 0; transform: translate(-50%, -50%) rotate(var(--sr, -10deg)); mix-blend-mode: multiply; }
+.tk-seal text { fill: currentColor; font-family: var(--font); font-weight: 800; }
+.tk-seal-ring { font-size: 10.5px; letter-spacing: 2.4px; }
+.tk-seal-star { font-size: 9px; }
+.tk-seal-word { font-size: 12.5px; letter-spacing: 1.6px; }
+.tk-seal-date { font-size: 11.5px; letter-spacing: 0.9px; }
+.ticket.is-stamped .tk-seal { opacity: 1; animation: tk-impress 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes tk-impress {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--sr, -10deg)) scale(1.1); filter: blur(1.6px); }
+    30% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--sr, -10deg)) scale(0.97); filter: blur(0); }
+    100% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--sr, -10deg)) scale(1); }
+}
+/* the stamp coming at the paper: only its shadow is seen, tightening as it nears, then lifting away */
+.tk-press { position: absolute; z-index: 5; left: 0; top: 0; width: 164px; height: 164px; margin: -82px 0 0 -82px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(16, 32, 64, 0.3) 0%, rgba(16, 32, 64, 0.16) 46%, rgba(16, 32, 64, 0) 70%); animation: tk-approach 0.56s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes tk-approach {
+    0% { opacity: 0; transform: translate(20px, 26px) scale(1.75); filter: blur(12px); }
+    52% { opacity: 1; transform: translate(4px, 5px) scale(1.04); filter: blur(3px); }
+    62% { opacity: 0.95; transform: translate(1px, 2px) scale(0.98); filter: blur(2px); }
+    100% { opacity: 0; transform: translate(18px, 24px) scale(1.6); filter: blur(12px); }
+}
+/* pressed: the paper gives a little under the stamp */
+.ticket.is-pressing .ticket-paper { transform: scale(0.994); transition: transform 0.12s ease-out; }
+.rail-note { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 26px 6px 0 auto; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.55rem; font-weight: 500; line-height: 1.1; color: #3D4A63; }
+.rail-tick { width: 34px; height: 28px; fill: none; stroke: #2F7D4B; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.2s ease; }
+.rail-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+.rail-note.is-done .rail-tick { opacity: 1; }
+.rail-note.is-done .rail-tick path { stroke-dashoffset: 0; }
 html:not(.js) .rail-note, html:not(.js) .tk-btn { display: none; }
 @media (max-width: 1023px) { .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* on a phone: one rail you swipe along, a receipt at a time */
 @media (max-width: 640px) {
-    .rail { display: flex; gap: 14px; margin-left: calc(var(--gut) * -1); margin-right: calc(var(--gut) * -1); padding: 0 var(--gut) 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; }
+    .rail { display: flex; gap: 14px; margin-left: calc(var(--gut) * -1); margin-right: calc(var(--gut) * -1); padding: 0 var(--gut) 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; }
     .rail::-webkit-scrollbar { display: none; }
     .ticket { flex: 0 0 84%; scroll-snap-align: center; }
     .ticket::before { left: -7px; right: -7px; }
-    .rail-note { margin-top: 10px; text-align: center; margin-right: auto; }
+    .ticket:first-child::after { display: block; left: -20px; }
+    .ticket:last-child::after { display: block; right: -20px; }
+    .rail-note { justify-content: center; margin-top: 8px; margin-right: auto; }
+}
+
+/* — The tear-off calendar: a project, one page per phase, hung on a nail like an office sheet calendar — */
+.cal-wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+/* the calendar stays in view while the steps are read; above them, so a falling page passes in front */
+.cal-col { position: sticky; z-index: 5; top: 92px; }
+.cal-wrap .graph { max-width: none; margin: 0; }
+.cal { position: relative; width: 100%; max-width: 330px; margin: 0 auto; padding-top: 6px; }
+.cal-nail { position: absolute; z-index: 3; top: 0; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F4F6F9, #9BA4B2 55%, #5E6775); box-shadow: 3px 4px 4px rgba(16, 32, 64, 0.3); }
+.cal-hang { position: relative; transform-origin: 50% 0; }
+.cal-string { display: block; width: 100%; height: 46px; overflow: visible; }
+.cal-string path { fill: none; stroke: #8C7B5E; stroke-width: 1.6; stroke-linecap: round; }
+.cal-board { position: relative; margin-top: -6px; padding: 14px 14px 12px; border-radius: 6px; background: linear-gradient(180deg, #F4EFE3, #E6DCC8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 26px 44px -24px rgba(16, 32, 64, 0.5), 0 5px 12px -7px rgba(16, 32, 64, 0.35); }
+.cal-eyelet { position: absolute; z-index: 2; top: 1px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, #6F6556 0 2.2px, #DDE2E8 2.7px 3.8px, #8E97A4 4.4px); }
+.cal-eyelet--l { left: calc(19.4% - 9px); }
+.cal-eyelet--r { right: calc(19.4% - 9px); }
+.cal-head { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 12px; text-align: center; }
+.cal-head b { font-family: var(--font); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.34em; color: #1D3A8A; }
+.cal-head span { font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.15rem; line-height: 1; color: #5A5245; }
+.cal-pad { position: relative; height: 356px; }
+.cal-binding { position: absolute; z-index: 21; top: 0; left: -5px; right: -5px; height: 18px; border-radius: 3px; background: linear-gradient(180deg, #3B404B, #1E2229); box-shadow: 0 4px 6px -3px rgba(0, 0, 0, 0.45); }
+.cal-binding i { position: absolute; top: 6px; width: 24px; height: 6px; border-radius: 2px; background: linear-gradient(180deg, #ECEFF3, #98A1AE); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.45); }
+.cal-binding i:first-child { left: 20%; }
+.cal-binding i:last-child { right: 20%; }
+/* what is left of the torn pages, under the binding */
+.cal-fringe { position: absolute; z-index: 20; top: 17px; left: 0; right: 0; height: 11px; }
+.cal-fringe span { position: absolute; inset: 0; background: #F7F4EB; filter: drop-shadow(0 1px 0 rgba(16, 32, 64, 0.12)); }
+.cal-pages { --left: 5; position: absolute; inset: 15px 0 0; margin: 0; padding: 0; list-style: none; perspective: 900px; }
+/* the edges of the pages still in the pad: the stack gets thinner as it is torn */
+.cal-pages::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: calc(var(--left) * -1.7px); height: calc(var(--left) * 1.7px); border-radius: 0 0 3px 3px; background: repeating-linear-gradient(180deg, #DCD5C3 0 0.7px, #F8F5EC 0.7px 1.7px); }
+.cal-page { position: absolute; inset: 0; padding: 22px 22px 18px; overflow: hidden; color: #15171C; background-color: #FBF9F2; background-image: linear-gradient(180deg, rgba(16, 32, 64, 0.07), rgba(16, 32, 64, 0) 22px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .4 0 0 0 0 .36 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); border-radius: 0 0 3px 3px; box-shadow: 0 1px 0 rgba(16, 32, 64, 0.08), 0 8px 16px -14px rgba(16, 32, 64, 0.5); transform-origin: 0 0; backface-visibility: hidden; }
+.cal-perf { position: absolute; top: 3px; left: 8px; right: 8px; height: 5px; background: radial-gradient(circle, rgba(16, 32, 64, 0.24) 1.1px, transparent 1.6px) 0 50% / 7px 5px repeat-x; }
+.cal-top { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; color: #1D4ED8; }
+.cal-label small { margin-left: 8px; font-family: var(--font); font-size: 0.8rem; font-weight: 600; letter-spacing: 0; color: #C2410C; }
+.cal-no { letter-spacing: 0.06em; color: #9A9486; }
+.cal-big { margin: 4px 0 2px; font-family: var(--font); font-size: 6rem; font-weight: 800; line-height: 0.92; letter-spacing: -0.06em; white-space: nowrap; color: #15171C; }
+/* launch and after: printed in red, like the holidays on a sheet calendar */
+.cal-big--word { color: #C2410C; }
+/* a range of weeks: the same numerals, a size smaller so both fit */
+.cal-big--range { font-size: 4.5rem; padding: 0.15em 0 0.1em; }
+.cal-dates { margin-bottom: 12px; padding-bottom: 11px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.02em; color: #5B5F66; border-bottom: 1px dashed #CFC9B7; }
+.cal-phase { margin: 0 0 4px; font-family: var(--font); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: #15171C; }
+.cal-what { font-size: 0.82rem; line-height: 1.5; color: #4A4D54; }
+.cal-note { position: absolute; left: 22px; right: 22px; bottom: 14px; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.3rem; line-height: 1.05; color: #1E40AF; transform: rotate(-1.5deg); }
+/* pulling and tearing */
+.js .cal-page.is-top { cursor: grab; }
+@media (hover: hover) and (pointer: fine) { .js .cal-page.is-top { touch-action: none; } }
+.cal-page.is-dragging { cursor: grabbing; transition: none; }
+.cal-page.is-settling { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cal-page.is-falling { z-index: 60 !important; pointer-events: none; }
+.cal-page.is-torn { visibility: hidden; }
+.cal-page.is-back { animation: cal-back 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.12) both; }
+@keyframes cal-back { from { opacity: 0; transform: translateY(-36px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+/* under the last page: the plan, and a way to start yours */
+.cal-done { position: absolute; inset: 15px 0 0; display: grid; place-content: center; gap: 8px; text-align: center; border: 1.5px dashed #C9BFA8; border-radius: 0 0 4px 4px; }
+.cal-done p { font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 2rem; color: #3D4A63; }
+.cal-done a { font-family: var(--mono); font-size: 0.8rem; color: var(--brand); text-decoration: none; }
+.cal-done a:hover { text-decoration: underline; }
+.cal:not(.is-empty) .cal-done { visibility: hidden; }
+.cal-foot { display: flex; justify-content: center; padding-top: 18px; }
+.cal-tear, .cal-reset { padding: 5px 12px 6px; font-family: var(--mono); font-size: 0.76rem; color: #5A5245; background: rgba(255, 255, 255, 0.55); border: 1px dashed #B9AE97; border-radius: 6px; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.cal-tear:hover, .cal-reset:hover { color: #1D3A8A; border-color: #8FA2D8; }
+.cal-tear:focus-visible, .cal-reset:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+html:not(.js) .cal-foot { display: none; }
+.cal-hint { margin-top: 14px; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.3rem; text-align: center; color: #5A5245; transition: opacity 0.4s ease; }
+.cal.is-used .cal-hint { opacity: 0; }
+html:not(.js) .cal-hint { display: none; }
+/* the step on the calendar, marked on the timeline */
+.cal-wrap .commit { cursor: pointer; }
+.cal-wrap .commit h3 { transition: color 0.3s ease; }
+.cal-wrap .commit.is-now h3 { color: var(--brand); }
+.cal-wrap .commit.is-now h3::after { content: "\2190  this page"; margin-left: 12px; font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; font-size: 1.15rem; font-weight: 500; letter-spacing: 0; color: #1E40AF; white-space: nowrap; }
+@media (max-width: 1023px) {
+    .cal-wrap { grid-template-columns: minmax(0, 1fr); }
+    .cal-col { position: relative; top: 0; }
 }
 /* ==========================================================================
    17. REDUCED MOTION
@@ -1919,7 +2060,9 @@ html:not(.js) .rail-note, html:not(.js) .tk-btn { display: none; }
     .relay-card.is-hop .relay-card-in, .relay-stamp.is-new, .relay-note.is-new, .js .relay-pane.is-active, .relay-log li.is-new, .relay.is-auto .relay-step.is-active i { animation: none !important; }
     mark.hl, .bp-hint, .bp-hint path, .ba-knob, .js .ticket.is-printed .ticket-paper { transition: none !important; }
     .js .ticket-paper { clip-path: none !important; }
-    .ticket.is-stamped .tk-stamp { animation: none !important; }
+    .ticket.is-stamped .tk-seal { animation: none !important; }
+    .cal-page.is-back { animation: none !important; }
+    .cal-page.is-settling { transition: none !important; }
     .bp-hint path { stroke-dashoffset: 0 !important; }
     .js .mark-u path, .js .hand-note path { stroke-dashoffset: 0 !important; transition: none !important; }
     .js .v-term .ln, .js .v-rag > *, .js .at-table td .at-c { opacity: 1 !important; transform: none !important; transition: none !important; }

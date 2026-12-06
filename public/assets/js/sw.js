@@ -7,7 +7,7 @@
   depth and product ring, the footer's pixel logo and local time,
   the sample-call player, the need finder, the lead relay, the
   full-size screenshot viewer, the hero's loupe, the before-and-after
-  slider, magnetic buttons and the receipt rail.
+  slider, magnetic buttons, the receipt rail and the tear-off calendar.
   Every module is optional: it bails out when its markup is absent.
   Without JS (or with reduced motion) the pages stay complete and static.
 */
@@ -1923,36 +1923,53 @@
 
     /* =====================================================================
        22. THE RECEIPT RAIL (homepage) — each claim prints out as a receipt
-       on a rail: it feeds out of its clip when it comes into view, sways when
-       the pointer brushes past, and takes a rubber stamp when clicked
+       on a rail: it is pushed out from behind the rail when it comes into
+       view, sways in the air while you look, swings when the pointer
+       brushes past, and takes a rubber stamp where it is clicked
        ===================================================================== */
     $$('[data-rail]').forEach(function (root) {
         var tickets = $$('.ticket', root);
-        var count = root.parentNode ? $('[data-rail-count]', root.parentNode) : null;
+        var note = root.parentNode ? $('.rail-note', root.parentNode) : null;
+        var count = note ? $('[data-rail-count]', note) : null;
         if (!tickets.length) return;
         var now = new Date();
-        var printedAt = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' +
-            now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toUpperCase();
-        var dateStamp = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-        // each paper is a little pendulum: a: angle in degrees, v: its speed
-        var swing = tickets.map(function (t) { return { el: t, paper: $('.ticket-paper', t), a: 0, v: 0 }; });
-        var raf = 0, last = 0;
-        function step(t) {
+        var day = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        var printedAt = day + ', ' + now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toUpperCase();
+        // each paper is a little pendulum: a is its angle in degrees, v its speed; it rests a touch off straight
+        var swing = tickets.map(function (t, i) {
+            return {
+                el: t,
+                arm: $('.ticket-swing', t),
+                paper: $('.ticket-paper', t),
+                rest: parseFloat(getComputedStyle(t).getPropertyValue('--rest')) || 0,
+                phase: i * 1.7,
+                a: 0,
+                v: 0
+            };
+        });
+        swing.forEach(function (s) { s.a = s.rest; });
+        var raf = 0, last = 0, inView = false;
+        function loop(t) {
             var dt = Math.min(0.033, (t - last) / 1000 || 0.016);
             last = t;
             var moving = false;
+            var breeze = inView && !REDUCED && !d.hidden;
             swing.forEach(function (s) {
-                s.v += (-70 * s.a - 5 * s.v) * dt;
-                s.a = clamp(s.a + s.v * dt, -9, 9);
-                if (Math.abs(s.a) < 0.03 && Math.abs(s.v) < 0.08) { s.a = 0; s.v = 0; } else { moving = true; }
-                s.paper.style.transform = s.a ? 'rotate(' + s.a.toFixed(2) + 'deg)' : '';
+                // a light, uneven breeze while the rail is on screen
+                var target = s.rest + (breeze && s.el.classList.contains('is-fed')
+                    ? Math.sin(t / 1300 + s.phase) * 0.45 + Math.sin(t / 610 + s.phase * 2.3) * 0.16 : 0);
+                s.v += (-70 * (s.a - target) - 5 * s.v) * dt;
+                s.a = clamp(s.a + s.v * dt, -10, 10);
+                if (!breeze && Math.abs(s.a - s.rest) < 0.03 && Math.abs(s.v) < 0.08) { s.a = s.rest; s.v = 0; } else { moving = true; }
+                s.arm.style.transform = 'rotate(' + s.a.toFixed(3) + 'deg)';
             });
-            raf = moving ? requestAnimationFrame(step) : 0;
+            raf = moving ? requestAnimationFrame(loop) : 0;
         }
+        function wake() { if (!raf && !REDUCED) { last = performance.now(); raf = requestAnimationFrame(loop); } }
         function push(s, dv) {
             if (REDUCED) return;
             s.v += dv;
-            if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+            wake();
         }
         // a pointer brushing across the papers pushes their lower edge along with it
         if (FINE) {
@@ -1967,7 +1984,6 @@
                         var reach = r.width * 0.7;
                         var dx = Math.abs(e.clientX - (r.left + r.width / 2));
                         if (dx > reach) return;
-                        // lower on the paper, more leverage
                         var lever = 0.35 + 0.65 * clamp((e.clientY - r.top) / r.height, 0, 1);
                         push(s, clamp(-vx * 16 * (1 - dx / reach) * lever, -26, 26));
                     });
@@ -1977,48 +1993,343 @@
             });
             root.addEventListener('pointerleave', function () { px = null; });
         }
-        // stamping: once per receipt, by click, tap or the stamp button
+        // the stamp: a rubber stamp drops where the receipt was clicked, presses, and leaves its ink
         function tally() {
             if (!count) return;
             var n = swing.filter(function (s) { return s.el.classList.contains('is-stamped'); }).length;
             count.textContent = n === swing.length ? 'all ' + (n === 6 ? 'six' : n) + ' checked. we keep our receipts.'
                 : n ? n + ' of ' + swing.length + ' checked' : FINE ? 'click a receipt to stamp it' : 'swipe through, and tap one to stamp it';
+            if (note) note.classList.toggle('is-done', n === swing.length);
         }
-        swing.forEach(function (s, i) {
-            var btn = $('.tk-btn', s.el);
+        function stamp(s, i, e) {
+            if (s.busy || s.el.classList.contains('is-stamped') || !s.el.classList.contains('is-fed')) return;
+            s.busy = true;
+            var pr = s.paper.getBoundingClientRect();
+            var tr = s.el.getBoundingClientRect();
+            // where it lands: the click, kept clear of the edges; from the keyboard, the middle of the text
+            var x = e && e.clientX ? clamp(e.clientX - pr.left, 76, pr.width - 76) : pr.width * 0.62;
+            var y = e && e.clientY ? clamp(e.clientY - pr.top, 78, pr.height - 78) : pr.height * 0.4;
+            var ink = $('.tk-seal', s.el);
+            ink.style.setProperty('--sx', x + 'px');
+            ink.style.setProperty('--sy', y + 'px');
+            // nobody presses a stamp perfectly straight
+            ink.style.setProperty('--sr', (-22 + Math.random() * 30).toFixed(1) + 'deg');
             var date = $('[data-stamp-date]', s.el);
-            s.paper.addEventListener('click', function () {
-                if (s.el.classList.contains('is-stamped')) return;
-                if (date) date.textContent = dateStamp;
+            if (date) date.textContent = day.toUpperCase();
+            var btn = $('.tk-btn', s.el);
+            function inked() {
+                s.busy = false;
+                s.el.classList.remove('is-pressing');
                 s.el.classList.add('is-stamped');
                 if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'stamped'; }
-                // the thud sets the paper swinging
-                push(s, i % 2 ? 34 : -34);
+                push(s, i % 2 ? 30 : -30);
                 tally();
+            }
+            if (REDUCED) { inked(); return; }
+            // the stamp comes at the paper from the viewer's side: its shadow tightens, the ink lands, it lifts away
+            var shade = d.createElement('span');
+            shade.className = 'tk-press';
+            shade.setAttribute('aria-hidden', 'true');
+            shade.style.left = (pr.left - tr.left + x) + 'px';
+            shade.style.top = (pr.top - tr.top + y) + 'px';
+            s.el.appendChild(shade);
+            setTimeout(function () { s.el.classList.add('is-pressing'); }, 250);
+            setTimeout(inked, 330);
+            shade.addEventListener('animationend', function () { if (shade.parentNode) shade.parentNode.removeChild(shade); });
+        }
+        swing.forEach(function (s, i) {
+            s.paper.addEventListener('click', function (e) {
+                if (e.target.closest('a')) return;   // the QR code opens the product page instead
+                stamp(s, i, e.detail ? e : null);
             });
         });
-        tally();
         // printing: one after another, the first time the rail comes into view
+        function fed(s, i) {
+            s.el.classList.remove('is-printing');
+            s.el.classList.add('is-fed');
+            push(s, i % 2 ? 18 : -18);
+        }
         function print() {
             swing.forEach(function (s, i) {
                 var when = $('[data-printed]', s.el);
                 if (when) when.textContent = printedAt;
-                setTimeout(function () {
-                    s.el.classList.add('is-printed');
-                    setTimeout(function () { push(s, i % 2 ? 16 : -16); }, 1180);
-                }, REDUCED ? 0 : i * 190);
+                if (REDUCED) { fed(s, i); return; }
+                s.paper.addEventListener('animationend', function done(ev) {
+                    if (ev.animationName !== 'tk-feed') return;
+                    s.paper.removeEventListener('animationend', done);
+                    fed(s, i);
+                });
+                setTimeout(function () { s.el.classList.add('is-printing'); }, i * 260);
             });
         }
+        tally();
         if (REDUCED || !('IntersectionObserver' in w)) { print(); return; }
-        new IntersectionObserver(function (es, o) {
-            if (!es[0].isIntersecting) return;
-            o.disconnect();
-            print();
+        var printed = false;
+        new IntersectionObserver(function (es) {
+            inView = es[0].isIntersecting;
+            if (inView && !printed) { printed = true; print(); }
+            if (inView) wake();
         }, { threshold: 0.12 }).observe(root);
+        d.addEventListener('visibilitychange', function () { if (!d.hidden && inView) wake(); });
     });
 
     /* =====================================================================
-       23. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
+       23. THE TEAR-OFF CALENDAR (homepage) — a project hung on a nail, one
+       page per phase. Pull a page down and it peels from one corner, tears
+       along the perforation and flutters down; the pad swings on its string,
+       a torn stub stays under the binding, and the timeline step lights up
+       ===================================================================== */
+    $$('[data-cal]').forEach(function (root) {
+        var pages = $$('.cal-page', root);
+        var list = $('.cal-pages', root);
+        var fringe = $('.cal-fringe', root);
+        var hang = $('.cal-hang', root);
+        var tearBtn = $('.cal-tear', root);
+        var resetBtn = $('.cal-reset', root);
+        var status = $('[data-cal-status]', root);
+        var wrap = root.closest('.cal-wrap');
+        var steps = wrap ? $$('.commit[data-step]', wrap) : [];
+        if (!pages.length || !list) return;
+        var cur = 0, busy = false;
+        // on a touch screen a swipe has to keep scrolling the page, so a page is torn with a tap
+        var hint = $('.cal-hint', root);
+        if (hint && !FINE) hint.textContent = 'tap a page to tear it off';
+
+        // the week dates, counted from next Monday
+        (function () {
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            var monday = new Date(today);
+            monday.setDate(today.getDate() + (((8 - today.getDay()) % 7) || 7));
+            function day(dt, month) { return dt.toLocaleDateString('en-IN', month ? { day: 'numeric', month: 'short' } : { day: 'numeric' }); }
+            pages.forEach(function (pg) {
+                var w = pg.getAttribute('data-weeks');
+                var el = $('[data-cal-dates]', pg);
+                if (!w || !el) return;
+                var ab = w.split(',').map(Number);
+                var start = new Date(monday);
+                start.setDate(monday.getDate() + ab[0] * 7);
+                var end = new Date(monday);
+                end.setDate(monday.getDate() + ab[1] * 7 + 5);
+                el.textContent = 'Mon ' + day(start, start.getMonth() !== end.getMonth()) + ' to Sat ' + day(end, true);
+            });
+        }());
+
+        // the pad hangs from the nail and swings a little when pulled or torn
+        var sw = { a: 0, v: 0 }, swRaf = 0, swLast = 0;
+        function swingLoop(t) {
+            var dt = Math.min(0.033, (t - swLast) / 1000 || 0.016);
+            swLast = t;
+            sw.v += (-55 * sw.a - 4.2 * sw.v) * dt;
+            sw.a = clamp(sw.a + sw.v * dt, -7, 7);
+            if (Math.abs(sw.a) < 0.02 && Math.abs(sw.v) < 0.05) { sw.a = 0; sw.v = 0; hang.style.transform = ''; swRaf = 0; return; }
+            hang.style.transform = 'rotate(' + sw.a.toFixed(3) + 'deg)';
+            swRaf = requestAnimationFrame(swingLoop);
+        }
+        function sway(dv) {
+            if (REDUCED || !hang) return;
+            sw.v += dv;
+            if (!swRaf) { swLast = performance.now(); swRaf = requestAnimationFrame(swingLoop); }
+        }
+
+        function layer() {
+            pages.forEach(function (pg, i) {
+                pg.style.zIndex = String(pages.length - i);
+                pg.classList.toggle('is-top', i === cur);
+                if (i < cur) pg.setAttribute('aria-hidden', 'true'); else pg.removeAttribute('aria-hidden');
+            });
+            list.style.setProperty('--left', String(pages.length - cur));
+            steps.forEach(function (c, i) { c.classList.toggle('is-now', i === cur); });
+            if (tearBtn) tearBtn.hidden = cur >= pages.length;
+            if (resetBtn) resetBtn.hidden = cur < pages.length;
+            root.classList.toggle('is-empty', cur >= pages.length);
+        }
+        function say() {
+            if (!status) return;
+            var pg = pages[cur];
+            status.textContent = pg ? 'Page ' + (cur + 1) + ' of ' + pages.length + ': ' + $('.cal-phase', pg).textContent
+                                    : 'All the pages are torn off. That is the plan.';
+        }
+        // a ragged strip of the torn page stays under the binding
+        function stub() {
+            if (!fringe) return;
+            var edge = '0 0, 100% 0, 100% ' + Math.round(35 + Math.random() * 45) + '%';
+            for (var x = 97; x > 2; x -= 3 + Math.random() * 5) edge += ', ' + x.toFixed(1) + '% ' + Math.round(18 + Math.random() * 82) + '%';
+            edge += ', 0 ' + Math.round(30 + Math.random() * 55) + '%';
+            var piece = d.createElement('span');
+            piece.style.clipPath = 'polygon(' + edge + ')';
+            fringe.appendChild(piece);
+            while (fringe.children.length > 3) fringe.removeChild(fringe.firstChild);
+        }
+
+        // how a page sits while it is pulled: it peels from the corner on the side it is pulled towards
+        function pose(pg, dx, dy) {
+            var pull = Math.max(0, dy);
+            var side = dx >= 0 ? 1 : -1;
+            var p = clamp(pull / 120, 0, 1);
+            var x = dx * 0.12, y = pull * 0.22, a = side * p * 11;
+            pg.style.transformOrigin = (side > 0 ? '0' : '100%') + ' 0';
+            pg.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + a.toFixed(2) + 'deg)';
+            pg._pose = { x: x, y: y, a: a, side: side };
+            return p;
+        }
+
+        function tear(vx, vy) {
+            var pg = pages[cur];
+            if (!pg) return;
+            busy = true;
+            var ps = pg._pose || { x: 0, y: 0, a: 0, side: 1 };
+            pg.classList.remove('is-dragging', 'is-settling', 'is-top');
+            root.classList.add('is-used');
+            stub();
+            sway(ps.side * 20);
+            cur++;
+            layer();
+            say();
+            busy = false;
+            if (REDUCED) { pg.classList.add('is-torn'); pg.style.transform = ''; return; }
+            // a little toss from the hand, then gravity; it turns slowly and flutters as it falls past
+            var id = pg._fall = (pg._fall || 0) + 1;
+            var x = ps.x, y = ps.y, a = ps.a;
+            var sx = clamp(vx * 1000, -420, 420) * 0.5 + ps.side * 70;
+            var sy = clamp(vy * 1000, 0, 900) * 0.45 + 90;
+            var av = ps.side * (45 + Math.random() * 55);
+            var t0 = performance.now(), last = t0;
+            pg.classList.add('is-falling');
+            requestAnimationFrame(function fall(t) {
+                if (pg._fall !== id) return;
+                var dt = Math.min(0.033, (t - last) / 1000);
+                last = t;
+                var age = (t - t0) / 1000;
+                sy += 1500 * dt;
+                sx *= 0.985;
+                x += (sx + Math.sin(age * 9) * 60) * dt;
+                y += sy * dt;
+                a += av * dt;
+                pg.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + a.toFixed(1) + 'deg) rotateX(' + (Math.sin(age * 11) * 26).toFixed(1) + 'deg)';
+                pg.style.opacity = String(clamp(1 - (age - 0.4) / 0.45, 0, 1));
+                if (age < 0.9) { requestAnimationFrame(fall); return; }
+                pg.classList.remove('is-falling');
+                pg.classList.add('is-torn');
+                pg.style.opacity = '';
+                pg.style.transform = '';
+            });
+        }
+        // a click or a tap, or the button: the page is pulled for you, then torn
+        function autoTear(done) {
+            if (busy || cur >= pages.length) return;
+            var pg = pages[cur];
+            var side = Math.random() > 0.5 ? 1 : -1;
+            if (REDUCED) { pose(pg, side, 130); tear(0, 0); if (done) done(); return; }
+            busy = true;
+            pg.classList.add('is-dragging');
+            var t0 = performance.now();
+            requestAnimationFrame(function pull(t) {
+                var p = clamp((t - t0) / 300, 0, 1);
+                var e = p * p * (3 - 2 * p);
+                pose(pg, side * 34 * e, 125 * e);
+                if (p < 1) { requestAnimationFrame(pull); return; }
+                busy = false;
+                tear(side * 0.2, 0.45);
+                if (done) done();
+            });
+        }
+        function reset() {
+            if (busy) return;
+            if (fringe) fringe.textContent = '';
+            cur = 0;
+            pages.forEach(function (pg, i) {
+                pg._fall = (pg._fall || 0) + 1;
+                pg.classList.remove('is-torn', 'is-back', 'is-falling');
+                pg.style.transform = '';
+                pg.style.opacity = '';
+                if (!REDUCED) { void pg.offsetWidth; pg.style.animationDelay = ((pages.length - 1 - i) * 70) + 'ms'; pg.classList.add('is-back'); }
+            });
+            layer();
+            say();
+            sway(-12);
+        }
+        // a step on the timeline: tear forward to it, or put the pages back
+        function go(k) {
+            if (busy || k === cur) return;
+            if (k < cur) {
+                for (var i = k; i < cur; i++) {
+                    pages[i]._fall = (pages[i]._fall || 0) + 1;
+                    pages[i].classList.remove('is-torn', 'is-back', 'is-falling');
+                    pages[i].style.transform = '';
+                    pages[i].style.opacity = '';
+                    pages[i].style.animationDelay = '0ms';
+                }
+                if (!REDUCED) { void pages[k].offsetWidth; pages[k].classList.add('is-back'); }
+                // the stubs of the pages put back go too
+                if (fringe) { for (var n = cur - k; n > 0 && fringe.lastChild; n--) fringe.removeChild(fringe.lastChild); if (k === 0) fringe.textContent = ''; }
+                cur = k;
+                layer();
+                say();
+                sway(-10);
+                return;
+            }
+            (function next() {
+                if (cur >= k) return;
+                autoTear(function () { setTimeout(next, 90); });
+            }());
+        }
+
+        // pulling with the mouse; on a touch screen, a tap tears (a swipe still scrolls the page)
+        var drag = null;
+        list.addEventListener('pointerdown', function (e) {
+            var pg = pages[cur];
+            if (!pg || busy || e.button || e.target.closest('.cal-page') !== pg) return;
+            drag = { x0: e.clientX, y0: e.clientY, x: 0, y: 0, vx: 0, vy: 0, t: performance.now(), moved: false };
+            if (e.pointerType === 'mouse') { try { pg.setPointerCapture(e.pointerId); } catch (err) { /* not supported */ } }
+            pg.classList.remove('is-settling');
+            pg.classList.add('is-dragging');
+        });
+        list.addEventListener('pointermove', function (e) {
+            if (!drag || e.pointerType !== 'mouse') return;
+            var t = performance.now();
+            var dt = Math.max(1, t - drag.t);
+            var x = e.clientX - drag.x0, y = e.clientY - drag.y0;
+            drag.vx = (x - drag.x) / dt;
+            drag.vy = (y - drag.y) / dt;
+            drag.x = x;
+            drag.y = y;
+            drag.t = t;
+            if (Math.abs(x) + Math.abs(y) > 6) drag.moved = true;
+            if (pose(pages[cur], x, y) >= 1) {
+                var dd = drag;
+                drag = null;
+                tear(dd.vx, dd.vy);
+            }
+        });
+        function release() {
+            if (!drag) return;
+            var dd = drag;
+            drag = null;
+            var pg = pages[cur];
+            if (!pg) return;
+            pg.classList.remove('is-dragging');
+            if (!dd.moved) { autoTear(); return; }
+            // not pulled far enough: it falls back against the pad
+            pg.classList.add('is-settling');
+            pg.style.transform = '';
+            sway(dd.x >= 0 ? 5 : -5);
+        }
+        list.addEventListener('pointerup', release);
+        list.addEventListener('pointercancel', function () {
+            if (!drag) return;
+            drag = null;
+            var pg = pages[cur];
+            if (pg) { pg.classList.remove('is-dragging'); pg.classList.add('is-settling'); pg.style.transform = ''; }
+        });
+        if (tearBtn) tearBtn.addEventListener('click', function () { autoTear(); });
+        if (resetBtn) resetBtn.addEventListener('click', reset);
+        steps.forEach(function (c, i) { c.addEventListener('click', function () { go(i); }); });
+        layer();
+    });
+
+    /* =====================================================================
+       24. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
        ===================================================================== */
     if (FINE && !REDUCED) {
         $$('[data-spotlight]').forEach(function (el) {
