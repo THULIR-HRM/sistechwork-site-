@@ -2044,6 +2044,54 @@ html:not(.js) .cal-hint { display: none; }
     .cal-wrap { grid-template-columns: minmax(0, 1fr); }
     .cal-col { position: relative; top: 0; }
 }
+
+/* — Nimmi AI: its own site, the people who make it, and its plans — */
+.hero-credit { max-width: 660px; margin: 1.5rem auto 0; font-size: 0.92rem; line-height: 1.55; color: var(--tx-2); text-align: center; }
+.hero-credit b { font-weight: 600; color: var(--tx); }
+.hero-credit a, .made-links a, .ex-note a, .faq-item a { display: inline-flex; align-items: center; gap: 3px; font-weight: 500; color: var(--pt, var(--brand)); text-decoration: none; }
+.hero-credit a svg, .made-links a svg, .ex-note a svg { width: 12px; height: 12px; }
+.hero-credit a:hover, .made-links a:hover, .ex-note a:hover, .faq-item a:hover { text-decoration: underline; }
+.made { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(2rem, 4vw, 2.75rem); }
+.made-text > p { margin-bottom: 1rem; font-size: 1rem; line-height: 1.65; color: var(--tx-2); }
+.made-text > .made-credit { margin-bottom: 1.2rem; font-size: clamp(1.3rem, 2.3vw, 1.6rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; color: var(--tx); }
+.made-credit b { font-weight: 600; color: var(--pt); }
+.made-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.5rem 0 1.1rem; }
+.made-text > .made-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.92rem; }
+.made-text > .made-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-family: var(--mono); font-size: 0.8rem; color: var(--tx-3); }
+.made-contact a { color: var(--tx-2); text-decoration: none; }
+.made-contact a:hover { color: var(--pt); }
+/* the founders, as visiting cards laid on the desk */
+.vcards { display: grid; justify-items: center; margin: 0; padding: 18px 0; list-style: none; }
+.vcard { --tilt: 0deg; position: relative; display: flex; flex-direction: column; width: min(100%, 320px); aspect-ratio: 1.75; padding: 16px 20px 14px 22px; border-radius: 6px; background-color: #FFFEFA; background-image: radial-gradient(120% 80% at 0% 0%, rgba(168, 85, 247, 0.06), rgba(168, 85, 247, 0) 55%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .4 0 0 0 0 .38 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 20px 32px -20px rgba(16, 32, 64, 0.45), 0 2px 4px rgba(16, 32, 64, 0.08); transform: rotate(var(--tilt)); transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.vcard + .vcard { margin-top: -6px; }
+.vcard:nth-child(2) { translate: 46px 0; }
+.vcard:nth-child(3) { translate: -14px 0; }
+.vcard::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 2px 2px 0; background: var(--pc); }
+.vcard:hover { z-index: 2; transform: rotate(0deg) translateY(-6px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 30px 44px -22px rgba(16, 32, 64, 0.5), 0 2px 4px rgba(16, 32, 64, 0.08); }
+.vcard-top { display: flex; align-items: center; gap: 9px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pt); }
+.vcard-top .plogo { width: 26px; height: 26px; border-radius: 7px; }
+.vcard b { margin-top: auto; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--tx); }
+.vcard-role { margin-top: 2px; font-size: 0.86rem; color: var(--tx-2); }
+.vcard-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.04em; color: var(--tx-3); border-top: 1px solid rgba(126, 34, 206, 0.16); }
+/* the plans, as nimmiai.in lists them */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0; list-style: none; }
+.plan { display: flex; flex-direction: column; padding: 22px 20px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.plan--rec { border-color: color-mix(in srgb, var(--pc) 45%, transparent); box-shadow: 0 20px 40px -26px var(--pc); }
+.plan-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-3); }
+.plan-name em { padding: 2px 9px; font-family: var(--font); font-size: 0.66rem; font-style: normal; letter-spacing: 0.02em; text-transform: none; color: #FFFFFF; background: var(--pc); border-radius: 999px; }
+.plan-price { margin-top: 12px; font-size: 2rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; color: var(--tx); }
+.plan-small { margin-top: 2px; font-size: 0.76rem; color: var(--tx-3); }
+.plan > p { min-height: 3.2em; margin: 12px 0 14px; line-height: 1.6; font-size: 0.9rem; color: var(--tx-2); }
+.plan .ticks { font-size: 0.86rem; }
+@media (max-width: 1023px) {
+    .made { grid-template-columns: minmax(0, 1fr); }
+    .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .plans { grid-template-columns: minmax(0, 1fr); }
+    .plan > p { min-height: 0; }
+    .vcard:nth-child(2), .vcard:nth-child(3) { translate: 0 0; }
+}
 /* ==========================================================================
    17. REDUCED MOTION
    ========================================================================== */
