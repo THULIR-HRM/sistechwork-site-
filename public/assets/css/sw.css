@@ -2092,6 +2092,89 @@ html:not(.js) .cal-hint { display: none; }
     .plan > p { min-height: 0; }
     .vcard:nth-child(2), .vcard:nth-child(3) { translate: 0 0; }
 }
+
+/* — v10 depth pass: a classic display face for the big type, the logo's flight out of the loader,
+     screenshots that develop as they arrive, a giant line of type and the laptop that opens — */
+
+/* the big type is set in Newsreader; the small type (Geist, Geist Mono, Caveat) stays as it was */
+:root { --display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; }
+h1, h2, .display, .h2 { font-family: var(--display); font-weight: 430; font-optical-sizing: auto; letter-spacing: -0.022em; }
+h1.display, .display { line-height: 1.02; letter-spacing: -0.03em; }
+h2, .h2 { line-height: 1.08; }
+h1 em, h2 em, .display em, .h2 em { font-style: italic; font-weight: 400; }
+.grad-text { font-style: italic; font-weight: 400; letter-spacing: -0.035em; }
+.plan-price, .vcard b, .made-credit { font-family: var(--display); font-weight: 450; letter-spacing: -0.02em; }
+
+/* the loader's wordmark flies up into the header as the page opens */
+.ldr-fly { position: fixed; z-index: 10050; top: 0; left: 0; max-width: none; transform-origin: 0 0; pointer-events: none; will-change: transform, clip-path; }
+.hdr .brand.is-landing img { opacity: 0; }
+.ldr.is-flying .ldr-word { visibility: hidden; }
+
+/* the hero falls back behind the page as it scrolls away; the clouds come forward */
+.hero-sky .sky-layer { transform-origin: 50% 30%; }
+
+/* a screenshot develops as it arrives: it tips up into place and comes into focus */
+.js .frame.dev { opacity: 0; transform: perspective(1500px) translateY(56px) rotateX(14deg) scale(0.955); transform-origin: 50% 100%; transition: opacity 0.8s var(--ease), transform 1.25s cubic-bezier(0.18, 0.84, 0.22, 1); }
+.js .frame.dev img { filter: blur(7px) saturate(0.35) brightness(1.06); transition: filter 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s; }
+.js .frame.dev.is-dev-in { opacity: 1; transform: none; }
+.js .frame.dev.is-dev-in img { filter: none; }
+
+/* a giant line of type that the scroll carries across the page */
+.tp { position: relative; overflow: hidden; padding: clamp(3rem, 7vw, 6rem) 0; border-top: 1px solid var(--line); }
+.tp-row { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
+.tp-line { display: flex; align-items: center; gap: 0.28em; padding-right: 0.28em; margin: 0; font-family: var(--display); font-size: clamp(3.4rem, 9.5vw, 9rem); font-weight: 400; line-height: 1.04; letter-spacing: -0.035em; color: var(--tx); }
+.tp-line i { display: inline-block; width: 0.16em; height: 0.16em; margin: 0 0.06em; border-radius: 0.03em; background: var(--pc, var(--brand)); transform: translateY(-0.05em) rotate(8deg); }
+.tp-row--b { margin-top: 0.1em; }
+.tp-row--b .tp-line { font-style: italic; color: transparent; -webkit-text-stroke: 1.2px #9AA8BF; }
+.tp-row--b .tp-line i { width: 0.13em; height: 0.13em; border-radius: 50%; background: #C9D3E3; }
+
+/* the laptop that opens (products page): the lid lifts, the screen lights, and the products take turns on it */
+.lap { --glow: 1; position: relative; border-top: 1px solid var(--line); }
+.js .lap.is-pinned { height: 430vh; }
+.lap-stage { display: flex; align-items: center; min-height: 100vh; padding: clamp(4rem, 8vw, 6rem) 0; overflow: hidden; }
+.js .lap.is-pinned .lap-stage { position: sticky; top: 0; height: 100vh; padding: 70px 0 0; }
+.lap-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; width: 100%; }
+.lap-copy .h2 { margin: 1rem 0 1.6rem; }
+.lap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lap-list button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; text-align: left; color: var(--tx-2); background: none; border: 1px solid transparent; border-radius: 12px; cursor: pointer; transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+.lap-list button .plogo { flex: none; width: 30px; height: 30px; opacity: 0.55; transition: opacity 0.3s ease; }
+.lap-list b { display: block; font-size: 0.98rem; font-weight: 600; color: inherit; }
+.lap-list small { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tx-3); }
+.lap-list button:hover { color: var(--tx); }
+.lap-list .is-on button { color: var(--tx); background: #FFFFFF; border-color: var(--line); box-shadow: 0 10px 24px -18px rgba(16, 32, 64, 0.45); }
+.lap-list .is-on .plogo { opacity: 1; }
+.lap-list button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.lap-now { min-height: 3.4em; margin: 1.3rem 0 0.5rem; font-size: 1rem; line-height: 1.55; color: var(--tx-2); }
+.lap-scene { position: relative; padding-bottom: 6%; perspective: 2400px; perspective-origin: 50% 45%; }
+.lap-device { --lid: 12deg; --tilt: -7deg; --lift: 0px; --sc: 1; position: relative; width: min(88%, 660px); margin: 0 auto; transform-style: preserve-3d; transform: translateY(var(--lift)) scale(var(--sc)) rotateX(var(--tilt)); }
+.lap-lid { position: relative; z-index: 2; transform-origin: 50% 100%; transform-style: preserve-3d; transform: rotateX(var(--lid)); }
+.lap-face, .lap-back { border-radius: 18px 18px 6px 6px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lap-face { position: relative; padding: 2.6% 2.6% 4.2%; background: linear-gradient(180deg, #1B1E24, #0E1014); box-shadow: inset 0 0 0 1.5px #3A3F48, inset 0 0 0 3px #0B0C0F; }
+.lap-cam { position: absolute; top: 1.1%; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #4B5A75, #0B0D12 70%); }
+.lap-screen { position: relative; aspect-ratio: 1.6; overflow: hidden; border-radius: 3px; background: #0B0D12; }
+.lap-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: 0; filter: brightness(var(--glow)); transform: scale(1.025); transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lap-screen img.is-on { opacity: 1; transform: none; }
+.lap-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 32%, rgba(255, 255, 255, 0) 33%); }
+.lap-back { position: absolute; inset: 0; transform: rotateX(180deg) translateZ(1px); background: linear-gradient(160deg, #E9EDF2, #C9D0DA 55%, #B6BEC9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); display: grid; place-items: center; }
+.lap-back img { width: 26%; opacity: 0.55; filter: grayscale(1) contrast(0.8); }
+.lap-base { --deck: min(40vmin, 330px); position: absolute; z-index: 1; left: -5%; right: -5%; top: 100%; height: 0; transform-style: preserve-3d; }
+.lap-deck { position: absolute; left: 0; right: 0; top: 0; height: var(--deck); transform-origin: 50% 0; transform: rotateX(90deg); border-radius: 4px 4px 16px 16px; background: linear-gradient(180deg, #D5DBE3, #E8ECF1 30%, #DCE2E9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.lap-deck::before { content: ""; position: absolute; left: 9%; right: 9%; top: 7%; height: 46%; border-radius: 6px; background: repeating-linear-gradient(90deg, #4A505B 0 calc(100% / 15 - 2px), transparent calc(100% / 15 - 2px) calc(100% / 15)), #C9D0D9; -webkit-mask: repeating-linear-gradient(180deg, #000 0 calc(100% / 6 - 2px), transparent calc(100% / 6 - 2px) calc(100% / 6)); mask: repeating-linear-gradient(180deg, #000 0 calc(100% / 6 - 2px), transparent calc(100% / 6 - 2px) calc(100% / 6)); opacity: 0.7; }
+.lap-deck::after { content: ""; position: absolute; left: 34%; right: 34%; bottom: 8%; height: 30%; border-radius: 8px; background: linear-gradient(180deg, #CDD4DD, #D9DFE6); box-shadow: inset 0 0 0 1px rgba(16, 32, 64, 0.1); }
+.lap-lip { position: absolute; left: 0; right: 0; top: 0; height: 14px; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #C2C9D3, #9BA4B1); transform: translateZ(var(--deck)); }
+.lap-shadow { position: absolute; z-index: 0; left: 2%; right: 2%; top: 92%; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(16, 32, 64, 0.32), rgba(16, 32, 64, 0)); filter: blur(10px); transform: translateZ(-1px); pointer-events: none; }
+.lap-glow { position: absolute; inset: 8% 4% -10%; z-index: -1; border-radius: 40%; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc, var(--brand)) 26%, transparent), transparent); opacity: calc(var(--glow) * 0.9 - 0.1); transition: background 0.6s ease; pointer-events: none; }
+html:not(.js) .lap-lip, .lap.is-static .lap-lip { display: none; }
+@media (max-width: 1023px) {
+    .lap-grid { grid-template-columns: minmax(0, 1fr); }
+    .lap-scene { order: -1; }
+    .lap-base { --deck: 34vmin; }
+}
+@media (max-width: 560px) {
+    .lap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lap-list small { display: none; }
+}
+.lap.is-static .lap-stage, html:not(.js) .lap-stage { min-height: 0; }
 /* ==========================================================================
    17. REDUCED MOTION
    ========================================================================== */

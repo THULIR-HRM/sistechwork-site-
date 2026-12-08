@@ -2329,6 +2329,182 @@
     });
 
     /* =====================================================================
+       25. DEPTH — the loader's wordmark flies up into the header as the
+       page opens; the hero falls back while the clouds come forward as it
+       scrolls away; screenshots develop as they arrive
+       ===================================================================== */
+    (function loaderFlight() {
+        var ldr = $('#ldr');
+        var brand = $('.hdr .brand');
+        var word = ldr ? $('.ldr-word img', ldr) : null;
+        if (!ldr || !brand || !word || REDUCED || html.classList.contains('is-return') || !word.animate) return;
+        var target = $('img', brand);
+        var mo = new MutationObserver(function () {
+            if (!ldr.classList.contains('is-leaving')) return;
+            mo.disconnect();
+            var a = word.getBoundingClientRect();
+            var b = target.getBoundingClientRect();
+            if (!a.width || !b.width) return;
+            var fly = word.cloneNode(false);
+            fly.className = 'ldr-fly';
+            fly.removeAttribute('loading');
+            fly.style.width = a.width + 'px';
+            fly.style.height = a.height + 'px';
+            d.body.appendChild(fly);
+            ldr.classList.add('is-flying');
+            brand.classList.add('is-landing');
+            var s = b.width / a.width;
+            // the loader shows the wordmark without its glyph; the header logo has it, so the glyph is uncovered on the way
+            var hide = (parseFloat(getComputedStyle(word).marginLeft) || 0) * -1 / a.width * 100;
+            var anim = fly.animate([
+                { transform: 'translate(' + a.left + 'px,' + a.top + 'px) scale(1)', clipPath: 'inset(0 0 0 ' + hide.toFixed(2) + '%)' },
+                { transform: 'translate(' + b.left + 'px,' + b.top + 'px) scale(' + s.toFixed(4) + ')', clipPath: 'inset(0 0 0 0)' }
+            ], { duration: 1050, easing: 'cubic-bezier(0.72, 0, 0.18, 1)', fill: 'forwards' });
+            function land() {
+                brand.classList.remove('is-landing');
+                fly.remove();
+            }
+            anim.onfinish = land;
+            setTimeout(land, 1600);
+        });
+        mo.observe(ldr, { attributes: true, attributeFilter: ['class'] });
+    }());
+
+    (function heroFallsBack() {
+        if (REDUCED) return;
+        var hero = $('.hero') || $('.phero');
+        if (!hero) return;
+        var copy = $('.hero-in', hero) || $('.wrap', hero);
+        var layers = $$('.hero-sky .sky-layer', hero);
+        if (!copy) return;
+        var h = 0, last = -1;
+        measurers.push(function () { h = hero.offsetHeight; last = -1; });
+        tickers.push(function () {
+            var p = h ? clamp(S.y / h, 0, 1) : 0;
+            if (Math.abs(p - last) < 0.0015) return;
+            last = p;
+            var e = p * p * (3 - 2 * p);
+            copy.style.translate = p ? '0 ' + (e * h * 0.22).toFixed(1) + 'px' : '';
+            copy.style.scale = p ? (1 - e * 0.05).toFixed(4) : '';
+            copy.style.opacity = p ? clamp(1 - e * 1.25, 0, 1).toFixed(3) : '';
+            for (var i = 0; i < layers.length; i++) layers[i].style.scale = p ? (1 + e * (0.22 + i * 0.2)).toFixed(4) : '';
+        });
+    }());
+
+    (function develop() {
+        if (REDUCED || !('IntersectionObserver' in w)) return;
+        var frames = $$('main figure.frame').filter(function (f) {
+            return !f.closest('[data-tilt-in], .stack, .ba, .bp-lens, .lap, [data-no-develop]') && f.offsetWidth > 320;
+        });
+        if (!frames.length) return;
+        frames.forEach(function (f) { f.classList.add('dev'); });
+        whenRevealed(function () {
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    io.unobserve(e.target);
+                    e.target.classList.add('is-dev-in');
+                });
+            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+            frames.forEach(function (f) { io.observe(f); });
+        });
+    }());
+
+    /* =====================================================================
+       26. TYPE PASS (homepage) — a giant line of the products' names that
+       the scroll carries one way, and their trades the other way
+       ===================================================================== */
+    $$('[data-tp]').forEach(function (sec) {
+        var rows = $$('.tp-row', sec);
+        if (!rows.length || REDUCED) return;
+        var top = 0, hgt = 0;
+        measurers.push(function () { top = pageTop(sec); hgt = sec.offsetHeight; });
+        tickers.push(function () {
+            if (S.y + S.vh < top - 50 || S.y > top + hgt + 50) return;
+            var p = clamp((S.y + S.vh - top) / (S.vh + hgt), 0, 1);
+            rows.forEach(function (r, i) {
+                var dir = i % 2 ? 1 : -1;
+                var span = r.scrollWidth / 2;
+                var x = dir < 0 ? -p * span * 0.55 : -span * 0.55 + p * span * 0.55;
+                r.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+            });
+        });
+    });
+
+    /* =====================================================================
+       27. THE LAPTOP THAT OPENS (products page) — the lid lifts as the
+       visitor scrolls, the screen lights, then the products take turns on
+       it while the list beside it follows. Phones and reduced motion get it
+       open, with the list to switch screens
+       ===================================================================== */
+    $$('[data-lap]').forEach(function (sec) {
+        var dev = $('.lap-device', sec);
+        var imgs = $$('.lap-screen img', sec);
+        var items = $$('.lap-list li', sec);
+        var now = $('[data-lap-now]', sec);
+        var more = $('[data-lap-more]', sec);
+        if (!dev || !imgs.length) return;
+        var n = imgs.length, cur = -1;
+        function show(i) {
+            i = clamp(i, 0, n - 1);
+            if (i === cur) return;
+            cur = i;
+            imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+            items.forEach(function (li, k) {
+                li.classList.toggle('is-on', k === i);
+                var b = $('button', li);
+                if (b) b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+            });
+            var li = items[i];
+            if (li) {
+                sec.style.setProperty('--pc', li.getAttribute('data-pc'));
+                if (now) now.textContent = li.getAttribute('data-blurb');
+                if (more) {
+                    more.href = li.getAttribute('data-href');
+                    var t = $('span', more);
+                    if (t) t.textContent = 'Explore ' + li.getAttribute('data-name');
+                }
+            }
+        }
+        var pinned = !REDUCED && w.matchMedia('(min-width: 1024px)').matches;
+        var OPEN = 0.24;
+        function chapterAt(p) { return Math.floor(clamp((p - OPEN) / (1 - OPEN), 0, 0.999) * n); }
+        show(0);
+        if (!pinned) {
+            sec.classList.add('is-static');
+            items.forEach(function (li, k) { var b = $('button', li); if (b) b.addEventListener('click', function () { show(k); }); });
+            return;
+        }
+        sec.classList.add('is-pinned');
+        var top = 0, hgt = 0;
+        measurers.push(function () { top = pageTop(sec); hgt = sec.offsetHeight; });
+        function progress() { return clamp((S.y - top) / Math.max(1, hgt - S.vh), 0, 1); }
+        tickers.push(function () {
+            if (S.y + S.vh < top - 200 || S.y > top + hgt + 200) return;
+            var p = progress();
+            // before the stage reaches the top of the screen the lid is shut; it opens over the first fifth
+            var pre = clamp((S.y + S.vh - top) / S.vh, 0, 1);
+            var o = range(p, 0, OPEN);
+            o = o * o * (3 - 2 * o);
+            var lid = -90 + o * 102;
+            dev.style.setProperty('--lid', lid.toFixed(2) + 'deg');
+            dev.style.setProperty('--tilt', (-30 + o * 23).toFixed(2) + 'deg');
+            dev.style.setProperty('--lift', ((1 - pre) * 80 + (1 - o) * 40).toFixed(1) + 'px');
+            dev.style.setProperty('--sc', (0.86 + o * 0.14).toFixed(4));
+            sec.style.setProperty('--glow', (0.15 + range(p, OPEN * 0.6, OPEN) * 0.85).toFixed(3));
+            show(chapterAt(p));
+        });
+        items.forEach(function (li, k) {
+            var b = $('button', li);
+            if (!b) return;
+            b.addEventListener('click', function () {
+                var p = OPEN + (k + 0.5) / n * (1 - OPEN);
+                w.scrollTo({ top: top + p * (hgt - S.vh), behavior: 'smooth' });
+            });
+        });
+    });
+
+    /* =====================================================================
        24. SPOTLIGHT, FILTERS, CONTACT PREFILL, YEAR
        ===================================================================== */
     if (FINE && !REDUCED) {
