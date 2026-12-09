@@ -1349,7 +1349,7 @@
         function set(i) {
             idx = (i + shots.length) % shots.length;
             var im = $('img', shots[idx]);
-            big.src = im.currentSrc || im.src;
+            big.src = im.src; // the full-size file, even when the page showed the phone-size copy
             big.alt = im.alt || label(shots[idx]);
             cap.textContent = label(shots[idx]);
             num.textContent = (idx + 1) + ' / ' + shots.length;
